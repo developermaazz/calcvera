@@ -166,3 +166,14 @@ describe('summariseByYear', () => {
     expect(years.at(-1)?.balance).toBe(0);
   });
 });
+
+describe('guide figures (src/content/guides/us/loan-calculator.md, $10,000 FAQ)', () => {
+  it('$10,000 at 7.5% over 3, 5 and 7 years, and at 12% over 5', () => {
+    const pay = (aprPercent: number, years: number) => calculateLoan({ principal: 10_000, aprPercent, termMonths: years * 12 });
+    expect(pay(7.5, 3).monthlyPayment).toBeCloseTo(311.06, 2);
+    expect(pay(7.5, 5).monthlyPayment).toBeCloseTo(200.38, 2);
+    expect(pay(7.5, 7).monthlyPayment).toBeCloseTo(153.38, 2);
+    expect(pay(7.5, 5).totalInterest).toBeCloseTo(2_022.77, 2);
+    expect(pay(12, 5).monthlyPayment).toBeCloseTo(222.44, 2);
+  });
+});

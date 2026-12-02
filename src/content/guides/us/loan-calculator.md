@@ -2,12 +2,14 @@
 h1: US Loan Calculator
 description: Free US loan calculator. See your monthly payment, total interest and payoff date for any fixed-rate loan, and how extra payments save money.
 intro: Enter a loan amount, APR and term to see your monthly payment, the total interest you'll pay and the month you'll be debt-free.
-updated: 2026-10-15
+updated: 2026-12-03
 faqs:
   - q: How is a monthly loan payment calculated?
     a: "Lenders use the amortization formula M = P × r ÷ (1 − (1 + r)^−n), where P is the amount borrowed, r is the monthly rate (APR ÷ 12) and n is the number of monthly payments. Each payment covers that month's interest first, and the rest reduces the balance."
   - q: What is the monthly payment on a $20,000 loan?
     a: At 7.5% APR, a $20,000 loan costs $622.12 a month over 3 years, $400.76 over 5 years or $345.80 over 6 years. Your own payment depends on the rate you're offered, so enter it in the calculator above.
+  - q: What is the monthly payment on a $10,000 loan?
+    a: At 7.5% APR, $311.06 a month over 3 years, $200.38 over 5 years or $153.38 over 7 years. Over 5 years you'd pay $2,022.77 in interest. At 12% APR, the 5-year payment rises to $222.44.
   - q: Is a shorter or longer loan term better?
     a: A shorter term means higher monthly payments but much less interest. For $20,000 at 7.5%, a 3-year term costs $2,396.48 in interest and a 6-year term costs $4,897.76. A longer term only makes sense if the lower payment is what keeps your budget safe.
   - q: Does paying extra on a loan reduce the interest?

@@ -66,6 +66,7 @@ describe('relief at source', () => {
 
   it('no earnings: relief on up to £3,600 gross only', () => {
     expect(run({ salary: 0, contribution: 3_600 }).chosen.totalRelief).toBeCloseTo(720, 6);
+    expect(run({ salary: 0, contribution: 3_600 }).chosen.costToYou).toBeCloseTo(2_880, 6); // guide: the £2,880 FAQ
     const over = run({ salary: 0, contribution: 5_000 }).chosen;
     expect(over.totalRelief).toBeCloseTo(720, 6);
     expect(over.unrelieved).toBe(1_400);

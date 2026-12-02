@@ -2,7 +2,7 @@
 h1: UK Take-Home Pay Calculator
 description: Free UK take-home pay calculator for 2026/27. Your pay after Income Tax, National Insurance, student loan and pension, including Scotland.
 intro: Enter your salary to see your monthly take-home pay after Income Tax, National Insurance, student loan repayments and pension contributions, using 2026/27 rates.
-updated: 2026-11-24
+updated: 2026-12-03
 faqs:
   - q: How much is take-home pay on £35,000?
     a: In England, Wales or Northern Ireland, with no pension or student loan, you'd pay £4,486 Income Tax and £1,794.40 National Insurance in 2026/27, leaving £28,719.60 a year, or £2,393.30 a month.
@@ -62,10 +62,23 @@ Because the pension comes off before tax, you pay Income Tax on £33,250 rather 
 A few other cases:
 
 - **Living in Scotland:** on £35,000 with no pension, Income Tax is £4,501.07, just £15.07 more than in England. At £60,000, the gap grows to £1,750.05, because Scotland's higher rate is 42% and starts at a lower income.
-- **Plan 2 student loan:** at £35,000, you'd repay £505.35 a year, 9% of the £5,615 above the threshold.
 - **Earning £110,000:** your Personal Allowance falls to £7,570. Paying 10% (£11,000) into a pension by salary sacrifice restores the full allowance, so your take-home pay falls by only £4,380.
 
-That last point is one generic articles often miss: between £100,000 and £125,140, each extra £1 of salary loses 50p of allowance, and pension contributions can win it back.
+That last point is easy to miss: between £100,000 and £125,140, each extra £1 of salary loses 50p of allowance, and pension contributions can win it back.
+
+### With a student loan
+
+Here's £35,000 in England with no pension, for each plan. "Monthly pay" is take-home pay after tax, National Insurance and the loan. You repay 9% of pay above your plan's threshold, plus 6% above £21,000 for a Postgraduate Loan.
+
+| Plan | Repaid a year | Monthly pay |
+| --- | --- | --- |
+| None | £0.00 | £2,393.30 |
+| Plan 1 | £729.00 | £2,332.55 |
+| Plan 2 | £505.35 | £2,351.19 |
+| Plan 5 | £900.00 | £2,318.30 |
+| Plan 2 + Postgraduate | £1,345.35 | £2,281.19 |
+
+Plan 4 starts at £33,795, so it takes £108.45 a year at this salary. Plan 5's threshold is the lowest, at £25,000, so it takes the most here.
 
 ## How it's calculated
 

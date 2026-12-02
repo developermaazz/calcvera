@@ -121,3 +121,22 @@ describe('calculateTakeHomePay', () => {
     expect(() => run({ grossSalary: -1 })).toThrow(RangeError);
   });
 });
+
+describe('guide figures (src/content/guides/uk/take-home-pay-calculator.md, student loan table)', () => {
+  it('£35,000 in England with no pension, for each plan', () => {
+    const none = { grossSalary: 35_000, region: 'rUK' as const, pensionPercent: 0, postgraduateLoan: false };
+    const rows: [Partial<TakeHomePayInput>, number, number][] = [
+      [{ undergraduatePlan: 'none' }, 0, 2_393.3],
+      [{ undergraduatePlan: 'plan1' }, 729, 2_332.55],
+      [{ undergraduatePlan: 'plan2' }, 505.35, 2_351.19],
+      [{ undergraduatePlan: 'plan5' }, 900, 2_318.3],
+      [{ undergraduatePlan: 'plan2', postgraduateLoan: true }, 1_345.35, 2_281.19],
+      [{ undergraduatePlan: 'plan4' }, 108.45, 2_384.26],
+    ];
+    for (const [plan, repaid, monthly] of rows) {
+      const r = run({ ...none, ...plan });
+      expect(r.studentLoan, JSON.stringify(plan)).toBeCloseTo(repaid, 2);
+      expect(r.takeHome / 12, JSON.stringify(plan)).toBeCloseTo(monthly, 2);
+    }
+  });
+});

@@ -2,7 +2,7 @@
 h1: UK Pension Tax Relief Calculator
 description: "Free UK pension tax relief calculator for 2026/27: the relief on your contributions, what they cost you, and higher-rate relief to claim back."
 intro: Enter your salary and pension contribution to see how much tax relief you get, what your contribution really costs you, and any extra relief you need to claim from HMRC.
-updated: 2026-11-24
+updated: 2026-12-03
 faqs:
   - q: How much tax relief do I get on pension contributions?
     a: "Relief is at your highest rate of Income Tax: 20% for basic-rate taxpayers, 40% for higher-rate and 45% for additional-rate (with different rates in Scotland). In our example, £3,000 into a pension on a £60,000 salary gets £1,200 of relief, so it costs you £1,800."
@@ -13,7 +13,9 @@ faqs:
   - q: Is salary sacrifice better?
     a: It usually saves the most, because you don't pay National Insurance on the salary you give up, as well as Income Tax. In the example, salary sacrifice costs £1,740 a year against £1,800 for the other two methods. It also lowers your official salary, which can affect things like mortgage applications and some benefits. GOV.UK says that from April 2029 only the first £2,000 a year of employee pension contributions made this way will be free of National Insurance. Income Tax relief isn't changing.
   - q: How much can I pay into a pension with tax relief?
-    a: You get relief on contributions up to 100% of your earnings in the tax year. If you have little or no earnings, you can still pay in up to £2,880 a year and the provider adds relief to make £3,600. The annual allowance of £60,000 in 2026 to 2027 limits the total going in, including your employer's contributions, before a tax charge applies.
+    a: You get relief on contributions up to 100% of your earnings in the tax year, or £3,600 if that's more. The annual allowance of £60,000 in 2026 to 2027 limits the total going in, including your employer's contributions, before a tax charge applies.
+  - q: What is the £2,880 pension contribution?
+    a: It's the most you can pay into a relief at source pension in a tax year with no earnings and still get relief. Your provider claims 20%, £720, so £3,600 goes in. You don't need to pay Income Tax to get it, and someone else, such as a partner, can pay it in for you.
   - q: What is the 60% tax trap and how do pensions help?
     a: Your Personal Allowance falls by £1 for every £2 of income over £100,000, which creates an effective 60% tax rate up to £125,140. Pension contributions reduce the income used for this test. In the calculator, £10,000 into a pension on a £110,000 salary gets £6,000 of relief.
   - q: What is the money purchase annual allowance?
@@ -21,6 +23,8 @@ faqs:
 sources:
   - name: GOV.UK, Tax on your private pension contributions, tax relief
     url: https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief
+  - name: GOV.UK, Tax on your private pension contributions, if you do not pay Income Tax
+    url: https://www.gov.uk/tax-on-your-private-pension
   - name: GOV.UK, Tax on your private pension contributions, annual allowance
     url: https://www.gov.uk/tax-on-your-private-pension/annual-allowance
   - name: GOV.UK, Changes to salary sacrifice for pensions from April 2029
@@ -62,6 +66,7 @@ Other cases:
 - **£35,000 salary, 5% (£1,750):** £350 of relief at 20%, or £490 with salary sacrifice, which also saves 8% National Insurance.
 - **£110,000 salary, £10,000 in:** £6,000 of relief, an effective 60%, because the contribution restores £5,000 of Personal Allowance.
 - **£50,000 salary in Scotland, £2,500 in:** £1,050 of relief, at 42%.
+- **No earnings, £2,880 paid in:** the provider adds £720, making £3,600. Paying £5,000 gets the same £720, and the other £1,400 gets no relief.
 - **£10,000 salary, £500 in:** relief at source adds £100, but a net pay arrangement gives no relief, because you don't pay Income Tax.
 
 ## How it's calculated
