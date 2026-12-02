@@ -46,11 +46,11 @@ Say you earn $65,000 a year, are paid every two weeks (26 paychecks), file as si
 | Each paycheck | Amount |
 | --- | --- |
 | Gross pay | $2,500.00 |
-| 401(k), 5% | − $125.00 |
-| Health premiums (pre-tax) | − $75.00 |
-| Federal income tax | − $192.15 |
-| Social Security | − $150.35 |
-| Medicare | − $35.16 |
+| 401(k), 5% | − $125.00 |
+| Health premiums (pre-tax) | − $75.00 |
+| Federal income tax | − $192.15 |
+| Social Security | − $150.35 |
+| Medicare | − $35.16 |
 | Take-home pay | $1,922.33 |
 
 Over the year, that's $49,980.68 of take-home pay, with $4,996.00 of federal income tax withheld.

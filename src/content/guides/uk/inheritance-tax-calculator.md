@@ -51,8 +51,8 @@ Say an estate is worth £750,000, with £15,000 of debts and funeral costs. The 
 | Item | Amount |
 | --- | --- |
 | Estate after debts | £735,000 |
-| Nil-rate band | − £325,000 |
-| Residence nil-rate band | − £175,000 |
+| Nil-rate band | − £325,000 |
+| Residence nil-rate band | − £175,000 |
 | Taxable amount | £235,000 |
 | Inheritance Tax at 40% | **£94,000** |
 

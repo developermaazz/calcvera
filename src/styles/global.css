@@ -3200,7 +3200,7 @@ a:hover .card-arrow .icon {
   height: 16px;
 }
 
-/* Wide guide tables scroll sideways on small screens instead of widening the page. */
+/* On small screens, tighter cells let most guide tables fit; wider ones scroll sideways instead of widening the page. */
 @media (max-width: 640px) {
   .guide table,
   .prose table {
@@ -3208,6 +3208,46 @@ a:hover .card-arrow .icon {
     max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    /* Edge shadows show there's more to scroll; the surface-coloured covers move with the content and hide them at each end. */
+    background:
+      linear-gradient(to right, var(--surface) 30%, transparent) left / 32px 100% no-repeat local,
+      linear-gradient(to left, var(--surface) 30%, transparent) right / 32px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ink) 18%, transparent), transparent) left / 12px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink) 18%, transparent), transparent) right / 12px 100% no-repeat scroll,
+      var(--surface);
+  }
+
+  .guide th,
+  .guide td,
+  .prose th,
+  .prose td {
+    padding: 8px 8px;
+  }
+
+  /* The label column keeps room for a few words, so it doesn't break after every word when the figures are wide. */
+  .guide th:first-child,
+  .guide td:first-child,
+  .prose th:first-child,
+  .prose td:first-child {
+    padding-left: 12px;
+    min-width: 6em;
+  }
+
+  .guide th:last-child,
+  .guide td:last-child,
+  .prose th:last-child,
+  .prose td:last-child {
+    padding-right: 12px;
+  }
+
+  .guide thead th,
+  .prose thead th {
+    letter-spacing: 0.02em;
+  }
+
+  .guide-section[data-section^='example'],
+  .guide-section[data-section^='worked-example'] {
+    padding: var(--space-2);
   }
 }
 

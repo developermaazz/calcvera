@@ -42,8 +42,8 @@ Say you're buying a $22,000 used car. You're putting $2,000 down and trading in 
 | Item | Amount |
 | --- | --- |
 | Car price | $22,000.00 |
-| Down payment | − $2,000.00 |
-| Trade-in equity ($4,000 − $1,500) | − $2,500.00 |
+| Down payment | − $2,000.00 |
+| Trade-in equity ($4,000 − $1,500) | − $2,500.00 |
 | Sales tax (6% of $18,000) | + $1,080.00 |
 | Fees | + $600.00 |
 | **Amount financed** | **$19,180.00** |

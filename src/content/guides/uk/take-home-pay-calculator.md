@@ -52,9 +52,9 @@ Say you earn £35,000 in England, pay 5% into a net pay pension and have no stud
 | Item | Year | Month |
 | --- | --- | --- |
 | Gross pay | £35,000.00 | £2,916.67 |
-| Pension (5%) | − £1,750.00 | − £145.83 |
-| Income Tax | − £4,136.00 | − £344.67 |
-| National Insurance | − £1,794.40 | − £149.53 |
+| Pension (5%) | − £1,750.00 | − £145.83 |
+| Income Tax | − £4,136.00 | − £344.67 |
+| National Insurance | − £1,794.40 | − £149.53 |
 | **Take-home pay** | **£27,319.60** | **£2,276.63** |
 
 Because the pension comes off before tax, you pay Income Tax on £33,250 rather than £35,000. If your employer offered salary sacrifice instead, you'd also save National Insurance on the £1,750, and take home £140 more a year.
