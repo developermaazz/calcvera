@@ -115,6 +115,7 @@ public/                     robots.txt, ads.txt, _headers, fonts/, brand/ (logo 
 - Unfilled figures are `null` (type `Pending<T>`) with their VERIFY comment. Engines and pages read them only through `requireFigure()`, which fails the build while a figure is still null.
 - Each country config holds `taxYear`, and every tax calculator page shows "Updated for the [tax year] tax year".
 - Update windows: US in January, UK and Australia by April/July (new tax years), Canada in January, Pakistan after the June budget, India after the February budget. UK: also check all pages after each Budget.
+- Each new tax year, freeze the old figures in `tests/fixtures/taxYear<YYYY>.ts` for the outside checks, and test the new figures against the official tables in `tests/taxYear<YYYY>.test.ts`.
 
 ## 9. URLs and naming
 

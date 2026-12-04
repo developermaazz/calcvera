@@ -1,8 +1,8 @@
 ---
 h1: Canadian FHSA Calculator
-description: Free Canadian FHSA calculator for 2026. Project your First Home Savings Account balance, contributions and tax refunds, with limit warnings.
+description: Free Canadian FHSA calculator for 2027. Project your First Home Savings Account balance, contributions and tax refunds, with limit warnings.
 intro: Enter your planned contributions, timeline and province to project your First Home Savings Account balance and the tax refunds your contributions could earn.
-updated: 2026-10-16
+updated: 2027-01-01
 faqs:
   - q: How much can I contribute to an FHSA?
     a: Up to $8,000 of participation room in the year you open your first FHSA, and $8,000 a year after that, with a lifetime limit of $40,000. Up to $8,000 of unused room can be carried forward to a later year.
@@ -23,8 +23,8 @@ sources:
     url: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html
   - name: Canada Revenue Agency, Closing your FHSA
     url: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/closing-your-fhsa.html
-  - name: Canada Revenue Agency, 2026 tax rates and income brackets
-    url: https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html
+  - name: CRA, T4127 Payroll Deductions Formulas, 124th edition (January 2027)
+    url: https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
   - name: Revenu Québec, Income tax rates
     url: https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/
 ---
@@ -57,9 +57,9 @@ The same plan gives different refunds elsewhere:
 
 | Province and income | Refund per $8,000 |
 | --- | --- |
-| British Columbia, $60,000 | $1,832.01 |
+| British Columbia, $60,000 | $1,736.00 |
 | Ontario, $80,000 | $2,372.00 |
-| Alberta, $120,000 | $2,602.52 |
+| Alberta, $120,000 | $2,440.00 |
 | Quebec, $80,000 | $2,889.40 |
 
 If you can only manage $4,000 a year, you'd reach the same $40,000 in 10 years, and the extra years of growth would take the balance to $52,827.15 at 5%. Saving for longer earns more growth, but the 15-year limit and your home-buying plans decide how long you can wait.
@@ -72,7 +72,7 @@ If you can only manage $4,000 a year, you'd reach the same $40,000 in 10 years, 
 
 **Balance at year end = (balance at start + contribution) × (1 + return)**
 
-**Tax refund** = tax on your income − tax on your income minus the contribution. The calculator uses the 2026 federal and provincial tax brackets, basic personal amounts (including the federal and Manitoba phase-outs), the Ontario surtax and the 16.5% Quebec abatement. If you enter a marginal rate instead, the refund is contribution × that rate.
+**Tax refund** = tax on your income − tax on your income minus the contribution. The calculator uses the 2027 federal and provincial tax brackets (Quebec's are 2026's until Revenu Québec publishes 2027's), basic personal amounts (including the federal and Manitoba phase-outs), the Ontario surtax and the 16.5% Quebec abatement. If you enter a marginal rate instead, the refund is contribution × that rate.
 
 It assumes your income stays the same each year and that you deduct each contribution in the year you make it. It doesn't include other tax credits, the Ontario Health Premium or inflation.
 

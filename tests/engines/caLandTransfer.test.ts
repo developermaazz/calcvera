@@ -32,9 +32,12 @@ describe('official examples', () => {
     expect(run({ province: 'BC', price: 500_000, firstTimeBuyer: true }).total).toBe(0);
   });
 
-  it('Montréal $700,000 and Quebec $350,000 (2026)', () => {
-    expect(run({ province: 'QC', price: 700_000, inCity: true }).total).toBeCloseTo(9_349, 6);
-    expect(run({ province: 'QC', price: 350_000 }).total).toBeCloseTo(3_360.5, 6);
+  it('Montréal $700,000 and Quebec $350,000 (2027)', () => {
+    // Montréal's own 2027 example: a $700,000 tax base gives $9,303.50
+    // (https://montreal.ca/en/articles/how-property-transfer-duties-are-calculated-9279, updated 24 Nov 2026).
+    expect(run({ province: 'QC', price: 700_000, inCity: true }).total).toBeCloseTo(9_303.5, 6);
+    // Quebec 2027 brackets: 0.5% × 64,400 + 1% × 258,200 + 1.5% × 27,400 = 322 + 2,582 + 411.
+    expect(run({ province: 'QC', price: 350_000 }).total).toBeCloseTo(3_315, 6);
   });
 });
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { requireFigure } from '../../src/countries';
-import { us } from '../../src/countries/us';
+// 2026 figures: the outside checks in this file were verified against 2026 sources (2027 checks: tests/taxYear2027.test.ts).
+import { us2026 as us } from '../fixtures/taxYear2026';
 import {
   calculatePaycheck,
   tentativeAnnualWithholding,

@@ -1,8 +1,8 @@
 ---
 h1: Canadian Land Transfer Tax Calculator
-description: "Free land transfer tax calculator for 2026: Ontario, Toronto, BC, Quebec, Montréal, Manitoba and the Maritimes, with first-time buyer rebates."
+description: "Free land transfer tax calculator for 2027: Ontario, Toronto, BC, Quebec, Montréal, Manitoba and the Maritimes, with first-time buyer rebates."
 intro: Choose your province and enter the purchase price to see the land transfer tax you'll pay, including Toronto's municipal tax or Montréal's rates, and any first-time buyer rebate or exemption.
-updated: 2026-10-20
+updated: 2027-01-01
 faqs:
   - q: How much is land transfer tax in Ontario?
     a: Ontario charges 0.5% on the first $55,000, 1% to $250,000, 1.5% to $400,000, 2% above that, and 2.5% over $2 million for a home with one or two single-family residences. On a $700,000 home, that's $10,475.
@@ -11,7 +11,7 @@ faqs:
   - q: Do first-time buyers pay land transfer tax?
     a: In Ontario, first-time buyers can get a refund of up to $4,000, and up to $4,475 more in Toronto. In BC, eligible first-time buyers pay no tax on homes up to $500,000 and save up to $8,000 on homes up to $835,000, reducing to nothing at $860,000. In PEI, eligible first-time buyers are exempt.
   - q: What is the welcome tax in Quebec?
-    a: Quebec's transfer duties, often called the welcome tax, are charged by your municipality. For 2026, the rates are 0.5% on the first $62,900, 1% to $315,000 and 1.5% above that, on the higher of the price and the market value. Montréal has higher rates above $552,300.
+    a: Quebec's transfer duties, often called the welcome tax, are charged by your municipality. For 2027, the rates are 0.5% on the first $64,400, 1% to $322,600 and 1.5% above that, on the higher of the price and the market value. Montréal has higher rates above $552,300.
   - q: Is there land transfer tax in Alberta?
     a: This calculator covers Ontario, British Columbia, Quebec, Manitoba, Nova Scotia, New Brunswick and Prince Edward Island. Alberta, Saskatchewan, Newfoundland and Labrador and the territories aren't included; check with your land titles office for the fees that apply.
   - q: When do I pay land transfer tax?
@@ -54,8 +54,8 @@ Here's the land transfer tax on a $700,000 home in each place, without first-tim
 | Ontario (outside Toronto) | $10,475 | 1.5% |
 | Toronto | $20,950 | 3.0% |
 | British Columbia | $12,000 | 1.71% |
-| Quebec (provincial rates) | $8,610.50 | 1.23% |
-| Montréal | $9,349 | 1.34% |
+| Quebec (provincial rates) | $8,565 | 1.22% |
+| Montréal | $9,303.50 | 1.33% |
 | Manitoba | $11,650 | 1.66% |
 | Nova Scotia (Halifax, 1.5%) | $10,500 | 1.5% |
 | New Brunswick | $7,000 | 1% |

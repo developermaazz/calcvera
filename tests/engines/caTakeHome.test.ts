@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { caTaxParamsByProvince } from '../../src/calculators/caTax';
 import { requireFigure } from '../../src/countries';
-import { ca } from '../../src/countries/ca';
+// 2026 figures: the outside checks in this file were verified against 2026 sources (2027 checks: tests/taxYear2027.test.ts).
+import { ca2026 as ca } from '../fixtures/taxYear2026';
 import { calculateCaTakeHome, ontarioHealthPremium, validateCaTakeHomeInput, type CaTakeHomeParams } from '../../src/engines/caTakeHome';
 
 /*

@@ -10,7 +10,7 @@ export const ca: CountryConfig = {
   locale: 'en-CA',
   currency: 'CAD',
   currencySymbol: '$',
-  taxYear: '2026',
+  taxYear: '2027',
   launched: true,
   detect: {
     timezones: [
@@ -31,16 +31,17 @@ export const ca: CountryConfig = {
   },
   incomeTax: {
     label: 'Federal income tax',
-    // VERIFY: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/income-tax/reducing-remuneration-subject-income-tax.html (2026). Maximum BPA; it phases down to $14,829 between $181,440 and $258,482. Checked 16 Oct 2026.
-    allowance: 16_452,
+    // VERIFY: CRA T4127 January 2027 (124th edition), chapter 2, BPAF: https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+    // (2027). Maximum BPA; it phases down to $15,214 between $186,157 and $265,203. Checked 4 Dec 2026.
+    allowance: 16_879,
     allowanceLabel: 'Basic personal amount',
     bands: [
-      // VERIFY: same CRA page (2026). Lowest rate is 14% for 2026 onwards (14.5% blended for 2025). Checked 16 Oct 2026.
-      { from: 0, to: 58_523, rate: 0.14 },
-      { from: 58_523, to: 117_045, rate: 0.205 },
-      { from: 117_045, to: 181_440, rate: 0.26 },
-      { from: 181_440, to: 258_482, rate: 0.29 },
-      { from: 258_482, to: null, rate: 0.33 },
+      // VERIFY: same T4127, Table 8.1 federal rates and thresholds (2027). Checked 4 Dec 2026.
+      { from: 0, to: 60_044, rate: 0.14 },
+      { from: 60_044, to: 120_088, rate: 0.205 },
+      { from: 120_088, to: 186_157, rate: 0.26 },
+      { from: 186_157, to: 265_203, rate: 0.29 },
+      { from: 265_203, to: null, rate: 0.33 },
     ],
   },
   defaults: {
@@ -84,14 +85,15 @@ export const ca: CountryConfig = {
       longAmortizationSurcharge: 0.002,
     },
     payroll: {
-      // VERIFY: CRA T4127 January 2026, tables 8.3–8.7 and 8.2:
+      // VERIFY: CRA T4127 January 2027 (124th edition), tables 8.3–8.7 and 8.2:
       // https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
-      // (CPP: basic exemption $3,500, YMPE $74,600, YAMPE $85,000, base 4.95%, first additional 1%, second additional 4%;
-      // EI outside Quebec: $68,900 maximum insurable earnings, 1.63%; Canada employment amount $1,501). Checked 20 Oct 2026.
-      cpp: { basicExemption: 3_500, ympe: 74_600, yampe: 85_000, baseRate: 0.0495, firstAdditionalRate: 0.01, secondAdditionalRate: 0.04 },
-      ei: { maxInsurableEarnings: 68_900, rate: 0.0163 },
-      canadaEmploymentAmount: 1_501,
-      // VERIFY: same T4127 page, Ontario Health Premium (V2) formula. Checked 20 Oct 2026.
+      // (CPP: basic exemption $3,500, YMPE $76,700, YAMPE $87,400, base 4.75% (cut from 4.95% from 1 January 2027, announced
+      // 28 April 2026), first additional 1%, second additional 4%; EI outside Quebec: $70,800 maximum insurable earnings, 1.64%;
+      // Canada employment amount $1,540). Checked 4 Dec 2026.
+      cpp: { basicExemption: 3_500, ympe: 76_700, yampe: 87_400, baseRate: 0.0475, firstAdditionalRate: 0.01, secondAdditionalRate: 0.04 },
+      ei: { maxInsurableEarnings: 70_800, rate: 0.0164 },
+      canadaEmploymentAmount: 1_540,
+      // VERIFY: same T4127 page, Ontario Health Premium (V2) formula (2027, unchanged). Checked 4 Dec 2026.
       ontarioHealthPremium: [
         { from: 20_000, base: 0, rate: 0.06, cap: 300 },
         { from: 36_000, base: 300, rate: 0.06, cap: 450 },
@@ -102,9 +104,9 @@ export const ca: CountryConfig = {
     },
     registered: {
       // VERIFY: https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html
-      // (2026: TFSA dollar limit $7,000; RRSP dollar limit $33,810). Checked 20 Oct 2026.
-      tfsaLimit: 7_000,
-      rrspDollarLimit: 33_810,
+      // (2027: TFSA dollar limit $7,500; RRSP dollar limit $35,390). Checked 4 Dec 2026.
+      tfsaLimit: 7_500,
+      rrspDollarLimit: 35_390,
       // VERIFY: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/contributions-affect-your-rrsp-prpp-deduction-limit.html
       // (18% of earned income in the previous year, up to the yearly limit). Checked 20 Oct 2026.
       rrspIncomeRate: 0.18,
@@ -187,22 +189,23 @@ export const ca: CountryConfig = {
       },
       quebec: {
         // VERIFY: https://www.quebec.ca/gouvernement/gestion-municipale/finances-fiscalite-municipales/fiscalite/droits-mutations-immobilieres
-        // (2026: 0.5% to $62,900; 1% to $315,000; 1.5% over $315,000; municipalities may set a higher rate over $500,000).
-        // Checked 20 Oct 2026.
-        year: '2026',
+        // (2027: 0.5% to $64,400; 1% to $322,600; 1.5% over $322,600; municipalities may set a higher rate over $500,000; page
+        // updated 25 Nov 2026). Checked 4 Dec 2026.
+        year: '2027',
         bands: [
-          { from: 0, to: 62_900, rate: 0.005 },
-          { from: 62_900, to: 315_000, rate: 0.01 },
-          { from: 315_000, to: null, rate: 0.015 },
+          { from: 0, to: 64_400, rate: 0.005 },
+          { from: 64_400, to: 322_600, rate: 0.01 },
+          { from: 322_600, to: null, rate: 0.015 },
         ],
       },
       montreal: {
-        // VERIFY: https://montreal.ca/en/articles/how-property-transfer-duties-are-calculated-9279 (2026 brackets). Checked 20 Oct 2026.
-        year: '2026',
+        // VERIFY: https://montreal.ca/en/articles/how-property-transfer-duties-are-calculated-9279 (2027 brackets, from January 1, 2027;
+        // page updated 24 Nov 2026). Checked 4 Dec 2026.
+        year: '2027',
         bands: [
-          { from: 0, to: 62_900, rate: 0.005 },
-          { from: 62_900, to: 315_000, rate: 0.01 },
-          { from: 315_000, to: 552_300, rate: 0.015 },
+          { from: 0, to: 64_400, rate: 0.005 },
+          { from: 64_400, to: 322_600, rate: 0.01 },
+          { from: 322_600, to: 552_300, rate: 0.015 },
           { from: 552_300, to: 1_104_700, rate: 0.02 },
           { from: 1_104_700, to: 2_136_500, rate: 0.025 },
           { from: 2_136_500, to: 3_113_000, rate: 0.035 },
@@ -220,24 +223,26 @@ export const ca: CountryConfig = {
       // first-time home buyers exempt). Checked 20 Oct 2026.
       pei: { rate: 0.01, lowValueExemptUpTo: 30_000 },
     },
-    // Brackets, all except QC: https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html (2026)
-    // Basic personal amounts, all except QC: CRA T4127 (122nd edition, January 2026):
-    // https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
-    // QC: https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/ and
+    // Brackets and basic personal amounts, all except QC: CRA T4127 January 2027 (124th edition), Table 8.1, Table 8.2 and
+    // chapter 2 (BPAMB, BPAYT): https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+    // No 2027 indexing for BC (paused 2027–2030), MB or PE. NL's BPA is $15,000 plus indexing. Manitoba's thresholds are
+    // $47,000 and $100,000 (the 2026 values here were wrongly indexed; CRA's T4032MB 2026 also shows $47,000 and $100,000).
+    // VERIFY: all values below except QC checked 4 Dec 2026 (2027 tax year).
+    // QC: still the 2026 figures, because Revenu Québec hasn't published 2027 yet (checked 4 Dec 2026); recheck in January:
+    // https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/ and
     // https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2026/ (BPA $18,952)
-    // VERIFY: all values below checked 16 Oct 2026 (2026 tax year).
     provinces: [
       {
         code: 'AB',
         name: 'Alberta',
-        basicPersonalAmount: 22_769,
+        basicPersonalAmount: 23_225,
         bands: [
-          { from: 0, to: 61_200, rate: 0.08 },
-          { from: 61_200, to: 154_259, rate: 0.1 },
-          { from: 154_259, to: 185_111, rate: 0.12 },
-          { from: 185_111, to: 246_813, rate: 0.13 },
-          { from: 246_813, to: 370_220, rate: 0.14 },
-          { from: 370_220, to: null, rate: 0.15 },
+          { from: 0, to: 62_424, rate: 0.08 },
+          { from: 62_424, to: 157_344, rate: 0.1 },
+          { from: 157_344, to: 188_813, rate: 0.12 },
+          { from: 188_813, to: 251_750, rate: 0.13 },
+          { from: 251_750, to: 377_625, rate: 0.14 },
+          { from: 377_625, to: null, rate: 0.15 },
         ],
       },
       {
@@ -260,79 +265,79 @@ export const ca: CountryConfig = {
         basicPersonalAmount: 15_780,
         basicPersonalAmountPhaseOut: { start: 200_000, end: 400_000, minimum: 0 },
         bands: [
-          { from: 0, to: 47_564, rate: 0.108 },
-          { from: 47_564, to: 101_200, rate: 0.1275 },
-          { from: 101_200, to: null, rate: 0.174 },
+          { from: 0, to: 47_000, rate: 0.108 },
+          { from: 47_000, to: 100_000, rate: 0.1275 },
+          { from: 100_000, to: null, rate: 0.174 },
         ],
       },
       {
         code: 'NB',
         name: 'New Brunswick',
-        basicPersonalAmount: 13_664,
+        basicPersonalAmount: 14_019,
         bands: [
-          { from: 0, to: 52_333, rate: 0.094 },
-          { from: 52_333, to: 104_666, rate: 0.14 },
-          { from: 104_666, to: 193_861, rate: 0.16 },
-          { from: 193_861, to: null, rate: 0.195 },
+          { from: 0, to: 53_693, rate: 0.094 },
+          { from: 53_693, to: 107_388, rate: 0.14 },
+          { from: 107_388, to: 198_902, rate: 0.16 },
+          { from: 198_902, to: null, rate: 0.195 },
         ],
       },
       {
         code: 'NL',
         name: 'Newfoundland and Labrador',
-        basicPersonalAmount: 11_188,
+        basicPersonalAmount: 15_495,
         bands: [
-          { from: 0, to: 44_678, rate: 0.087 },
-          { from: 44_678, to: 89_354, rate: 0.145 },
-          { from: 89_354, to: 159_528, rate: 0.158 },
-          { from: 159_528, to: 223_340, rate: 0.178 },
-          { from: 223_340, to: 285_319, rate: 0.198 },
-          { from: 285_319, to: 570_638, rate: 0.208 },
-          { from: 570_638, to: 1_141_275, rate: 0.213 },
-          { from: 1_141_275, to: null, rate: 0.218 },
+          { from: 0, to: 46_152, rate: 0.087 },
+          { from: 46_152, to: 92_303, rate: 0.145 },
+          { from: 92_303, to: 164_792, rate: 0.158 },
+          { from: 164_792, to: 230_710, rate: 0.178 },
+          { from: 230_710, to: 294_734, rate: 0.198 },
+          { from: 294_734, to: 589_469, rate: 0.208 },
+          { from: 589_469, to: 1_178_938, rate: 0.213 },
+          { from: 1_178_938, to: null, rate: 0.218 },
         ],
       },
       {
         code: 'NS',
         name: 'Nova Scotia',
-        basicPersonalAmount: 11_932,
+        basicPersonalAmount: 12_350,
         bands: [
-          { from: 0, to: 30_995, rate: 0.0879 },
-          { from: 30_995, to: 61_991, rate: 0.1495 },
-          { from: 61_991, to: 97_417, rate: 0.1667 },
-          { from: 97_417, to: 157_124, rate: 0.175 },
-          { from: 157_124, to: null, rate: 0.21 },
+          { from: 0, to: 32_080, rate: 0.0879 },
+          { from: 32_080, to: 64_160, rate: 0.1495 },
+          { from: 64_160, to: 100_827, rate: 0.1667 },
+          { from: 100_827, to: 162_624, rate: 0.175 },
+          { from: 162_624, to: null, rate: 0.21 },
         ],
       },
       {
         code: 'NT',
         name: 'Northwest Territories',
-        basicPersonalAmount: 18_198,
+        basicPersonalAmount: 18_672,
         bands: [
-          { from: 0, to: 53_003, rate: 0.059 },
-          { from: 53_003, to: 106_009, rate: 0.086 },
-          { from: 106_009, to: 172_346, rate: 0.122 },
-          { from: 172_346, to: null, rate: 0.1405 },
+          { from: 0, to: 54_381, rate: 0.059 },
+          { from: 54_381, to: 108_765, rate: 0.086 },
+          { from: 108_765, to: 176_827, rate: 0.122 },
+          { from: 176_827, to: null, rate: 0.1405 },
         ],
       },
       {
         code: 'NU',
         name: 'Nunavut',
-        basicPersonalAmount: 19_659,
+        basicPersonalAmount: 20_170,
         bands: [
-          { from: 0, to: 55_801, rate: 0.04 },
-          { from: 55_801, to: 111_602, rate: 0.07 },
-          { from: 111_602, to: 181_439, rate: 0.09 },
-          { from: 181_439, to: null, rate: 0.115 },
+          { from: 0, to: 57_252, rate: 0.04 },
+          { from: 57_252, to: 114_503, rate: 0.07 },
+          { from: 114_503, to: 186_156, rate: 0.09 },
+          { from: 186_156, to: null, rate: 0.115 },
         ],
       },
       {
         code: 'ON',
         name: 'Ontario',
-        basicPersonalAmount: 12_989,
+        basicPersonalAmount: 13_261,
         bands: [
-          { from: 0, to: 53_891, rate: 0.0505 },
-          { from: 53_891, to: 107_785, rate: 0.0915 },
-          { from: 107_785, to: 150_000, rate: 0.1116 },
+          { from: 0, to: 55_023, rate: 0.0505 },
+          { from: 55_023, to: 110_049, rate: 0.0915 },
+          { from: 110_049, to: 150_000, rate: 0.1116 },
           { from: 150_000, to: 220_000, rate: 0.1216 },
           { from: 220_000, to: null, rate: 0.1316 },
         ],
@@ -364,36 +369,36 @@ export const ca: CountryConfig = {
       {
         code: 'SK',
         name: 'Saskatchewan',
-        basicPersonalAmount: 20_381,
+        basicPersonalAmount: 21_411,
         bands: [
-          { from: 0, to: 54_532, rate: 0.105 },
-          { from: 54_532, to: 155_805, rate: 0.125 },
-          { from: 155_805, to: null, rate: 0.145 },
+          { from: 0, to: 55_950, rate: 0.105 },
+          { from: 55_950, to: 159_856, rate: 0.125 },
+          { from: 159_856, to: null, rate: 0.145 },
         ],
       },
       {
         code: 'YT',
         name: 'Yukon',
         // Yukon's basic personal amount follows the federal amount and phase-out.
-        basicPersonalAmount: 16_452,
-        basicPersonalAmountPhaseOut: { start: 181_440, end: 258_482, minimum: 14_829 },
+        basicPersonalAmount: 16_879,
+        basicPersonalAmountPhaseOut: { start: 186_157, end: 265_203, minimum: 15_214 },
         bands: [
-          { from: 0, to: 58_523, rate: 0.064 },
-          { from: 58_523, to: 117_045, rate: 0.09 },
-          { from: 117_045, to: 181_440, rate: 0.109 },
-          { from: 181_440, to: 500_000, rate: 0.128 },
+          { from: 0, to: 60_044, rate: 0.064 },
+          { from: 60_044, to: 120_088, rate: 0.09 },
+          { from: 120_088, to: 186_157, rate: 0.109 },
+          { from: 186_157, to: 500_000, rate: 0.128 },
           { from: 500_000, to: null, rate: 0.15 },
         ],
       },
     ],
     extras: {
-      // VERIFY: CRA T4127 January 2026 (federal BPA minimum $14,829 at net income $258,482+, phase-out from $181,440). Checked 16 Oct 2026.
-      basicPersonalAmountMinimum: 14_829,
-      // VERIFY: https://www.canada.ca/content/dam/cra-arc/migration/cra-arc/tx/bsnss/tpcs/pyrll/t4032/2026/t4032-qc-1-26e.pdf (16.5%, 2026). Checked 16 Oct 2026.
+      // VERIFY: CRA T4127 January 2027, chapter 2 (federal BPA minimum $15,214 at net income $265,203+, phase-out from $186,157). Checked 4 Dec 2026.
+      basicPersonalAmountMinimum: 15_214,
+      // VERIFY: CRA T4127 January 2027, Table 8.2 and the Quebec T1 formula (16.5%, 2027). Checked 4 Dec 2026.
       quebecAbatement: 0.165,
-      // VERIFY: https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html
-      // (20% of basic Ontario tax over $5,818, plus 36% over $7,446, 2026). Checked 16 Oct 2026.
-      ontarioSurtax: { firstThreshold: 5_818, firstRate: 0.2, secondThreshold: 7_446, secondRate: 0.36 },
+      // VERIFY: CRA T4127 January 2027, chapter 5, Ontario surtax V1 (20% of basic Ontario tax over $5,940, plus 36% over $7,603, 2027).
+      // Checked 4 Dec 2026.
+      ontarioSurtax: { firstThreshold: 5_940, firstRate: 0.2, secondThreshold: 7_603, secondRate: 0.36 },
     },
   },
 };
