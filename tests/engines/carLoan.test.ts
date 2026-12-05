@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { createFormatters } from '../../src/lib/format';
+import { amount, guideTable } from '../helpers/guideTable';
 import { calculateCarLoan, carSalesTax, validateCarLoanInput, type CarLoanInput } from '../../src/engines/carLoan';
 
 /*
@@ -96,5 +98,48 @@ describe('validateCarLoanInput', () => {
 
   it('throws instead of returning NaN', () => {
     expect(() => calculateCarLoan({ ...base, termMonths: 0 })).toThrow(RangeError);
+  });
+});
+
+describe('guide figures (US used car loan guide)', () => {
+  // Compared as the calculator displays them.
+  const fmt = createFormatters('en-US', 'USD');
+  const guide = 'us/used-car-loan-calculator';
+  // The amount borrowed entered as the price, with nothing else added or taken off.
+  // Differences in the text are between figures as displayed (to the cent), so a reader can check the subtraction.
+  const gap = (a: number, b: number) => fmt.money(Math.round(a * 100) / 100 - Math.round(b * 100) / 100);
+  const borrow = (amount: number, aprPercent: number, termMonths: number) =>
+    calculateCarLoan({ ...base, price: amount, downPayment: 0, tradeInValue: 0, tradeInOwed: 0, salesTaxPercent: 0, fees: 0, aprPercent, termMonths });
+
+  it('payment grids for $15,000, $20,000 and $30,000 match the engine', () => {
+    for (const amountBorrowed of [15_000, 20_000, 30_000]) {
+      const rows = guideTable(guide, `### ${fmt.moneyWhole(amountBorrowed)} car loan`);
+      expect(rows.map((r) => r[0])).toEqual(['5%', '7%', '9%']);
+      for (const [aprCell = '', ...payments] of rows) {
+        const apr = amount(aprCell);
+        expect(payments, `${amountBorrowed} at ${aprCell}`).toEqual([48, 60, 72].map((m) => fmt.money(borrow(amountBorrowed, apr, m).loan!.monthlyPayment)));
+      }
+    }
+  });
+
+  it('$20,000 at 7%: 72 months instead of 48', () => {
+    const short = borrow(20_000, 7, 48);
+    const long = borrow(20_000, 7, 72);
+    expect(gap(short.loan!.monthlyPayment, long.loan!.monthlyPayment)).toBe('$137.94');
+    expect([gap(long.totalInterest, short.totalInterest), fmt.money(long.totalInterest), fmt.money(short.totalInterest)]).toEqual(['$1,562.18', '$4,550.57', '$2,988.39']);
+  });
+
+  it('worked example tables match the engine', () => {
+    const r = calculateCarLoan(base);
+    const built = guideTable(guide, '## Example: a $22,000 used car').map((row) => amount(row[1] ?? ''));
+    expect(built).toEqual([22_000, 2_000, r.tradeInEquity, r.salesTax, 600, r.loanAmount]);
+    const changes: Partial<CarLoanInput>[] = [{ termMonths: 48 }, { termMonths: 72 }, { aprPercent: 6.5 }, { aprPercent: 12.5 }];
+    const rows = guideTable(guide, 'Now compare the rate with the term:');
+    expect(rows).toHaveLength(changes.length);
+    rows.forEach(([label, payment, interest], i) => {
+      const c = calculateCarLoan({ ...base, ...changes[i] });
+      expect([payment, interest], label).toEqual([fmt.money(c.loan!.monthlyPayment), fmt.money(c.totalInterest)]);
+    });
+    expect(gap(calculateCarLoan({ ...base, aprPercent: 12.5 }).totalInterest, calculateCarLoan({ ...base, aprPercent: 6.5 }).totalInterest)).toBe('$3,373.91');
   });
 });
