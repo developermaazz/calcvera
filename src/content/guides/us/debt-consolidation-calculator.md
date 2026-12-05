@@ -2,7 +2,7 @@
 h1: US Debt Consolidation Calculator
 description: Free US debt consolidation calculator. Compare paying off up to 10 debts as they are with one consolidation loan, including fees and break-even.
 intro: Enter your current debts and a consolidation loan offer to see whether one loan would save money, how your monthly payment would change and when the fee pays for itself.
-updated: 2026-10-16
+updated: 2026-12-05
 faqs:
   - q: Is debt consolidation a good idea?
     a: It can be when the new loan's rate is clearly lower than the average rate on your debts and the fee doesn't wipe out the savings. Enter your real numbers above. If the result shows an extra cost or a late break-even month, keeping your current debts may be cheaper.
@@ -16,6 +16,15 @@ faqs:
     a: That's a personal decision, but the main risk with consolidation is running the cards back up. Whatever you decide, avoid adding new balances while you repay the loan.
   - q: Does this include balance transfer cards?
     a: No. This calculator compares a fixed-rate installment loan. Balance transfer cards have introductory rates that end after a set time, which works differently.
+sources:
+  - name: Consumer Financial Protection Bureau, How to reduce your debt (snowball and highest interest rate methods)
+    url: https://www.consumerfinance.gov/about-us/blog/how-reduce-your-debt/
+  - name: Regulation Z § 1026.18(k), prepayment disclosures
+    url: https://www.consumerfinance.gov/rules-policy/regulations/1026/18/
+checked:
+  against: "calculator.net's loan and credit card calculators"
+  date: 2026-10-18
+  result: "The new loan's payment ($594.31) and interest ($2,974.07) match exactly. The current debts, each checked on its own, total $6,955.86 of interest there and $6,956.53 here, a gap of cents from monthly rounding."
 ---
 
 ## How to use this calculator

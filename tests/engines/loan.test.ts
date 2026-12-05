@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { calculateLoan, monthlyPayment, summariseByYear, validateLoanInput } from '../../src/engines/loan';
+import { amount, guideTable } from '../helpers/guideTable';
 
 /*
  * OUTSIDE CHECK (calculator.net loan calculator, 18 Oct 2026): all three cases match exactly:
@@ -175,5 +176,53 @@ describe('guide figures (src/content/guides/us/loan-calculator.md, $10,000 FAQ)'
     expect(pay(7.5, 7).monthlyPayment).toBeCloseTo(153.38, 2);
     expect(pay(7.5, 5).totalInterest).toBeCloseTo(2_022.77, 2);
     expect(pay(12, 5).monthlyPayment).toBeCloseTo(222.44, 2);
+  });
+});
+
+describe('guide figures (US and UK loan guides, loan amount tables)', () => {
+  const pay = (principal: number, aprPercent: number, termMonths: number) => calculateLoan({ principal, aprPercent, termMonths });
+
+  it('US table: every payment at 7.5% APR over 3, 5 and 7 years', () => {
+    const rows = guideTable('us/loan-calculator', '## Monthly payments on common loan amounts');
+    expect(rows).toHaveLength(6);
+    for (const [loan = '', ...cells] of rows) {
+      [36, 60, 84].forEach((months, i) => {
+        expect(pay(amount(loan), 7.5, months).monthlyPayment, `${loan} over ${months} months`).toBeCloseTo(amount(cells[i]!), 2);
+      });
+    }
+  });
+
+  it('US text: $40,000 and $50,000 over 3, 5 and 7 years', () => {
+    const months = [36, 60, 84];
+    expect(months.map((m) => pay(40_000, 7.5, m).monthlyPayment.toFixed(2))).toEqual(['1244.25', '801.52', '613.53']);
+    expect(months.map((m) => pay(50_000, 7.5, m).monthlyPayment.toFixed(2))).toEqual(['1555.31', '1001.90', '766.91']);
+  });
+
+  it('US text: $30,000 over 7 years instead of 5', () => {
+    const five = pay(30_000, 7.5, 60);
+    const seven = pay(30_000, 7.5, 84);
+    expect(five.monthlyPayment - seven.monthlyPayment).toBeCloseTo(140.99, 2);
+    expect(seven.totalInterest).toBeCloseTo(8_652.46, 2);
+    expect(five.totalInterest).toBeCloseTo(6_068.31, 2);
+    expect(seven.totalInterest - five.totalInterest).toBeCloseTo(2_584.15, 2);
+  });
+
+  it('UK table: monthly repayments over 3 and 5 years and the 5-year interest at 6.9% APR', () => {
+    const rows = guideTable('uk/loan-calculator', '## Monthly repayments on common loan amounts');
+    expect(rows).toHaveLength(8);
+    for (const [loan = '', three = '', five = '', interest = ''] of rows) {
+      expect(pay(amount(loan), 6.9, 36).monthlyPayment, `${loan} over 3 years`).toBeCloseTo(amount(three), 2);
+      expect(pay(amount(loan), 6.9, 60).monthlyPayment, `${loan} over 5 years`).toBeCloseTo(amount(five), 2);
+      expect(pay(amount(loan), 6.9, 60).totalInterest, `${loan} interest over 5 years`).toBeCloseTo(amount(interest), 2);
+    }
+  });
+
+  it('UK text: £10,000 over 3 years instead of 5', () => {
+    const three = pay(10_000, 6.9, 36);
+    const five = pay(10_000, 6.9, 60);
+    expect(three.monthlyPayment - five.monthlyPayment).toBeCloseTo(110.77, 2);
+    expect(five.totalCost - three.totalCost).toBeCloseTo(753.13, 2);
+    expect(three.totalCost).toBeCloseTo(11_099.3, 2);
+    expect(five.totalCost).toBeCloseTo(11_852.43, 2);
   });
 });

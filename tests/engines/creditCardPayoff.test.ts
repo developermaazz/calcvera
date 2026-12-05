@@ -5,6 +5,8 @@ import {
   validateCardPayoffInput,
   type CardPayoffInput,
 } from '../../src/engines/debtPayoff';
+import { createFormatters, formatDuration } from '../../src/lib/format';
+import { amount, guideTable, guideTableHeader } from '../helpers/guideTable';
 
 /*
  * OUTSIDE CHECK (calculator.net credit card calculator, 18 Oct 2026):
@@ -166,5 +168,83 @@ describe('guide figures (src/content/guides/uk/credit-card-payoff-calculator.md)
     }
     expect(first18(106).principal).toBeLessThan(first18(106).interest);
     expect(first18(107).principal).toBeGreaterThan(first18(107).interest);
+  });
+});
+
+describe('guide figures (US and UK card guides, payoff tables)', () => {
+  const usd = createFormatters('en-US', 'USD');
+  const gbp = createFormatters('en-GB', 'GBP');
+  const card = (balance: number, aprPercent: number, monthlyPayment: number): CardPayoffInput => ({ balance, aprPercent, mode: 'payment', monthlyPayment, targetMonths: 24 });
+  /** A grid cell as the guide shows it: months to clear, or "Never" when the calculator rejects the payment. */
+  const months = (input: CardPayoffInput) => {
+    const errors = validateCardPayoffInput(input);
+    if (errors.length > 0) {
+      expect(errors.map((e) => e.field)).toEqual(['monthlyPayment']);
+      return 'Never';
+    }
+    return String(calculateCardPayoff(input).months);
+  };
+  const checkGrid = (guide: string, heading: string, aprPercent: number, payments: number[]) => {
+    // The payments come from the column headings ("Pay $100").
+    expect(guideTableHeader(guide, heading).slice(1).map(amount)).toEqual(payments);
+    const rows = guideTable(guide, heading);
+    expect(rows).toHaveLength(6);
+    for (const [balanceCell = '', ...cells] of rows) {
+      expect(cells, balanceCell).toEqual(payments.map((p) => months(card(amount(balanceCell), aprPercent, p))));
+    }
+  };
+  const checkRates = (guide: string, heading: string, balance: number, payment: number, fmt: typeof usd) => {
+    const rows = guideTable(guide, heading);
+    expect(rows).toHaveLength(5);
+    return rows.map(([rateCell = '', monthsCell, interestCell]) => {
+      const r = calculateCardPayoff(card(balance, amount(rateCell), payment));
+      expect([monthsCell, interestCell], rateCell).toEqual([String(r.months), fmt.money(r.totalInterest)]);
+      return r;
+    });
+  };
+
+  it('US example table matches the engine and the calculator wording', () => {
+    for (const [paymentCell = '', time, interest] of guideTable('us/credit-card-payoff-calculator', '## Example: a $5,000 balance at 21.99% APR')) {
+      const r = calculateCardPayoff(card(5_000, 21.99, amount(paymentCell)));
+      expect([time, interest], paymentCell).toEqual([`${r.months} months (${formatDuration(r.months)})`, usd.money(r.totalInterest)]);
+    }
+  });
+
+  it('US balance grid at 21.99% and the text under it', () => {
+    checkGrid('us/credit-card-payoff-calculator', '## How long common balances take to pay off', 21.99, [100, 200, 300, 500]);
+    expect(usd.money(calculateCardPayoff(card(7_500, 21.99, 200)).firstMonthInterest)).toBe('$137.44');
+    const at200 = calculateCardPayoff(card(10_000, 21.99, 200));
+    const at300 = calculateCardPayoff(card(10_000, 21.99, 300));
+    expect([at200.months, usd.money(at200.totalInterest), at300.months, usd.money(at300.totalInterest)]).toEqual([137, '$17,313.65', 52, '$5,591.38']);
+  });
+
+  it('US $5,000 at $200 by rate: 30% costs nearly three times the interest of 15%', () => {
+    const r = checkRates('us/credit-card-payoff-calculator', '### $5,000 at $200 a month, at different rates', 5_000, 200, usd);
+    const ratio = r.at(-1)!.totalInterest / r[0]!.totalInterest;
+    expect(ratio).toBeGreaterThan(2.75);
+    expect(ratio).toBeLessThan(3);
+  });
+
+  it('UK example table matches the calculator wording', () => {
+    for (const [paymentCell = '', time, interest] of guideTable('uk/credit-card-payoff-calculator', '## Example: £3,000 at 24.9%')) {
+      const r = calculateCardPayoff(card(3_000, 24.9, amount(paymentCell)));
+      expect([time, interest], paymentCell).toEqual([formatDuration(r.months), gbp.money(r.totalInterest)]);
+    }
+  });
+
+  it('UK balance grid at 24.9% and the text under it', () => {
+    checkGrid('uk/credit-card-payoff-calculator', '## How long common balances take to clear', 24.9, [100, 150, 200, 300]);
+    expect(gbp.money(calculateCardPayoff(card(5_000, 24.9, 150)).firstMonthInterest)).toBe('£103.75');
+    const at150 = calculateCardPayoff(card(5_000, 24.9, 150));
+    const at200 = calculateCardPayoff(card(5_000, 24.9, 200));
+    expect([at150.months, gbp.money(at150.totalInterest), at200.months, gbp.money(at200.totalInterest)]).toEqual([58, '£3,593.61', 36, '£2,122.71']);
+  });
+
+  it('UK £3,000 at £100 by rate: months rise each step, 6 years and over three times the interest at 34.9%', () => {
+    const r = checkRates('uk/credit-card-payoff-calculator', '### £3,000 at £100 a month, at different rates', 3_000, 100, gbp);
+    expect(r.map((x) => x.months)).toEqual([...r.map((x) => x.months)].sort((a, b) => a - b));
+    expect(new Set(r.map((x) => x.months)).size).toBe(r.length);
+    expect(formatDuration(r.at(-1)!.months)).toBe('6 years');
+    expect(r.at(-1)!.totalInterest / r[0]!.totalInterest).toBeGreaterThan(3);
   });
 });

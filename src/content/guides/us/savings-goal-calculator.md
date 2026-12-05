@@ -2,7 +2,7 @@
 h1: US Savings Goal Calculator
 description: "Free US savings goal calculator: find how much to save each month to reach a goal by a date, or how long your monthly savings will take."
 intro: Enter your savings goal, what you've saved so far and your account's APY to see how much to save each month to get there by a date, or how long your monthly savings will take.
-updated: 2026-10-20
+updated: 2026-12-05
 faqs:
   - q: How much do I need to save each month to reach $20,000 in 3 years?
     a: With $2,000 already saved and a 4% APY, you'd need to save $465.38 a month. Over 3 years you'd deposit $16,753.84 and earn $1,246.16 in interest. Without interest, it would take $500 a month.
@@ -23,7 +23,13 @@ sources:
     url: https://www.fdic.gov/resources/deposit-insurance
   - name: IRS, Topic no. 403, Interest received
     url: https://www.irs.gov/taxtopics/tc403
+checked:
+  against: "calculator.net's investment calculator"
+  date: 2026-10-20
+  result: "Reaching $25,000 in 3 years from $5,000 at 4.5% needs $502.26 a month in both, and $10,000 in 2 years from nothing at 5% needs $397.48 a month. A third case reaches the goal in month 83 in both; that calculator makes a smaller last deposit, so our final balance is slightly above the goal."
 ---
+
+To save $20,000 in 3 years with $2,000 already saved and a 4% APY, you'd need to put away $465.38 a month, and interest would add $1,246.16. Over 5 years, it's $265.44 a month. Enter your own goal, savings and rate above to see your monthly target or how long it will take.
 
 ## How to use this calculator
 

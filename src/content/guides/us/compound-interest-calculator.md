@@ -2,7 +2,7 @@
 h1: US Compound Interest Calculator
 description: "Free US compound interest calculator: see how a lump sum and monthly deposits grow with daily, monthly or annual compounding, year by year."
 intro: Enter a starting amount, a monthly deposit, the interest rate and how long you'll save to see your future balance, how much of it is interest, and how it grows each year.
-updated: 2026-10-20
+updated: 2026-12-05
 faqs:
   - q: What is compound interest?
     a: It's interest earned on your interest as well as on the money you put in. Each time interest is added, the next round of interest is worked out on a bigger balance. In our example, $10,000 plus $200 a month at 5% earns $13,526.55 of interest in the first 10 years and $37,806.59 in the next 10.
@@ -23,7 +23,13 @@ sources:
     url: https://www.irs.gov/taxtopics/tc403
   - name: SEC Investor.gov, Compound interest calculator
     url: https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator
+checked:
+  against: "calculator.net's investment calculator"
+  date: 2026-10-20
+  result: "$10,000 plus $200 a month at 5% compounded monthly for 20 years grows to $109,333.14 in both. Cases with annual and daily compounding also match to the cent."
 ---
+
+If you start with $10,000 and add $200 a month at 5% compounded monthly, you'd have $109,333.14 after 20 years: $58,000.00 of deposits and $51,333.14 of interest. After 30 years, it would reach $211,129.17. Enter your own amounts, rate and time above to see your balance year by year.
 
 ## How to use this calculator
 

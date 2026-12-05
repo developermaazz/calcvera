@@ -3,7 +3,11 @@ import { SITE } from '../config/site';
 import PageLayout from '../layouts/PageLayout.astro';
 ---
 
-<PageLayout title="Contact" description={`How to contact ${SITE.name} about a calculator, a correction or anything else.`}>
+<PageLayout
+  title="Contact"
+  description={`How to contact ${SITE.name} about a calculator, a correction or anything else.`}
+  updated="2026-10-16"
+>
   <p>
     Email us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We read every message and aim to reply within a few
     working days.

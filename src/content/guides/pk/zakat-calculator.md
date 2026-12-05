@@ -21,6 +21,10 @@ sources:
     url: https://pakistancode.gov.pk/pdffiles/administratorfd19eec0a97080f151dac2a8406dea88.pdf
   - name: Ministry of Poverty Alleviation and Social Safety, Nisab of Zakat for Zakat year 1446-1447 A.H.
     url: https://www.sbp.org.pk/assets/documents/circulars/CL3-Notification_(2).pdf
+checked:
+  against: "the Zakat and Ushr Ordinance, 1980, and the official nisab for 1446-1447 AH"
+  date: 2026-10-21
+  result: "With the nisab at Rs 503,529, Rs 600,000 of cash gives Zakat of Rs 15,000 (2.5%), and Rs 500,000 is below the nisab, so no Zakat is due."
 ---
 
 ## How to use this calculator

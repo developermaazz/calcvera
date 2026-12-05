@@ -29,6 +29,10 @@ sources:
     url: https://www.gov.uk/government/publications/income-tax-changes-to-tax-rates-for-property-and-savings-income/income-tax-changes-to-tax-rates-for-property-and-savings-income
   - name: Bank of England, Inflation and the 2% target
     url: https://www.bankofengland.co.uk/monetary-policy/inflation
+checked:
+  against: "calculator.net's investment calculator"
+  date: 2026-10-20
+  result: "£10,000 plus £200 a month at 5% compounded monthly for 20 years grows to £109,333.14 in both. Cases with annual and daily compounding also match to the penny."
 ---
 
 ## How to use this calculator

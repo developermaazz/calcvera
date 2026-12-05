@@ -2672,6 +2672,44 @@ a:hover .card-arrow .icon {
   line-height: 1.7;
 }
 
+/* The guide sits below the calculator, so the browser skips laying it out until it scrolls near. On a phone this
+   halves the first layout (measured 5 Dec 2026: 1,878 → 699 objects on the take-home page). 'auto' keeps each
+   section's real height once it has been drawn; the 600px is only a first guess. */
+.guide-section,
+.faq,
+.related {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* That containment stops child margins collapsing through these boxes, so the edge margins move onto the boxes
+   themselves and the spacing stays exactly as before: a heading's 48px above, a paragraph's 16px below. */
+.guide-section {
+  margin-block: var(--space-6) var(--space-2);
+}
+
+.guide-body > .guide-section:first-child {
+  margin-top: 0;
+}
+
+.related {
+  margin-bottom: var(--space-2);
+}
+
+/* The worked example is padded, so its margins never collapsed and stay as they are. */
+.guide-section:not([data-section^='example'], [data-section^='worked-example']) > :first-child,
+.faq > :first-child,
+.related > :first-child {
+  margin-top: 0;
+}
+
+.guide-section:not([data-section^='example'], [data-section^='worked-example']) > :last-child,
+.guide-section:not([data-section^='example'], [data-section^='worked-example']) > :last-child > :last-child,
+.faq > :last-child,
+.related > :last-child {
+  margin-bottom: 0;
+}
+
 .guide-section > p,
 .guide-section > ul,
 .guide-section > ol,
@@ -2719,7 +2757,6 @@ a:hover .card-arrow .icon {
   font-weight: 650;
 }
 
-.guide table,
 .prose table {
   width: 100%;
   border-collapse: separate;
@@ -2730,6 +2767,57 @@ a:hover .card-arrow .icon {
   border-radius: var(--radius-input);
   overflow: hidden;
   background: var(--surface);
+}
+
+/* Guide tables sit in a frame (added by src/middleware.ts) that holds the border and scrolls sideways when the
+   table is wider than the column, so the table stays a real table and its rows always reach the frame's edge. */
+.guide-table {
+  margin: var(--space-2) 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-input);
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.guide-table > table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-sm);
+}
+
+/* The same frame on prose pages (country reference tables): the frame carries the border, so the table drops its own. */
+.prose .guide-table > table {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose .guide-table tr:last-child > * {
+  border-bottom: 0;
+}
+
+.prose .guide-table td:not(:first-child),
+.prose .guide-table th:not(:first-child) {
+  text-align: right;
+}
+
+.ref-contents {
+  margin: var(--space-3) 0;
+  font-size: var(--text-sm);
+}
+
+.ref-contents ol {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.ref-meta {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
 }
 
 .guide th,
@@ -2906,6 +2994,11 @@ a:hover .card-arrow .icon {
   margin-top: var(--space-2);
 }
 
+/* The evidence behind the "Tested" badge: full ink so it reads as content, not small print. */
+.guide-checked p {
+  color: var(--ink);
+}
+
 .guide-meta ul {
   list-style: none;
   padding: 0;
@@ -3034,29 +3127,25 @@ a:hover .card-arrow .icon {
   padding: var(--space-2);
 }
 
-/* Country banner (fixed, so it never shifts the page). */
+/* Country banner: a strip under the header, in the page flow, so it never covers a field or the result bar.
+   Its inline script shows it before the first paint, so it doesn't shift the page. */
 .country-banner {
-  position: fixed;
-  left: var(--space-2);
-  right: var(--space-2);
-  bottom: var(--space-2);
-  z-index: 50;
-  max-width: 640px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: 10px 8px 10px var(--space-2);
   background: var(--navy-900);
   color: #ffffff;
-  border: 1px solid rgb(255 255 255 / 0.08);
-  border-radius: var(--radius-card);
-  box-shadow: 0 12px 40px -8px rgb(10 22 38 / 0.45);
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
   font-size: var(--text-sm);
 }
 
 .country-banner[hidden] {
   display: none;
+}
+
+.country-banner-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-block: 2px;
+  padding-inline-end: calc(var(--gutter) - 12px);
 }
 
 .country-banner p {
@@ -3202,12 +3291,22 @@ a:hover .card-arrow .icon {
 
 /* On small screens, tighter cells let most guide tables fit; wider ones scroll sideways instead of widening the page. */
 @media (max-width: 640px) {
-  .guide table,
   .prose table {
     display: block;
     max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .prose .guide-table > table {
+    display: table;
+    max-width: none;
+    overflow: visible;
+    background: none;
+  }
+
+  .guide-table,
+  .prose table {
     /* Edge shadows show there's more to scroll; the surface-coloured covers move with the content and hide them at each end. */
     background:
       linear-gradient(to right, var(--surface) 30%, transparent) left / 32px 100% no-repeat local,

@@ -21,6 +21,10 @@ sources:
     url: https://www.indiapost.gov.in/banking-services/savings
   - name: Ministry of Finance, Department of Economic Affairs, Small savings
     url: https://dea.gov.in/budget-division/475
+checked:
+  against: "calculator.net's investment calculator"
+  date: 2026-10-21
+  result: "₹1,50,000 a year at 7.1% for 15 years grows to ₹40,68,209.22, and ₹1,00,000 a year for 20 years grows to ₹44,38,858.78, the same in both."
 ---
 
 ## How to use this calculator

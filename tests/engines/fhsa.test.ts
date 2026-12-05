@@ -1,6 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { requireFigure } from '../../src/countries';
+import { COUNTRIES, requireFigure } from '../../src/countries';
+import { caTaxParamsByProvince } from '../../src/calculators/caTax';
+import { createFormatters } from '../../src/lib/format';
+import { amount, guideTable, guideTableHeader } from '../helpers/guideTable';
 // 2026 figures: the outside checks in this file were verified against 2026 sources (2027 checks: tests/taxYear2027.test.ts).
+// The guide-figure tests at the end use the live config instead.
 import { ca2026 as ca } from '../fixtures/taxYear2026';
 import type { CaProvinceCode } from '../../src/countries/types';
 import { caIncomeTax, type CaTaxParams } from '../../src/engines/caIncomeTax';
@@ -129,5 +134,51 @@ describe('calculateFhsa', () => {
   it('validates years, carry-forward and contributions so far', () => {
     const fields = validateFhsaInput({ ...base, years: 16, carryForward: 9_000, contributionsSoFar: 50_000 }, fhsa).map((e) => e.field);
     expect(fields).toEqual(['contributionsSoFar', 'years', 'carryForward']);
+  });
+});
+
+describe('guide figures (Canadian FHSA guide, refunds by province)', () => {
+  // Guide tables show the current tax year, so they're checked against the live config and the same
+  // per-province tax figures the calculator page uses, not the hand-checked figures above.
+  const live = COUNTRIES.ca!;
+  const provinces = requireFigure(live.ca, 'ca').provinces;
+  const tax = caTaxParamsByProvince(live);
+  const fmt = createFormatters('en-CA', 'CAD');
+  const guide = 'ca/fhsa-calculator';
+  const heading = '## FHSA tax refunds by province';
+  const code = (name: string) => provinces.find((p) => p.name === name)?.code ?? '';
+  const refund = (name: string, income: number) => caIncomeTax(income, tax[code(name)]!).total - caIncomeTax(income - 8_000, tax[code(name)]!).total;
+
+  it('names the live tax year', () => {
+    const text = readFileSync(new URL(`../../src/content/guides/${guide}.md`, import.meta.url), 'utf8');
+    expect(text).toContain(`an $8,000 contribution saves for ${live.taxYear} in each province`);
+  });
+
+  it('province table lists every province and territory and matches the engine', () => {
+    const incomes = guideTableHeader(guide, heading).slice(1).map(amount);
+    expect(incomes).toEqual([50_000, 80_000]);
+    const rows = guideTable(guide, heading);
+    expect(rows.map((r) => r[0])).toEqual(provinces.map((p) => p.name).sort((a, b) => a.localeCompare(b)));
+    for (const [name = '', ...cells] of rows) {
+      expect(cells, name).toEqual(incomes.map((i) => fmt.money(refund(name, i))));
+    }
+  });
+
+  it('lowest and highest refunds in the text', () => {
+    const range = (income: number) => {
+      const sorted = provinces.map((p) => ({ name: p.name, refund: fmt.money(refund(p.name, income)) })).sort((a, b) => amount(a.refund) - amount(b.refund));
+      return [sorted[0]!.name, sorted[0]!.refund, sorted.at(-1)!.name, sorted.at(-1)!.refund];
+    };
+    expect(range(50_000)).toEqual(['Nunavut', '$1,440.00', 'Nova Scotia', '$2,316.00']);
+    expect(range(80_000)).toEqual(['Nunavut', '$2,200.00', 'Nova Scotia', '$2,973.60']);
+    expect(range(120_000)).toEqual(['Nunavut', '$2,309.94', 'Quebec', '$3,289.40']);
+  });
+
+  it('example table and FAQ refunds match the engine', () => {
+    for (const [label = '', cell] of guideTable(guide, 'The same plan gives different refunds elsewhere:')) {
+      const [name = '', incomeText = ''] = label.split(', ');
+      expect(cell, label).toBe(fmt.money(refund(name, amount(incomeText))));
+    }
+    expect([fmt.moneyWhole(refund('Ontario', 80_000)), fmt.moneyWhole(refund('Quebec', 80_000))]).toEqual(['$2,372', '$2,889']);
   });
 });

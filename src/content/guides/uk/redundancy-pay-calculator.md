@@ -23,6 +23,10 @@ sources:
     url: https://www.gov.uk/redundancy-your-rights/tax-and-national-insurance
   - name: nidirect, Redundancy pay (Northern Ireland)
     url: https://www.nidirect.gov.uk/articles/redundancy-pay
+checked:
+  against: "GOV.UK and nidirect"
+  date: 2026-10-16
+  result: "The maximum statutory redundancy pay matches: £22,530 in England, Scotland and Wales (30 weeks at £751) and £23,490 in Northern Ireland (30 weeks at £783). Other cases are worked by hand from the age bands."
 ---
 
 ## How to use this calculator

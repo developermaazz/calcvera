@@ -21,6 +21,10 @@ sources:
     url: https://www.irs.gov/taxtopics/tc701
   - name: Consumer Financial Protection Bureau, What fees or charges are paid when closing on a mortgage?
     url: https://www.consumerfinance.gov/ask-cfpb/what-are-closing-costs-en-1845/
+checked:
+  against: "calculator.net's amortization and rent vs buy calculators"
+  date: 2026-10-20
+  result: "A $320,000 mortgage at 6.5% over 30 years gives $2,022.62 a month in both, with the same balance after years 1, 9 and 10. The break-even point differs: calculator.net says buying is cheaper after 8.1 years, while ours shows buying ahead from year 10, because it compares the average yearly cost and we compare net worth at the end of each year."
 ---
 
 ## How to use this calculator

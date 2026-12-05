@@ -1,27 +1,52 @@
 ---
-/** Plain content pages: About, Contact, legal pages, methodology. */
+/** Plain content pages: About, Contact, legal pages, methodology, country reference tables. */
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE } from '../config/site';
+import type { CountryCode, CountryConfig } from '../countries';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
   title: string;
+  /** Text for the <title> tag when it should differ from the H1 (" | Calcvera" is added). */
+  metaTitle?: string;
   description: string;
-  /** "Last updated" date shown under the heading, e.g. for legal pages. */
+  /**
+   * Date the page last changed, as YYYY-MM-DD. Shown as "Last updated October 2026" and used as the page's
+   * sitemap lastmod (astro.config.mjs reads it from the page file, so keep it a plain string attribute).
+   */
   updated?: string;
   noindex?: boolean;
   /** Show the page's numbered H2 steps as a vertical timeline (methodology). */
   timeline?: boolean;
+  /** Extra JSON-LD nodes for the page's @graph. */
+  jsonLd?: Record<string, unknown>[];
+  /** A country page (e.g. its reference tables): sets hreflang and the country banner, like a calculator page. */
+  country?: CountryConfig;
+  alternates?: Partial<Record<CountryCode, string>>;
+  /** Breadcrumb trail shown above the H1. */
+  crumbs?: { name: string; href: string }[];
 }
 
-const { title, description, updated, noindex, timeline } = Astro.props;
+const { title, metaTitle, description, updated, noindex, timeline, jsonLd, country, alternates, crumbs } = Astro.props;
+const updatedLabel = updated
+  ? new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(updated))
+  : undefined;
 ---
 
-<BaseLayout title={`${title} | ${SITE.name}`} description={description} noindex={noindex}>
+<BaseLayout
+  title={`${metaTitle ?? title} | ${SITE.name}`}
+  description={description}
+  noindex={noindex}
+  jsonLd={jsonLd}
+  country={country}
+  alternates={alternates}
+>
   <article class="prose-page">
     <header class="page-head grid-motif">
       <div class="page">
+        {crumbs && <Breadcrumbs items={crumbs} />}
         <h1>{title}</h1>
-        {updated && <p class="muted">Last updated {updated}</p>}
+        {updated && <p class="muted">Last updated <time datetime={updated}>{updatedLabel}</time></p>}
       </div>
     </header>
     <div class:list={['page prose', { 'is-timeline': timeline }]}>

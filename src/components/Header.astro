@@ -74,7 +74,10 @@ const searchItems = searchCountries.flatMap((c) =>
       <span class="visually-hidden">Close search</span>
     </button>
   </div>
-  <ul class="search-results" id="search-results" data-search-results>
+  <ul class="search-results" id="search-results" data-search-results></ul>
+  {/* 53 results with icons and flags: kept out of the page until search first opens (site.ts), so they cost nothing
+      on load. */}
+  <template data-search-template>
     {
       searchItems.map((item) => (
         <li data-keywords={item.keywords}>
@@ -91,7 +94,7 @@ const searchItems = searchCountries.flatMap((c) =>
         </li>
       ))
     }
-  </ul>
+  </template>
   <p class="search-empty" data-search-empty hidden>No calculators match that search yet.</p>
   <p class="search-foot" aria-hidden="true"><kbd>Esc</kbd> to close · <kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open</p>
 </dialog>

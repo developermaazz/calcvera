@@ -23,6 +23,10 @@ sources:
     url: https://download1.fbr.gov.pk/Docs/202681113864992WithholdingTaxRatesCard2027.pdf
   - name: FBR, Circular No. 01 of 2025-26 (Income Tax)
     url: https://download1.fbr.gov.pk/Docs/2025841183918948CircularNo01of2025-26IncomeTax.pdf
+checked:
+  against: "FBR Circular No. 2 of 2026-27 and the Withholding Tax Rates Card 2027"
+  date: 2026-10-21
+  result: "The tax at the start of each band matches the FBR's figures exactly, from Rs 6,000 at Rs 1,200,000 to Rs 1,424,000 at Rs 7,000,000. Tax year 2026 matches FBR Circular No. 01 of 2025-26."
 ---
 
 ## How to use this calculator

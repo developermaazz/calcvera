@@ -1,8 +1,18 @@
 # Cloudflare static asset headers
+# HSTS is one day while we confirm nothing breaks; raise it to max-age=31536000 after a quiet week.
+# The CSP only stops other sites framing our pages (clickjacking); no script or style rules, AdSense needs those open.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=86400
+  Content-Security-Policy: frame-ancestors 'none'
+
+/og-default.png
+  Cache-Control: public, max-age=86400
+
+/og/*
+  Cache-Control: public, max-age=86400
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

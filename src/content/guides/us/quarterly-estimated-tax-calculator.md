@@ -31,6 +31,10 @@ sources:
     url: https://www.irs.gov/pub/irs-drop/rp-26-35.pdf
   - name: Social Security Administration, Contribution and Benefit Base
     url: https://www.ssa.gov/oact/cola/cbb.html
+checked:
+  against: "IRS Schedule SE (lines 4a to 13) and the 2027 tax tables in Rev. Proc. 2026-35"
+  date: 2026-12-05
+  result: "Self-employment tax follows Schedule SE line by line, including the 92.35% step and the deductible half. Our 2027 brackets give the tax the revenue procedure prints at the top of each bracket from 10% to 35%, for all four filing statuses. We tried calculator.net's tax calculator, but it skips the 92.35% step, so it isn't a valid check."
 ---
 
 ## How to use this calculator

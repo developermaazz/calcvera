@@ -23,6 +23,10 @@ sources:
     url: https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-107/
   - name: IRS Publication 936, Home Mortgage Interest Deduction
     url: https://www.irs.gov/publications/p936
+checked:
+  against: "calculator.net's HELOC calculator"
+  date: 2026-10-20
+  result: "$80,000 at 7.25% with a 10-year draw and a 20-year repayment period gives $483.33 a month while drawing, $632.30 a month while repaying and $129,752.19 of interest in both. Two more cases also match exactly."
 ---
 
 ## How to use this calculator

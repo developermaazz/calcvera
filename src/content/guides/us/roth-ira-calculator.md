@@ -23,6 +23,10 @@ sources:
     url: https://www.irs.gov/publications/p590a
   - name: IRS, Roth IRAs
     url: https://www.irs.gov/retirement-plans/roth-iras
+checked:
+  against: "IRS Publication 590-A (Worksheet 2-2), the 2027 limits in IRS Notice 2026-66 and calculator.net's Roth IRA calculator"
+  date: 2026-12-05
+  result: "The reduced contribution limit follows the IRS worksheet line by line: with 2027 limits, a single filer with $165,500 of income can contribute $3,750. Growth matches calculator.net ($1,066,343 from $30,000 plus $7,500 a year at 6% from age 30 to 65) when contributions go in at the end of each year; we add them monthly, which gives 2.1% more."
 ---
 
 ## How to use this calculator

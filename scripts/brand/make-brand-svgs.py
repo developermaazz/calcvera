@@ -14,6 +14,10 @@ Writes:
     public/brand/logo-horizontal.svg, logo-horizontal-mono.svg, logo-horizontal-on-dark.svg
     public/icon.svg                      (favicon: mark on a navy rounded square, dark-mode aware)
     scripts/brand/og-default.svg         (source for public/og-default.png)
+    scripts/brand/.cache/og/<country>/<slug>.svg   (one share image per calculator guide; git-ignored sources
+                                         for public/og/<country>/<slug>.png)
+    scripts/brand/og-manifest.json       (the H1 each share image was drawn from; tests/ogImages.test.ts
+                                         fails when a guide's H1 no longer matches, so rebuild then)
 """
 import json
 import re
@@ -124,16 +128,7 @@ def main() -> None:
             f'<path d="{d}" transform="translate({x + 18:.1f} 536)" fill="#FFFFFF" fill-opacity=".9"/>'
         )
         x -= 12
-    grid = ''.join(f'<path d="M{gx} 0V630" />' for gx in range(0, 1201, 40)) + ''.join(f'<path d="M0 {gy}H1200" />' for gy in range(0, 631, 40))
-    og = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-<defs>
-  <radialGradient id="fade" cx="78%" cy="18%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-  <mask id="m"><rect width="1200" height="630" fill="url(#fade)"/></mask>
-  <radialGradient id="glow" cx="82%" cy="22%" r="55%"><stop offset="0" stop-color="{JADE}" stop-opacity=".22"/><stop offset="1" stop-color="{JADE}" stop-opacity="0"/></radialGradient>
-</defs>
-<rect width="1200" height="630" fill="{NAVY}"/>
-<rect width="1200" height="630" fill="url(#glow)"/>
-<g stroke="#FFFFFF" stroke-opacity=".07" stroke-width="1" mask="url(#m)">{grid}</g>
+    og = f'''{og_open()}
 {mark_group("#FFFFFF", JADE_400, 4, "translate(96 92) scale(1.6)")}
 <path d="{brand_word}" fill="#FFFFFF"/>
 <path d="{tag1}" fill="#FFFFFF"/>
@@ -143,6 +138,92 @@ def main() -> None:
 {''.join(chips)}
 </svg>'''
     write(ROOT / 'scripts' / 'brand' / 'og-default.svg', og)
+
+    share_images()
+
+
+def og_open() -> str:
+    """Opening of every 1200×630 share image: navy ground, jade glow and the graph-paper grid, fading out."""
+    grid = ''.join(f'<path d="M{gx} 0V630" />' for gx in range(0, 1201, 40)) + ''.join(f'<path d="M0 {gy}H1200" />' for gy in range(0, 631, 40))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<defs>
+  <radialGradient id="fade" cx="78%" cy="18%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <mask id="m"><rect width="1200" height="630" fill="url(#fade)"/></mask>
+  <radialGradient id="glow" cx="82%" cy="22%" r="55%"><stop offset="0" stop-color="{JADE}" stop-opacity=".22"/><stop offset="1" stop-color="{JADE}" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="630" fill="{NAVY}"/>
+<rect width="1200" height="630" fill="url(#glow)"/>
+<g stroke="#FFFFFF" stroke-opacity=".07" stroke-width="1" mask="url(#m)">{grid}</g>'''
+
+
+def wrap(name: str, size: float, tracking_em: float, text: str, width: float) -> list[str]:
+    """Greedy word wrap of `text` into lines no wider than `width` (a single long word gets its own line)."""
+    lines, line = [], ''
+    for word in text.split(' '):
+        trial = f'{line} {word}'.strip()
+        if not line or outline(name, size, tracking_em, trial)[1] <= width:
+            line = trial
+        else:
+            lines.append(line)
+            line = word
+    return lines + [line]
+
+
+def guide_h1(path: Path) -> str:
+    m = re.search(r'^h1:\s*(.+?)\s*$', path.read_text(encoding='utf-8'), re.M)
+    if not m:
+        raise SystemExit(f'no h1 in {path}')
+    h1 = m.group(1)
+    return h1[1:-1] if len(h1) > 1 and h1[0] == h1[-1] and h1[0] in '"\'' else h1
+
+
+def share_images() -> None:
+    """One share image per calculator guide: the guide's H1 large, the page address below, country chip top right."""
+    width = 1200 - 2 * 96
+    brand_word, _ = outline('fraunces-72-600', 44, -0.025, 'Calcvera', x0=158, y0=146)
+    tagline, _ = outline('inter-500', 28, 0, 'Free, no sign-up, with a plain-English guide', x0=96, y0=0)
+    manifest = {}
+    for path in sorted((ROOT / 'src' / 'content' / 'guides').glob('*/*.md')):
+        country, slug = path.parent.name, path.stem
+        h1 = guide_h1(path)
+        # Largest size that fits in two lines, else three; long titles drop to the smallest size.
+        for size, max_lines in ((80, 2), (68, 3), (58, 3)):
+            lines = wrap('fraunces-144-600', size, -0.02, h1, width)
+            if len(lines) <= max_lines:
+                break
+        else:
+            raise SystemExit(f'{country}/{slug}: H1 too long for the share image: {h1}')
+        # Centre the block (cap height of the first line down to the tagline baseline) between logo and address.
+        step = size * 1.12
+        block = 0.72 * size + (len(lines) - 1) * step + 44 + 58
+        first = 335 - block / 2 + 0.72 * size
+        title = ''.join(
+            f'<path d="{outline("fraunces-144-600", size, -0.02, line, x0=96, y0=first + i * step)[0]}" fill="#FFFFFF"/>'
+            for i, line in enumerate(lines)
+        )
+        bar_y = first + (len(lines) - 1) * step + 44
+        code, code_w = outline('inter-500', 22, 0.04, country.upper())
+        box = code_w + 36
+        chip = (
+            f'<rect x="{1104 - box:.1f}" y="102" width="{box:.1f}" height="44" rx="22" fill="none" stroke="#FFFFFF" stroke-opacity=".28"/>'
+            f'<path d="{code}" transform="translate({1104 - box + 18:.1f} 132)" fill="#FFFFFF" fill-opacity=".9"/>'
+        )
+        address, _ = outline('inter-500', 26, 0, f'calc-vera.com/{country}/{slug}/', x0=96, y0=556)
+        svg = f'''{og_open()}
+{mark_group("#FFFFFF", JADE_400, 4, "translate(96 92) scale(1.6)")}
+<path d="{brand_word}" fill="#FFFFFF"/>
+{chip}
+{title}
+<rect x="96" y="{bar_y:.1f}" width="120" height="4" rx="2" fill="{JADE_400}"/>
+<path d="{tagline}" transform="translate(0 {bar_y + 58:.1f})" fill="#DCE6F2"/>
+<path d="{address}" fill="#A9BCD3"/>
+</svg>'''
+        out = CACHE / 'og' / country / f'{slug}.svg'
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(svg + '\n', encoding='utf-8')
+        manifest[f'{country}/{slug}'] = h1
+    (ROOT / 'scripts' / 'brand' / 'og-manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    print(f'wrote {len(manifest)} share image sources to scripts/brand/.cache/og/ and scripts/brand/og-manifest.json')
 
 
 if __name__ == '__main__':

@@ -27,6 +27,10 @@ sources:
     url: https://www.irs.gov/forms-pubs/about-form-w-4
   - name: IRS Tax Withholding Estimator
     url: https://www.irs.gov/individuals/tax-withholding-estimator
+checked:
+  against: "IRS Publication 15-T: the 2026 tables and the 2027 draft"
+  date: 2026-12-05
+  result: "In October 2026, with 2026 figures, our withholding reproduced every row of the annual percentage method tables for all three filing statuses, and all 30 amounts we tested from the monthly and semimonthly wage bracket tables. With 2027 figures it matches the draft's Worksheet 1A: $5,552 a year of federal income tax on a $65,000 salary, single, paid every two weeks."
 ---
 
 ## How to use this calculator

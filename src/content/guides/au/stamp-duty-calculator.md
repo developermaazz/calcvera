@@ -35,6 +35,10 @@ sources:
     url: https://www.revenue.act.gov.au/rates-and-property-charges/conveyance-duty-stamp-duty/conveyance-duty-for-non-commercial-property
   - name: Northern Territory Stamp Duty Act 1978, Schedule 1
     url: https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11906
+checked:
+  against: "official state and territory examples and calculators"
+  date: 2026-10-20
+  result: "Results match Queensland's worked examples, the Revenue NSW and Victorian SRO calculators, and a Northern Territory example ($3,388 on $140,000). The Victorian SRO rounds down to the dollar, so its figures can be up to $1 lower than ours."
 ---
 
 ## How to use this calculator

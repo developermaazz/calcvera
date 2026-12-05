@@ -35,7 +35,7 @@ Read this file first in every session. It is the single source of truth for this
 | Hosting | GitHub repo → Cloudflare (Workers static assets) |
 | Analytics | Google Analytics 4 + Google Search Console |
 | Package manager | npm, Node.js LTS |
-| Brand assets | Dev-only: sharp + png-to-ico (`scripts/brand/build-icons.mjs`); Python fontTools for outlined logo text (`scripts/brand/make-brand-svgs.py`) |
+| Brand assets | Dev-only: sharp + png-to-ico (`scripts/brand/build-icons.mjs`); Python fontTools for outlined logo text and share-image titles (`scripts/brand/make-brand-svgs.py`) |
 
 New dependencies need a one-line reason and the owner's approval. Prefer zero runtime dependencies.
 
@@ -68,21 +68,23 @@ src/
   layouts/                  BaseLayout.astro, CalculatorLayout.astro, PageLayout.astro
   lib/                      format.ts (Intl), charts.ts (SVG builders), storage.ts (localStorage),
                             calcUi.ts (shared live-update wiring for calculators: model.ts builds the view),
-                            icons.ts (line-icon set + engine/category icon maps), countUp.ts (display-only)
+                            icons.ts (line-icon set + engine/category icon maps), countUp.ts (display-only),
+                            taxTables.ts (reference page rows built from country config)
   scripts/site.ts           all site-wide browser behaviour in one module (header, search, theme, fade-ups,
                             TOC, calculator display polish); loaded once from BaseLayout
   middleware.ts             wraps each guide H2 section in <section class="guide-section" data-section>
   content.config.ts         guides collection schema
   content/guides/[country]/ one .md guide per calculator, file name = slug
   pages/                    index, [country]/index, [country]/[slug], about, contact, privacy,
-                            terms, disclaimer, methodology, 404
+                            terms, disclaimer, methodology, 404, uk/tax-rates-and-allowances (public reference tables)
   styles/tokens.css         design tokens (light + dark); fonts.css (self-hosted fonts); global.css (components)
 tests/engines/              one test file per engine
 scripts/check-verify.mjs    VERIFY marker report
 scripts/brand/              make-brand-svgs.py + build-icons.mjs (logo, favicons, share image)
 docs/redesign-brief.md      the owner's UI/brand brief and decision log: read before any UI work
 public/                     robots.txt, ads.txt, _headers, fonts/, brand/ (logo files), icon.svg, favicon.ico,
-                            apple-touch-icon.png, icon-*.png, manifest.webmanifest, og-default.png
+                            apple-touch-icon.png, icon-*.png, manifest.webmanifest, og-default.png,
+                            og/<country>/<slug>.png (calculator share images)
 ```
 
 ## 6. Architecture rules
@@ -114,7 +116,7 @@ public/                     robots.txt, ads.txt, _headers, fonts/, brand/ (logo 
 - Never invent or guess a tax figure. If unknown, stop and ask the owner for the official figure.
 - Unfilled figures are `null` (type `Pending<T>`) with their VERIFY comment. Engines and pages read them only through `requireFigure()`, which fails the build while a figure is still null.
 - Each country config holds `taxYear`, and every tax calculator page shows "Updated for the [tax year] tax year".
-- Update windows: US in January, UK and Australia by April/July (new tax years), Canada in January, Pakistan after the June budget, India after the February budget. UK: also check all pages after each Budget.
+- Update windows: US in January, UK and Australia by April/July (new tax years), Canada in January, Pakistan after the June budget, India after the February budget. UK: also check all pages after each Budget. When a country's tax year changes, re-read the official pages and update its reference page test (`tests/taxTables.test.ts`).
 - Each new tax year, freeze the old figures in `tests/fixtures/taxYear<YYYY>.ts` for the outside checks, and test the new figures against the official tables in `tests/taxYear<YYYY>.test.ts`.
 
 ## 9. URLs and naming
@@ -133,20 +135,23 @@ public/                     robots.txt, ads.txt, _headers, fonts/, brand/ (logo 
 - **hreflang:** link equivalent pages across countries (`en-us`, `en-gb`, `en-ca`, `en-au`, `en-in`, `en-pk`) plus `x-default`: the US version; or the page itself if it exists in one country only; or the homepage. Country hubs use the homepage.
 - **JSON-LD:** WebApplication (applicationCategory FinanceApplication, offers price 0) + FAQPage + BreadcrumbList.
 - **Internal links:** 3–5 related calculators from the registry, plus a breadcrumb to the country hub.
-- **Sitemap:** generated automatically; every new page is included, with `lastmod` from the guide's `updated` date (hubs and the homepage take their newest guide date). Bump `updated` whenever a guide or its figures change.
+- **Sitemap:** generated automatically; every new page is included, with `lastmod` from the guide's `updated` date (hubs and the homepage take their newest guide date; plain pages take the `updated="YYYY-MM-DD"` prop on PageLayout). Bump `updated` whenever a guide or its figures change.
 - **Author:** calculator pages show "By M. Maaz Ali" (links to /about/) and carry `author` in the WebApplication JSON-LD.
+- **Share image:** each calculator page uses `/og/<country>/<slug>.png` (1200×630, drawn from the guide's H1). After adding a calculator or changing an H1, run `python scripts/brand/make-brand-svgs.py` then `node scripts/brand/build-icons.mjs`; `tests/ogImages.test.ts` fails until you do.
 - **Never auto-redirect by location.** CountryBanner only suggests.
 
 ## 11. Guide content standards
 
 - **Length:** 800–1,300 words below the calculator.
-- **Structure, in order:** How to use this calculator → Worked example (real numbers from our own engine) → How it's calculated → 4–6 tips → FAQ (5–8 questions from Google "People also ask") → Related calculators → "Last updated [Month Year]" + sources.
+- **Structure, in order:** answer-first lead (40–60 words, figures from the worked example; top guides) → How to use this calculator → Worked example (real numbers from our own engine) → optional figure tables, each in its own H2 and tested cell by cell from the guide (`tests/helpers/guideTable.ts`) → How it's calculated → 4–6 tips → FAQ (5–8 questions from Google "People also ask") → Related calculators → "Last updated [Month Year]" + sources.
 - **Facts:** every rate, limit or law links to an official source. Mark unchecked facts `[VERIFY]` in drafts; none may remain at publish.
 - **No:** invented statistics, filler intros, "in today's world", keyword stuffing, promises of savings, personal financial advice.
 - **Spelling:** US pages use US spelling and $; UK pages use UK spelling and £; CA/AU/IN/PK use their own currency and local terms (e.g. "superannuation", "EMI", "zakat").
 - Every page ends with the disclaimer component.
 
 ## 12. Calculator backlog (build in this order)
+
+**Hold (from 5 Dec 2026):** no new calculators before February 2027. Resume only if the mid-January Search Console export shows recovery: daily impressions back near the pre-12 Nov level (431–660 a day on 10–11 Nov), or clicks rising three weeks in a row. Then add one calculator every 2–3 weeks, each meeting section 16 in full. Fixes and content work on existing pages carry on as normal.
 
 **Launch set (Phase 1, US + UK):**
 
@@ -219,6 +224,7 @@ A calculator is done only when all of these are true:
 - [ ] No `[VERIFY]` left in config or guide
 - [ ] Registered in `registry.ts` with related slugs
 - [ ] Guide follows section 11
+- [ ] Guide has `checked` (the outside check from the test file) and at least one official `sources` entry (enforced by `tests/seo.test.ts`)
 - [ ] Title, meta, canonical, hreflang and JSON-LD present
 - [ ] `npm test`, `npm run check` and `npm run build` pass
 - [ ] Checked on a phone-width screen

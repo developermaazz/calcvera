@@ -2,13 +2,38 @@
 import { SITE } from '../config/site';
 import { LAUNCHED_COUNTRIES } from '../countries';
 import PageLayout from '../layouts/PageLayout.astro';
+import { ORGANIZATION_ID, PERSON_ID, WEBSITE_ID, organizationNode, personNode } from '../lib/schema';
 
 // Built from the launched countries, so this list can't go out of date.
 const names = LAUNCHED_COUNTRIES.map((c) => (c.name.startsWith('United') ? `the ${c.name}` : c.name));
 const countries = `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+
+const description =
+  'Who builds Calcvera, how the site is funded and how its calculators and tax figures are checked against official sources.';
+const jsonLd = [
+  {
+    '@type': 'AboutPage',
+    '@id': `${SITE.url}/about/#page`,
+    name: `About ${SITE.name}`,
+    url: `${SITE.url}/about/`,
+    description,
+    inLanguage: 'en',
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': ORGANIZATION_ID },
+    mainEntity: { '@id': PERSON_ID },
+  },
+  organizationNode(),
+  personNode(),
+];
 ---
 
-<PageLayout title="About Calcvera" description="Who runs Calcvera, why it exists and how we keep our finance calculators accurate.">
+<PageLayout
+  title="About Calcvera"
+  metaTitle="Who Builds Calcvera and How We Check Figures"
+  {description}
+  updated="2026-12-05"
+  {jsonLd}
+>
   <p>
     {SITE.name} is a set of free finance calculators for people in {countries}. The name comes from "calc" and "vera",
     Latin for true: the point of the site is calculators you can trust.
@@ -23,8 +48,14 @@ const countries = `${names.slice(0, -1).join(', ')} and ${names[names.length - 1
 
   <h2>Who runs it</h2>
   <p>
-    {SITE.name} is built and maintained by {SITE.owner}. Every calculator is tested against known correct answers
-    before it is published, and every tax figure is checked against the official government source.
+    {SITE.name} is built and maintained by {SITE.owner}, who writes the calculators, the guides and the automated
+    tests behind them. Every calculator is tested against known correct answers before it is published.
+  </p>
+  <p>
+    Before a calculator goes live, its results are also compared with a trusted independent calculator or an official
+    worked example, such as an IRS table or a GOV.UK example. Each calculator page names that check, and what matched,
+    under "How we checked this" at the foot of its guide. Tax bands, allowances and limits come only from official
+    government sources, and those sources are linked at the foot of each guide.
   </p>
 
   <h2>What we don't do</h2>

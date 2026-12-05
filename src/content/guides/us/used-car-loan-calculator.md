@@ -2,7 +2,7 @@
 h1: US Used Car Loan Calculator (With Trade-In & Tax)
 description: Free used car loan calculator for US buyers. Monthly payment, total interest and total cost, with trade-in, sales tax and fees included.
 intro: Enter the car's price, your down payment, trade-in, sales tax and loan terms to see your monthly payment, how much you'll borrow and what the car really costs with interest.
-updated: 2026-10-18
+updated: 2026-12-05
 faqs:
   - q: How is a used car loan payment calculated?
     a: First, work out the amount financed. That's the price minus your down payment and trade-in equity, plus sales tax and any fees you roll in. Then the standard loan formula spreads that amount and the interest over the term. The calculator does both steps as you type.
@@ -19,6 +19,10 @@ faqs:
 sources:
   - name: Federal Trade Commission, Used Car Rule
     url: https://www.ftc.gov/legal-library/browse/rules/used-car-rule
+checked:
+  against: "calculator.net's auto loan calculator"
+  date: 2026-10-18
+  result: "A $22,000 car with $2,000 down, a $4,000 trade-in that still owes $1,500, 6% sales tax, $600 of fees and 9.5% APR over 60 months gives $19,180 financed, $402.82 a month and $4,988.94 of interest in both. Two more cases (a 72-month term and a larger amount owed on the trade-in) also match exactly."
 ---
 
 ## How to use this calculator
@@ -60,6 +64,36 @@ Now compare the rate with the term:
 | 12.5% APR instead of 9.5% | $431.51 | $6,710.63 |
 
 The gap between a 6.5% and a 12.5% rate is $3,373.91 in interest, three times the extra cost of stretching the loan to 72 months. Shopping for a better rate before you visit the dealer can matter more than any other choice.
+
+## Monthly payments on common car loan amounts
+
+These are the monthly payments at three rates and three terms. They're for the amount you borrow, so take off your down payment and trade-in equity and add tax and fees first, as in the example above.
+
+### $15,000 car loan
+
+| APR | 48 months | 60 months | 72 months |
+| --- | --- | --- | --- |
+| 5% | $345.44 | $283.07 | $241.57 |
+| 7% | $359.19 | $297.02 | $255.74 |
+| 9% | $373.28 | $311.38 | $270.38 |
+
+### $20,000 car loan
+
+| APR | 48 months | 60 months | 72 months |
+| --- | --- | --- | --- |
+| 5% | $460.59 | $377.42 | $322.10 |
+| 7% | $478.92 | $396.02 | $340.98 |
+| 9% | $497.70 | $415.17 | $360.51 |
+
+### $30,000 car loan
+
+| APR | 48 months | 60 months | 72 months |
+| --- | --- | --- | --- |
+| 5% | $690.88 | $566.14 | $483.15 |
+| 7% | $718.39 | $594.04 | $511.47 |
+| 9% | $746.55 | $622.75 | $540.77 |
+
+On $20,000 at 7%, taking 72 months instead of 48 lowers the payment by $137.94 a month but adds $1,562.18 of interest: $4,550.57 in total instead of $2,988.39. If your amount or rate falls between these, enter it above for an exact figure.
 
 ## How it's calculated
 

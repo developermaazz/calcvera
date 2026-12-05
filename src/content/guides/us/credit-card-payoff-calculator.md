@@ -2,7 +2,7 @@
 h1: US Credit Card Payoff Calculator
 description: Free US credit card payoff calculator. See how long it takes to pay off your card and the interest you'll pay, or the payment needed by a date.
 intro: Enter your card balance and APR to see how long a monthly payment takes to clear it and how much interest you'll pay, or the payment you need to be debt-free by a set date.
-updated: 2026-10-18
+updated: 2026-12-05
 faqs:
   - q: How long will it take to pay off my credit card?
     a: It depends on your balance, APR and monthly payment. At 21.99% APR, a $5,000 balance takes 34 months to clear at $200 a month, but 137 months, more than 11 years, at $100 a month. Enter your own numbers above to see your date.
@@ -19,7 +19,13 @@ faqs:
 sources:
   - name: Consumer Financial Protection Bureau, Regulation Z § 1026.7(b)(12), minimum payment disclosures
     url: https://www.consumerfinance.gov/rules-policy/regulations/1026/7/
+checked:
+  against: "calculator.net's credit card calculator"
+  date: 2026-10-18
+  result: "$5,000 at 21.99% APR paying $200 a month takes 34 months in both, and paying it off in 24 months needs $259.37 a month in both. On fixed payments, total interest there is up to 35 cents lower because it rounds each month's interest to the cent; we keep full precision."
 ---
+
+A $5,000 credit card balance at 21.99% APR takes 34 months to pay off at $200 a month, with $1,748.69 of interest. At $100 a month, it takes 137 months and costs $8,656.83. Enter your balance, APR and payment above to see your payoff date, or the payment for a target date.
 
 ## How to use this calculator
 
@@ -45,6 +51,33 @@ Say you owe $5,000 at 21.99% APR and stop using the card.
 Doubling the payment from $100 to $200 doesn't halve the time: it cuts it by three-quarters and saves $6,908.14 in interest. That's because in the first month, about $92 of interest is charged. At $100 a month, only around $8 of the first payment reduces the balance. At $200, about $108 does.
 
 Going the other way, if you want to be debt-free in 24 months, you'd need $259.37 a month and would pay $1,224.79 in interest. Allowing 36 months lowers the payment to $190.93, but interest rises to $1,873.35.
+
+## How long common balances take to pay off
+
+At 21.99% APR, the rate in the example above, this is how many months each balance takes to clear at a fixed monthly payment, with no new purchases.
+
+| Balance | Pay $100 | Pay $200 | Pay $300 | Pay $500 |
+| --- | --- | --- | --- | --- |
+| $1,000 | 12 | 6 | 4 | 3 |
+| $2,000 | 26 | 12 | 8 | 5 |
+| $3,000 | 44 | 18 | 12 | 7 |
+| $5,000 | 137 | 34 | 21 | 12 |
+| $7,500 | Never | 64 | 34 | 18 |
+| $10,000 | Never | 137 | 52 | 26 |
+
+"Never" means the payment doesn't cover the interest: $100 is less than the $137.44 charged in the first month on $7,500, so the balance would only grow. Near that point, a little more makes a big difference. On $10,000, $200 a month takes 137 months and $17,313.65 of interest, while $300 takes 52 months and $5,591.38.
+
+### $5,000 at $200 a month, at different rates
+
+| APR | Months | Total interest |
+| --- | --- | --- |
+| 15% | 31 | $1,032.66 |
+| 18% | 32 | $1,313.96 |
+| 21.99% | 34 | $1,748.69 |
+| 25% | 36 | $2,136.55 |
+| 30% | 40 | $2,944.81 |
+
+At this payment, a higher rate adds a few months, but the interest at 30% is nearly three times the interest at 15%. That's why asking for a lower rate, or moving the balance to a cheaper loan, can be worth the effort.
 
 ## How it's calculated
 

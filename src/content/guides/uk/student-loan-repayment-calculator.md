@@ -2,7 +2,7 @@
 h1: UK Student Loan Repayment Calculator
 description: Free UK student loan calculator for Plans 1, 2, 4, 5 and Postgraduate. Your monthly repayment, how long it takes, and how much may be written off.
 intro: Choose your plan and enter your balance and salary to see your monthly student loan repayment, how long repayments last, and how much you might repay before the loan is written off.
-updated: 2026-10-18
+updated: 2026-12-05
 faqs:
   - q: How much will I repay on my student loan each month?
     a: You repay 9% of your income over your plan's threshold. For 2026/27, the thresholds are £26,900 for Plan 1, £29,385 for Plan 2, £33,795 for Plan 4 and £25,000 for Plan 5. Postgraduate Loans are 6% of income over £21,000. On a £35,000 salary, Plan 2 repayments are £42.11 a month.
@@ -23,6 +23,10 @@ sources:
     url: https://www.gov.uk/repaying-your-student-loan/when-your-student-loan-gets-written-off-or-cancelled
   - name: GOV.UK, Rates and thresholds for employers 2026 to 2027
     url: https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027
+checked:
+  against: "listentotaxman.com"
+  date: 2026-10-18
+  result: "Yearly repayments at £35,000 match exactly: £505.35 on Plan 2 and £840 on a Postgraduate Loan. No outside calculator takes the full projection inputs, so the year-by-year projection is checked against our own independent script."
 ---
 
 ## How to use this calculator
@@ -53,6 +57,40 @@ Other plans work differently:
 
 - **Plan 1:** £15,000 left, earning £32,000, 5 years into repaying: £38.25 a month, cleared in 18 more years.
 - **Postgraduate Loan:** £12,000, earning £40,000: £95 a month, cleared in 12 years.
+
+## Student loan repayments by salary
+
+This is the monthly repayment at common salaries before tax for the 2026/27 tax year. Your balance and interest rate don't change it: two people on the same plan and salary repay the same each month, whatever they owe.
+
+| Salary | Plan 1 | Plan 2 | Plan 5 |
+| --- | --- | --- | --- |
+| £25,000 | £0.00 | £0.00 | £0.00 |
+| £30,000 | £23.25 | £4.61 | £37.50 |
+| £35,000 | £60.75 | £42.11 | £75.00 |
+| £40,000 | £98.25 | £79.61 | £112.50 |
+| £45,000 | £135.75 | £117.11 | £150.00 |
+| £50,000 | £173.25 | £154.61 | £187.50 |
+| £55,000 | £210.75 | £192.11 | £225.00 |
+| £60,000 | £248.25 | £229.61 | £262.50 |
+| £70,000 | £323.25 | £304.61 | £337.50 |
+
+Plan 4 starts at £33,795, so it takes nothing on £30,000, then £9.04 a month on £35,000, £46.54 on £40,000, £121.54 on £50,000 and £196.54 on £60,000. A Postgraduate Loan takes 6% of income over £21,000: £45 a month on £30,000, £95 on £40,000, £145 on £50,000 and £195 on £60,000, on top of any undergraduate plan you repay. For a yearly figure, multiply by 12: £505.35 on Plan 2 at £35,000.
+
+### Plan 2: total repaid by starting salary
+
+Your salary also decides how much you repay in total, and the pattern surprises many people. Here is the example above, £45,000 of Plan 2 debt with 3% pay rises each year, at different starting salaries.
+
+| Starting salary | Total repaid | Written off | Years |
+| --- | --- | --- | --- |
+| £30,000 | £49,114 | £130,044 | 30 |
+| £35,000 | £70,523 | £97,648 | 30 |
+| £40,000 | £91,932 | £58,614 | 30 |
+| £45,000 | £113,341 | £14,577 | 30 |
+| £50,000 | £104,900 | £0 | 27 |
+| £60,000 | £80,071 | £0 | 19 |
+| £70,000 | £69,120 | £0 | 14 |
+
+Someone starting on £45,000 repays the most in the table: £113,341, and still has £14,577 written off. Earn less and more of the loan is written off. Earn more and you clear it sooner, so less interest builds up. The figures keep today's thresholds and rates for every year, which won't happen, so treat them as a guide to the pattern rather than a forecast.
 
 ## How it's calculated
 

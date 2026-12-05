@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { requireFigure } from '../../src/countries';
 import { uk } from '../../src/countries/uk';
+import { createFormatters } from '../../src/lib/format';
+import { amount, guideTable } from '../helpers/guideTable';
 import { calculateStudentLoan, studentLoanRate, validateStudentLoanInput, type StudentLoanInput, type StudentLoanParams } from '../../src/engines/studentLoan';
 
 /*
@@ -99,5 +101,38 @@ describe('calculateStudentLoan', () => {
   it('validates years repaid against the write-off period', () => {
     expect(validateStudentLoanInput({ plan: 'plan1', balance: 1_000, salary: 30_000, salaryGrowthPercent: 2, yearsRepaid: 25 }, params).map((e) => e.field)).toEqual(['yearsRepaid']);
     expect(() => run({ balance: 0 })).toThrow(RangeError);
+  });
+});
+
+describe('guide figures (UK student loan guide, repayments by salary)', () => {
+  // Compared as the calculator displays them, so a rounding change shows up here.
+  const fmt = createFormatters('en-GB', 'GBP');
+  const monthly = (plan: StudentLoanInput['plan'], salary: number) => fmt.money(run({ plan, salary }).monthlyRepayment);
+
+  it('monthly repayment table matches the engine', () => {
+    const rows = guideTable('uk/student-loan-repayment-calculator', '## Student loan repayments by salary');
+    expect(rows).toHaveLength(9);
+    for (const [salaryCell = '', plan1, plan2, plan5] of rows) {
+      const salary = amount(salaryCell);
+      expect([plan1, plan2, plan5], salaryCell).toEqual([monthly('plan1', salary), monthly('plan2', salary), monthly('plan5', salary)]);
+    }
+  });
+
+  it('Plan 4, Postgraduate and yearly figures in the text match the engine', () => {
+    expect([params.thresholds.plan4.threshold, params.thresholds.postgraduate.threshold]).toEqual([33_795, 21_000]);
+    expect([30_000, 35_000, 40_000, 50_000, 60_000].map((s) => monthly('plan4', s))).toEqual(['£0.00', '£9.04', '£46.54', '£121.54', '£196.54']);
+    expect([30_000, 40_000, 50_000, 60_000].map((s) => monthly('postgraduate', s))).toEqual(['£45.00', '£95.00', '£145.00', '£195.00']);
+    expect(fmt.money(run({}).monthlyRepayment * 12)).toBe('£505.35');
+  });
+
+  it('Plan 2 total repaid table matches the engine, and £45,000 repays the most', () => {
+    const rows = guideTable('uk/student-loan-repayment-calculator', '### Plan 2: total repaid by starting salary');
+    expect(rows).toHaveLength(7);
+    for (const [salaryCell = '', repaid, writtenOff, years] of rows) {
+      const r = run({ salary: amount(salaryCell) });
+      expect([repaid, writtenOff, years], salaryCell).toEqual([fmt.moneyWhole(r.totalRepaid), fmt.moneyWhole(r.writtenOff), String(r.years)]);
+    }
+    const most = rows.reduce((a, b) => (amount(b[1] ?? '') > amount(a[1] ?? '') ? b : a));
+    expect(most.slice(0, 3)).toEqual(['£45,000', '£113,341', '£14,577']);
   });
 });

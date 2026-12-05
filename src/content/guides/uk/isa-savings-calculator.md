@@ -25,6 +25,10 @@ sources:
     url: https://www.gov.uk/apply-tax-free-interest-on-savings/how-you-pay-tax-on-savings-interest
   - name: GOV.UK, Income Tax, changes to tax rates for property and savings income
     url: https://www.gov.uk/government/publications/income-tax-changes-to-tax-rates-for-property-and-savings-income/income-tax-changes-to-tax-rates-for-property-and-savings-income
+checked:
+  against: "calculator.net's investment calculator"
+  date: 2026-10-20
+  result: "£10,000 plus £500 a month at 4.5% for 10 years grows to £90,767.53, with £20,767.53 of interest, the same to the penny in both."
 ---
 
 ## How to use this calculator

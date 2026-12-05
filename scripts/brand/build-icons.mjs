@@ -3,12 +3,13 @@
  *
  *   node scripts/brand/build-icons.mjs
  *
- * Inputs:  public/icon.svg (favicon tile), scripts/brand/og-default.svg (share image), mark paths below
+ * Inputs:  public/icon.svg (favicon tile), scripts/brand/og-default.svg (share image), mark paths below,
+ *          scripts/brand/.cache/og/<country>/<slug>.svg (one share image per calculator)
  * Outputs: public/favicon.ico (16/32/48), apple-touch-icon.png (180), icon-192.png, icon-512.png,
- *          icon-maskable-512.png, og-default.png (1200×630)
- * Regenerate the SVGs first with scripts/brand/make-brand-svgs.py if the mark or text changed.
+ *          icon-maskable-512.png, og-default.png (1200×630), og/<country>/<slug>.png (1200×630)
+ * Regenerate the SVGs first with scripts/brand/make-brand-svgs.py if the mark, text or a guide's H1 changed.
  */
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import pngToIco from 'png-to-ico';
 import sharp from 'sharp';
@@ -46,4 +47,17 @@ await writeFile(pub('icon-maskable-512.png'), await png(solid(0.6), 512));
 const og = await readFile(`${root}scripts/brand/og-default.svg`);
 await writeFile(pub('og-default.png'), await sharp(og, { density: 144 }).resize(1200, 630).png({ compressionLevel: 9 }).toBuffer());
 
-console.log('Icons and share image written to public/.');
+// Calculator share images: 256-colour PNGs (about 70 KB each, no visible banding on the navy gradient).
+const ogSources = `${root}scripts/brand/.cache/og/`;
+let count = 0;
+for (const country of await readdir(ogSources)) {
+  await mkdir(pub(`og/${country}`), { recursive: true });
+  for (const file of (await readdir(`${ogSources}${country}`)).filter((f) => f.endsWith('.svg'))) {
+    const svg = await readFile(`${ogSources}${country}/${file}`);
+    const png = await sharp(svg, { density: 144 }).resize(1200, 630).png({ compressionLevel: 9, palette: true, effort: 10 }).toBuffer();
+    await writeFile(pub(`og/${country}/${file.replace(/\.svg$/, '.png')}`), png);
+    count++;
+  }
+}
+
+console.log(`Icons, share image and ${count} calculator share images written to public/.`);

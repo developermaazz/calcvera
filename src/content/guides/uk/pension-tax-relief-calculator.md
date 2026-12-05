@@ -2,7 +2,7 @@
 h1: UK Pension Tax Relief Calculator
 description: "Free UK pension tax relief calculator for 2026/27: the relief on your contributions, what they cost you, and higher-rate relief to claim back."
 intro: Enter your salary and pension contribution to see how much tax relief you get, what your contribution really costs you, and any extra relief you need to claim from HMRC.
-updated: 2026-12-03
+updated: 2026-12-05
 faqs:
   - q: How much tax relief do I get on pension contributions?
     a: "Relief is at your highest rate of Income Tax: 20% for basic-rate taxpayers, 40% for higher-rate and 45% for additional-rate (with different rates in Scotland). In our example, £3,000 into a pension on a £60,000 salary gets £1,200 of relief, so it costs you £1,800."
@@ -33,7 +33,13 @@ sources:
     url: https://www.gov.uk/government/publications/rates-and-allowances-pension-schemes/pension-schemes-rates
   - name: GOV.UK, Work out your reduced (tapered) annual allowance
     url: https://www.gov.uk/guidance/pension-schemes-work-out-your-tapered-annual-allowance
+checked:
+  against: "the GOV.UK pension tax relief examples and listentotaxman.com"
+  date: 2026-10-20
+  result: "Earning £60,270 and paying £12,000 into a relief at source pension gives £2,400 added by the provider and £2,000 more to claim, as in the GOV.UK example; the Scottish rates on the same page also match. A £40,000 salary with 5% salary sacrifice saves £400 of tax and £160 of National Insurance, the same as listentotaxman.com."
 ---
+
+If you earn £60,000 and pay £3,000 into a relief at source pension, your provider adds £600 of basic-rate relief and you can claim another £600 from HMRC, so the £3,000 costs you £1,800. Enter your salary, contribution and pension type above to see your relief for 2026/27.
 
 ## How to use this calculator
 

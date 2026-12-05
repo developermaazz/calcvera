@@ -2,7 +2,7 @@
 h1: UK Stamp Duty Calculator
 description: Free Stamp Duty calculator for England and Northern Ireland. SDLT for first-time buyers, home movers, second homes and non-UK residents.
 intro: Enter the property price and your situation to see how much Stamp Duty Land Tax you'll pay on a home in England or Northern Ireland, band by band.
-updated: 2026-10-18
+updated: 2026-12-05
 faqs:
   - q: How much is Stamp Duty on a £295,000 house?
     a: If you're moving home or buying your only home, Stamp Duty is £4,750. That's 0% on the first £125,000, 2% on the next £125,000 (£2,500) and 5% on the final £45,000 (£2,250). A first-time buyer would pay nothing.
@@ -25,7 +25,13 @@ sources:
     url: https://www.gov.uk/guidance/stamp-duty-land-tax-buying-an-additional-residential-property
   - name: GOV.UK, Rates of Stamp Duty Land Tax for non-UK residents
     url: https://www.gov.uk/guidance/rates-of-stamp-duty-land-tax-for-non-uk-residents
+checked:
+  against: "the GOV.UK worked examples"
+  date: 2026-10-18
+  result: "A £295,000 home gives £4,750, and a first-time buyer at £500,000 pays £10,000, as on GOV.UK. Other cases are worked by hand from the GOV.UK bands and surcharges."
 ---
+
+If you're moving home in England, a £295,000 home costs £4,750 in Stamp Duty: nothing on the first £125,000, 2% on the next £125,000 and 5% on the last £45,000. A first-time buyer pays £0. Enter your price and situation above to see your own bill.
 
 ## How to use this calculator
 
