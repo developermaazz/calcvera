@@ -2,7 +2,7 @@
 h1: Australian Super Calculator
 description: "Free Australian super calculator: see how much super you could have at retirement, in today's dollars, and what salary sacrifice adds."
 intro: Enter your age, salary and super balance to see how much super you could have when you retire, what it's worth in today's dollars, and how much extra contributions or lower fees could add.
-updated: 2026-10-20
+updated: 2026-12-05
 faqs:
   - q: How much super will I have when I retire?
     a: It depends on your balance, salary, returns, fees and time. For example, a 30-year-old with $50,000 in super, earning $85,000 with 3% pay rises, a 7% return and $300 a year in fees, could have about $2,627,436 at 67. That's about $1,053,778 in today's dollars at 2.5% inflation.
@@ -58,6 +58,35 @@ Small changes make a big difference over 37 years:
 | Fees $600 instead of $300 | $2,577,810.62 | $1,033,874.89 |
 
 Starting later means less time for growth. At 40 with $150,000, the same salary and return would give $1,801,843.76 at 67 ($925,066.09 in today's dollars).
+
+## Super at 67 by salary
+
+With everything else as in the example (age 30, $50,000 in super, 3% pay rises, a 7% return, $300 a year in fees and 2.5% inflation), this is what different salaries could give at 67:
+
+| Salary | Balance at 67 | In today's dollars |
+| --- | --- | --- |
+| $50,000 | $1,776,779 | $712,608 |
+| $70,000 | $2,262,869 | $907,562 |
+| $85,000 | $2,627,436 | $1,053,778 |
+| $100,000 | $2,988,531 | $1,198,601 |
+| $120,000 | $3,433,989 | $1,377,260 |
+
+Doubling the salary from $50,000 to $100,000 doesn't double the balance. The $50,000 you start with and the fees are the same in every row, so only the contributions grow with your salary.
+
+## How much you can salary sacrifice in 2026–27
+
+Your employer's contributions and any salary sacrifice both count towards the $32,500 concessional cap. If your employer pays 12% of your salary, this is the room left for salary sacrifice:
+
+| Salary | Employer super (12%) | Room to salary sacrifice |
+| --- | --- | --- |
+| $50,000 | $6,000 | $26,500 |
+| $70,000 | $8,400 | $24,100 |
+| $85,000 | $10,200 | $22,300 |
+| $100,000 | $12,000 | $20,500 |
+| $120,000 | $14,400 | $18,100 |
+| $150,000 | $18,000 | $14,500 |
+
+The calculator warns you if your employer's contributions and salary sacrifice in the first year go over the cap. In the example, sacrificing $10,000 a year stays under it and takes super at 67 to $4,033,495.38, or $1,617,702.08 in today's dollars.
 
 ## How it's calculated
 

@@ -1,7 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { requireFigure } from '../../src/countries';
 import { au } from '../../src/countries/au';
+import { auSuperDefaults } from '../../src/calculators/auSuper/model';
 import { calculateAuSuper, validateAuSuperInput, type AuSuperInput } from '../../src/engines/auSuper';
+import { createFormatters } from '../../src/lib/format';
+import { amount, guideTable } from '../helpers/guideTable';
 
 /*
  * OUTSIDE CHECK (calculator.net investment calculator, compounded annually, monthly end-of-month contributions
@@ -85,5 +89,53 @@ describe('contributions, fees and inflation', () => {
     expect(validateAuSuperInput({ ...base, retirementAge: 30 }).map((e) => e.field)).toEqual(['retirementAge']);
     expect(validateAuSuperInput({ ...base, age: Number.NaN, salary: -1, returnPercent: 20 }).map((e) => e.field)).toEqual(['age', 'salary', 'returnPercent']);
     expect(validateAuSuperInput(base)).toEqual([]);
+  });
+});
+
+describe('guide figures (Australian super guide)', () => {
+  // The guide's example is the calculator's default input.
+  const fmt = createFormatters('en-AU', 'AUD');
+  const guide = 'au/super-calculator';
+  const text = readFileSync(new URL(`../../src/content/guides/${guide}.md`, import.meta.url), 'utf8');
+  const example = auSuperDefaults(au.defaults.auSuper!);
+  const at = (x: Partial<AuSuperInput>) => calculateAuSuper({ ...example, ...x }, p);
+
+  it('super at 67 by salary', () => {
+    const rows = guideTable(guide, '## Super at 67 by salary');
+    expect(rows.map((r) => amount(r[0] ?? ''))).toEqual([50_000, 70_000, 85_000, 100_000, 120_000]);
+    for (const [salary = '', ...cells] of rows) {
+      const r = at({ salary: amount(salary) });
+      expect(cells, salary).toEqual([fmt.moneyWhole(r.finalBalance), fmt.moneyWhole(r.todaysDollars)]);
+    }
+    expect(text).toContain(`(age ${example.age}, ${fmt.moneyWhole(example.balance)} in super, ${example.salaryGrowthPercent}% pay rises, a ${example.returnPercent}% return, ${fmt.moneyWhole(example.feesPerYear)} a year in fees and ${example.inflationPercent}% inflation)`);
+    // "Doubling the salary from $50,000 to $100,000 doesn't double the balance."
+    expect(at({ salary: 100_000 }).finalBalance).toBeLessThan(2 * at({ salary: 50_000 }).finalBalance);
+  });
+
+  it(`salary sacrifice room under the concessional cap (${au.taxYear})`, () => {
+    const heading = `## How much you can salary sacrifice in ${au.taxYear}`;
+    expect(text).toContain(`count towards the ${fmt.moneyWhole(p.concessionalCap)} concessional cap. If your employer pays ${p.guaranteeRate * 100}% of your salary`);
+    const rows = guideTable(guide, heading);
+    expect(rows.map((r) => amount(r[0] ?? ''))).toEqual([50_000, 70_000, 85_000, 100_000, 120_000, 150_000]);
+    for (const [salary = '', ...cells] of rows) {
+      const employer = Math.min(amount(salary), p.maxContributionBase) * p.guaranteeRate;
+      expect(cells, salary).toEqual([fmt.moneyWhole(employer), fmt.moneyWhole(p.concessionalCap - employer)]);
+      // The calculator's cap warning agrees: sacrificing exactly the room stays under, a dollar more goes over.
+      expect(at({ salary: amount(salary), salarySacrifice: p.concessionalCap - employer }).overConcessionalCap, salary).toBe(false);
+      expect(at({ salary: amount(salary), salarySacrifice: p.concessionalCap - employer + 1 }).overConcessionalCap, salary).toBe(true);
+    }
+    const ten = at({ salarySacrifice: 10_000 });
+    expect(ten.overConcessionalCap).toBe(false);
+    expect(text).toContain(`takes super at ${example.retirementAge} to ${fmt.money(ten.finalBalance)}, or ${fmt.money(ten.todaysDollars)} in today's dollars`);
+  });
+
+  it('example change table', () => {
+    const rows = guideTable(guide, 'Small changes make a big difference over 37 years:');
+    const cases: Partial<AuSuperInput>[] = [{}, { salarySacrifice: 5_000 }, { returnPercent: 6 }, { feesPerYear: 600 }];
+    expect(rows).toHaveLength(cases.length);
+    rows.forEach(([label = '', balance, today], i) => {
+      const r = at(cases[i]!);
+      expect([balance, today], label).toEqual([fmt.money(r.finalBalance), fmt.money(r.todaysDollars)]);
+    });
   });
 });
