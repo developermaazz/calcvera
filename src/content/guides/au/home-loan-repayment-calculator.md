@@ -2,7 +2,7 @@
 h1: Australian Home Loan Repayment Calculator
 description: "Free Australian home loan repayment calculator: weekly, fortnightly or monthly repayments, with an offset account, extra repayments or interest-only."
 intro: Enter your loan amount, rate and term to see your home loan repayments weekly, fortnightly or monthly, and how much an offset account, extra repayments or an interest-only period changes the interest you pay.
-updated: 2026-10-20
+updated: 2026-12-05
 faqs:
   - q: What are the repayments on a $600,000 home loan?
     a: At 5.8% over 30 years, principal and interest repayments are $3,520.52 a month, $1,624.07 a fortnight or $811.87 a week. Total interest over 30 years is $667,386.56 with monthly repayments.
@@ -53,6 +53,33 @@ Ways to pay less interest, with monthly repayments:
 The rate matters too: at 5.5% the monthly repayment is $3,406.73, and at 6.5% it's $3,792.41.
 
 **Interest-only:** with five years interest-only, you'd pay $2,900 a month at first, then $3,792.79 a month for the remaining 25 years. Total interest rises to $711,836.54.
+
+## Repayments on common loan amounts
+
+At 5.8% over 30 years, the rate and term in the example, these are the principal and interest repayments on common loan amounts:
+
+| Loan amount | Monthly | Fortnightly |
+| --- | --- | --- |
+| $400,000 | $2,347.01 | $1,082.71 |
+| $500,000 | $2,933.77 | $1,353.39 |
+| $600,000 | $3,520.52 | $1,624.07 |
+| $750,000 | $4,400.65 | $2,030.09 |
+| $1,000,000 | $5,867.53 | $2,706.79 |
+
+Each extra $100,000 borrowed adds $586.75 to the monthly repayment. For other amounts or rates, enter your own figures above.
+
+## If interest rates were higher
+
+This is the monthly repayment on the same $600,000 loan over 30 years at 5.8%, the example rate, and at higher rates held for the whole term:
+
+| Rate | Monthly | Increase |
+| --- | --- | --- |
+| 5.8% | $3,520.52 | — |
+| 6.8% | $3,911.55 | $391.03 |
+| 7.8% | $4,319.22 | $798.70 |
+| 8.8% | $4,741.65 | $1,221.13 |
+
+Each percentage point costs a little more than the last. Three points more adds $1,221.13 a month, or $14,653.56 a year, and total interest rises from $667,386.56 to $1,106,992.22.
 
 ## How it's calculated
 
