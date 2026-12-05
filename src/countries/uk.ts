@@ -184,7 +184,8 @@ export const uk: CountryConfig = {
       // VERIFY: https://www.gov.uk/inheritance-tax (£325,000). Fixed to 5 April 2031:
       // https://www.gov.uk/government/publications/rates-and-allowances-inheritance-tax-thresholds-and-interest-rates. Checked 16 Oct 2026.
       nilRateBand: 325_000,
-      // VERIFY: same thresholds page (£175,000, fixed to 5 April 2031). Checked 16 Oct 2026.
+      // VERIFY: https://www.gov.uk/government/publications/rates-and-allowances-inheritance-tax-thresholds-and-interest-rates/inheritance-tax-thresholds-and-interest-rates
+      // (£175,000 from 6 April 2020 to 5 April 2030; the nil-rate band row runs to 5 April 2031). Checked 5 Dec 2026.
       residenceNilRateBand: 175_000,
       // VERIFY: https://www.gov.uk/guidance/inheritance-tax-residence-nil-rate-band (£2 million). Checked 16 Oct 2026.
       taperThreshold: 2_000_000,

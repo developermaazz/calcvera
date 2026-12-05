@@ -2,10 +2,10 @@
 h1: UK Inheritance Tax Calculator
 description: Free UK Inheritance Tax calculator for 2026/27. Work out the nil-rate bands, residence allowance, charity rate and tax due on an estate.
 intro: Enter the estate's value, debts, home and gifts to estimate Inheritance Tax, including the residence nil-rate band, allowances passed on by a spouse and the reduced charity rate.
-updated: 2026-11-24
+updated: 2026-12-05
 faqs:
   - q: What is the Inheritance Tax threshold in 2026/27?
-    a: The nil-rate band is £325,000. If you leave a home to your children or grandchildren, the residence nil-rate band adds up to £175,000, so the threshold can reach £500,000. Both bands are fixed at these levels until 5 April 2031.
+    a: The nil-rate band is £325,000. If you leave a home to your children or grandchildren, the residence nil-rate band adds up to £175,000, so the threshold can reach £500,000. The nil-rate band is fixed at £325,000 until 5 April 2031, and GOV.UK lists the residence nil-rate band at £175,000 until 5 April 2030.
   - q: Do I pay Inheritance Tax if I leave everything to my spouse?
     a: There's normally no Inheritance Tax on anything you leave to a spouse or civil partner. Any unused nil-rate band, and unused residence nil-rate band, can then be added to theirs when they die.
   - q: How much can a married couple pass on tax-free?
