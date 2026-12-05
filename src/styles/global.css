@@ -2786,6 +2786,40 @@ a:hover .card-arrow .icon {
   font-size: var(--text-sm);
 }
 
+/* The same frame on prose pages (country reference tables): the frame carries the border, so the table drops its own. */
+.prose .guide-table > table {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose .guide-table tr:last-child > * {
+  border-bottom: 0;
+}
+
+.prose .guide-table td:not(:first-child),
+.prose .guide-table th:not(:first-child) {
+  text-align: right;
+}
+
+.ref-contents {
+  margin: var(--space-3) 0;
+  font-size: var(--text-sm);
+}
+
+.ref-contents ol {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.ref-meta {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
 .guide th,
 .guide td,
 .prose th,
@@ -3262,6 +3296,13 @@ a:hover .card-arrow .icon {
     max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .prose .guide-table > table {
+    display: table;
+    max-width: none;
+    overflow: visible;
+    background: none;
   }
 
   .guide-table,

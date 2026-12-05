@@ -1,0 +1,137 @@
+---
+/**
+ * UK tax rates and allowances for the current tax year: a public reference built only from src/countries/uk.ts,
+ * so it always shows the figures the calculators use. Rows and wording: src/lib/taxTables.ts.
+ */
+import { calculatorPath, calculatorsFor } from '../../calculators/registry';
+import { SITE } from '../../config/site';
+import { getCountry, requireFigure } from '../../countries';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { createFormatters } from '../../lib/format';
+import { WEBSITE_ID, authorRef, publisherRef } from '../../lib/schema';
+import { REFERENCE_PAGES, ukReferenceSections } from '../../lib/taxTables';
+
+/** When every figure was last compared with its official page (GOV.UK and nidirect). */
+const CHECKED = '2026-12-05';
+
+const country = getCountry('uk');
+const path = REFERENCE_PAGES.uk!;
+const sections = ukReferenceSections(country);
+const live = new Set(calculatorsFor('uk').map((c) => c.slug));
+for (const s of sections) {
+  if (s.calculator && !live.has(s.calculator.slug)) throw new Error(`${s.id}: ${s.calculator.slug} is not a live UK calculator`);
+}
+
+const f = createFormatters(country.locale, country.currency);
+const startYear = Number(country.taxYear.slice(0, 4));
+const allowance = country.incomeTax.allowance;
+const basic = country.incomeTax.bands[0]!;
+const isa = requireFigure(country.uk?.savings.isaAllowance, 'savings.isaAllowance');
+
+const title = `UK Tax Rates and Allowances ${country.taxYear}`;
+const description = `UK ${country.taxYear} Income Tax bands, National Insurance, student loan thresholds, pension and ISA allowances, stamp duty and inheritance tax, with sources.`;
+const url = new URL(path, SITE.url).href;
+const sourceUrls = [...new Set(sections.flatMap((s) => s.sources.map((src) => src.url)))];
+
+const jsonLd = [
+  {
+    '@type': 'WebPage',
+    '@id': `${url}#page`,
+    url,
+    name: title,
+    description,
+    inLanguage: country.locale,
+    isPartOf: { '@id': WEBSITE_ID },
+    dateModified: CHECKED,
+    author: authorRef(),
+    publisher: publisherRef(),
+    citation: sourceUrls,
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: `${country.adjective} calculators`, item: new URL(`/${country.code}/`, SITE.url).href },
+      { '@type': 'ListItem', position: 3, name: title, item: url },
+    ],
+  },
+];
+---
+
+<PageLayout
+  updated="2026-12-05"
+  title={title}
+  description={description}
+  country={country}
+  alternates={{ uk: path }}
+  crumbs={[
+    { name: 'Home', href: '/' },
+    { name: `${country.adjective} calculators`, href: `/${country.code}/` },
+    { name: 'Tax rates and allowances', href: path },
+  ]}
+  jsonLd={jsonLd}
+>
+  <p>
+    Updated for the {country.taxYear} tax year, which runs from 6 April {startYear} to 5 April {startYear + 1}. These are
+    the figures our UK calculators use, each taken from GOV.UK or nidirect and checked against those pages on
+    {' '}{f.date(CHECKED)}. The Personal Allowance is {f.moneyWhole(allowance)}, the basic rate of {f.percent(basic.rate * 100)}{' '}
+    applies up to {f.moneyWhole(allowance + (basic.to ?? 0))}, and the ISA allowance is {f.moneyWhole(isa)}.
+  </p>
+
+  <nav class="ref-contents" aria-labelledby="ref-contents-title">
+    <p class="toc-title" id="ref-contents-title">On this page</p>
+    <ol>
+      {sections.map((s) => <li><a href={`#${s.id}`}>{s.heading}</a></li>)}
+    </ol>
+  </nav>
+
+  {
+    sections.map((s) => (
+      <section aria-labelledby={s.id}>
+        <h2 id={s.id}>{s.heading}</h2>
+        <p>{s.intro}</p>
+        {s.tables.map((t) => (
+          <>
+            {t.heading && <h3>{t.heading}</h3>}
+            <div class="guide-table">
+              <table>
+                <thead>
+                  <tr>{t.columns.map((c) => <th scope="col">{c}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {t.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, i) => (i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        ))}
+        {s.notes.map((n) => <p>{n}</p>)}
+        <p class="ref-meta">
+          {s.sources.length === 1 ? 'Source' : 'Sources'}:{' '}
+          {s.sources.map((src, i) => (
+            <>
+              <a href={src.url} rel="noopener">{src.name}</a>{i < s.sources.length - 1 ? '; ' : '.'}
+            </>
+          ))}
+          {s.calculator && (
+            <>
+              {' '}Work out your own figures with our{' '}
+              <a href={calculatorPath(country.code, s.calculator.slug)}>{s.calculator.label}</a>.
+            </>
+          )}
+        </p>
+      </section>
+    ))
+  }
+
+  <aside class="disclaimer" aria-label="Disclaimer">
+    <p>
+      These tables are for general information and are not tax advice. Your own position can depend on details they
+      don't cover, so check GOV.UK, HMRC or a qualified adviser before you act. <a href="/disclaimer/">Read the full disclaimer</a>.
+    </p>
+  </aside>
+</PageLayout>

@@ -68,14 +68,15 @@ src/
   layouts/                  BaseLayout.astro, CalculatorLayout.astro, PageLayout.astro
   lib/                      format.ts (Intl), charts.ts (SVG builders), storage.ts (localStorage),
                             calcUi.ts (shared live-update wiring for calculators: model.ts builds the view),
-                            icons.ts (line-icon set + engine/category icon maps), countUp.ts (display-only)
+                            icons.ts (line-icon set + engine/category icon maps), countUp.ts (display-only),
+                            taxTables.ts (reference page rows built from country config)
   scripts/site.ts           all site-wide browser behaviour in one module (header, search, theme, fade-ups,
                             TOC, calculator display polish); loaded once from BaseLayout
   middleware.ts             wraps each guide H2 section in <section class="guide-section" data-section>
   content.config.ts         guides collection schema
   content/guides/[country]/ one .md guide per calculator, file name = slug
   pages/                    index, [country]/index, [country]/[slug], about, contact, privacy,
-                            terms, disclaimer, methodology, 404
+                            terms, disclaimer, methodology, 404, uk/tax-rates-and-allowances (public reference tables)
   styles/tokens.css         design tokens (light + dark); fonts.css (self-hosted fonts); global.css (components)
 tests/engines/              one test file per engine
 scripts/check-verify.mjs    VERIFY marker report
@@ -114,7 +115,7 @@ public/                     robots.txt, ads.txt, _headers, fonts/, brand/ (logo 
 - Never invent or guess a tax figure. If unknown, stop and ask the owner for the official figure.
 - Unfilled figures are `null` (type `Pending<T>`) with their VERIFY comment. Engines and pages read them only through `requireFigure()`, which fails the build while a figure is still null.
 - Each country config holds `taxYear`, and every tax calculator page shows "Updated for the [tax year] tax year".
-- Update windows: US in January, UK and Australia by April/July (new tax years), Canada in January, Pakistan after the June budget, India after the February budget. UK: also check all pages after each Budget.
+- Update windows: US in January, UK and Australia by April/July (new tax years), Canada in January, Pakistan after the June budget, India after the February budget. UK: also check all pages after each Budget. When a country's tax year changes, re-read the official pages and update its reference page test (`tests/taxTables.test.ts`).
 
 ## 9. URLs and naming
 

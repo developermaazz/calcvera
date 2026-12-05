@@ -5,6 +5,7 @@ import Icon from '../../components/Icon.astro';
 import { CATEGORY_ICONS, CATEGORY_TINTS, ENGINE_ICONS } from '../../lib/icons';
 import { CATEGORY_LABELS, calculatorPath, calculatorsFor, type Category } from '../../calculators/registry';
 import { SITE } from '../../config/site';
+import { REFERENCE_PAGES } from '../../lib/taxTables';
 import { LAUNCHED_COUNTRIES, getCountry, type CountryCode } from '../../countries';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -14,6 +15,7 @@ export function getStaticPaths() {
 
 const country = getCountry(Astro.params.country);
 const calculators = calculatorsFor(country.code);
+const reference = REFERENCE_PAGES[country.code];
 
 const byCategory = new Map<Category, typeof calculators>();
 for (const calc of calculators) {
@@ -118,6 +120,35 @@ const jsonLd = [
           </ul>
         </section>
       ))
+    }
+
+    {
+      reference && (
+        <section class="hub-section" aria-labelledby="cat-reference">
+          <div class="cat-head">
+            <span class="icon-tile tint-navy">
+              <Icon name="list" size={22} />
+            </span>
+            <h2 id="cat-reference">Reference</h2>
+          </div>
+          <ul class="card-list">
+            <li>
+              <a class="link-card" href={reference}>
+                <span class="card-top">
+                  <span class="icon-tile icon-tile-sm tint-navy">
+                    <Icon name="calendar" size={18} />
+                  </span>
+                </span>
+                <strong>Tax rates and allowances {country.taxYear}</strong>
+                <span class="card-desc">Every band, threshold and allowance our calculators use, with official sources.</span>
+                <span class="card-arrow" aria-hidden="true">
+                  <Icon name="arrowRight" size={18} />
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
+      )
     }
 
     <div class="roadmap-note">

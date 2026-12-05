@@ -21,14 +21,23 @@ function guideDates() {
 }
 const GUIDE_DATES = guideDates();
 
-/** Plain pages (PageLayout) take their lastmod from the page's `updated="YYYY-MM-DD"` prop. */
+/**
+ * Plain pages (PageLayout) take their lastmod from the page's `updated="YYYY-MM-DD"` prop. Static folders such as
+ * pages/uk/ are read too; dynamic ones ([country]) are dated from their guides above.
+ */
 function pageDates() {
   const dates = new Map();
   const root = new URL('./src/pages/', import.meta.url);
-  for (const file of readdirSync(root).filter((f) => f.endsWith('.astro'))) {
-    const updated = /\bupdated="(\d{4}-\d{2}-\d{2})"/.exec(readFileSync(new URL(file, root), 'utf8'))?.[1];
-    if (updated) dates.set(`/${file.replace(/\.astro$/, '')}/`, updated);
-  }
+  /** @param {string} dir */
+  const walk = (dir) => {
+    for (const entry of readdirSync(new URL(dir, root), { withFileTypes: true })) {
+      if (entry.isDirectory() && !entry.name.startsWith('[')) walk(`${dir}${entry.name}/`);
+      if (!entry.isFile() || !entry.name.endsWith('.astro')) continue;
+      const updated = /\bupdated="(\d{4}-\d{2}-\d{2})"/.exec(readFileSync(new URL(dir + entry.name, root), 'utf8'))?.[1];
+      if (updated) dates.set(`/${dir}${entry.name.replace(/\.astro$/, '')}/`, updated);
+    }
+  };
+  walk('');
   return dates;
 }
 const PAGE_DATES = pageDates();

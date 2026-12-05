@@ -1,6 +1,8 @@
 ---
-/** Plain content pages: About, Contact, legal pages, methodology. */
+/** Plain content pages: About, Contact, legal pages, methodology, country reference tables. */
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE } from '../config/site';
+import type { CountryCode, CountryConfig } from '../countries';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
@@ -18,18 +20,31 @@ interface Props {
   timeline?: boolean;
   /** Extra JSON-LD nodes for the page's @graph. */
   jsonLd?: Record<string, unknown>[];
+  /** A country page (e.g. its reference tables): sets hreflang and the country banner, like a calculator page. */
+  country?: CountryConfig;
+  alternates?: Partial<Record<CountryCode, string>>;
+  /** Breadcrumb trail shown above the H1. */
+  crumbs?: { name: string; href: string }[];
 }
 
-const { title, metaTitle, description, updated, noindex, timeline, jsonLd } = Astro.props;
+const { title, metaTitle, description, updated, noindex, timeline, jsonLd, country, alternates, crumbs } = Astro.props;
 const updatedLabel = updated
   ? new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(updated))
   : undefined;
 ---
 
-<BaseLayout title={`${metaTitle ?? title} | ${SITE.name}`} description={description} noindex={noindex} jsonLd={jsonLd}>
+<BaseLayout
+  title={`${metaTitle ?? title} | ${SITE.name}`}
+  description={description}
+  noindex={noindex}
+  jsonLd={jsonLd}
+  country={country}
+  alternates={alternates}
+>
   <article class="prose-page">
     <header class="page-head grid-motif">
       <div class="page">
+        {crumbs && <Breadcrumbs items={crumbs} />}
         <h1>{title}</h1>
         {updated && <p class="muted">Last updated <time datetime={updated}>{updatedLabel}</time></p>}
       </div>
