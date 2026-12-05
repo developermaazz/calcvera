@@ -66,6 +66,10 @@ const builtMonth = `${now.getFullYear()}-${now.getMonth()}`;
       } catch (e) {}
     </script>
     <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {/* Fraunces draws the header wordmark and the H1 on every page, so fetch it with Inter instead of waiting for
+        layout to discover it; a late swap redraws the whole page. JetBrains Mono is not preloaded: it is only
+        fetched on pages that show a formula, below the fold. */}
+    <link rel="preload" href="/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

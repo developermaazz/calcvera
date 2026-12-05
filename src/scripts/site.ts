@@ -10,9 +10,11 @@ import { readStorage, removeStorage, writeStorage, STORAGE_KEYS } from '../lib/s
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---- Remembered country ------------------------------------------------------------------------- */
-for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-set-country]')) {
-  link.addEventListener('click', () => writeStorage(STORAGE_KEYS.country, link.dataset.setCountry ?? ''));
-}
+// One listener for every [data-set-country] link, including search results built after load.
+document.addEventListener('click', (e) => {
+  const link = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[data-set-country]');
+  if (link) writeStorage(STORAGE_KEYS.country, link.dataset.setCountry ?? '');
+});
 
 /* ---- Theme toggle (applied before paint by the inline script in BaseLayout) ---------------------- */
 const themeInputs = document.querySelectorAll<HTMLInputElement>('[data-theme-toggle] input');
@@ -52,8 +54,17 @@ document.querySelector('[data-menu-open]')?.addEventListener('click', () => menu
 
 const search = document.querySelector<HTMLDialogElement>('dialog[data-search]');
 const searchInput = search?.querySelector<HTMLInputElement>('[data-search-input]');
-const searchItems = [...(search?.querySelectorAll<HTMLLIElement>('[data-keywords]') ?? [])];
+const searchList = search?.querySelector<HTMLUListElement>('[data-search-results]');
 const searchEmpty = search?.querySelector<HTMLElement>('[data-search-empty]');
+// The results come as a <template> (Header.astro) and are built the first time they're needed.
+let searchItems: HTMLLIElement[] = [];
+const buildSearch = () => {
+  const template = search?.querySelector<HTMLTemplateElement>('template[data-search-template]');
+  if (!template || !searchList) return;
+  searchList.append(template.content.cloneNode(true));
+  template.remove();
+  searchItems = [...searchList.querySelectorAll<HTMLLIElement>('[data-keywords]')];
+};
 const visibleLinks = () => searchItems.filter((li) => !li.hidden).map((li) => li.querySelector('a')!);
 
 const filterSearch = () => {
@@ -70,6 +81,7 @@ const filterSearch = () => {
 const openSearch = () => {
   if (!search || search.open) return;
   menu?.close();
+  buildSearch();
   search.showModal();
   searchInput?.focus();
   searchInput?.select();

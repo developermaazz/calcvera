@@ -77,7 +77,13 @@ export function bindCalculator<V extends CalcView>(root: HTMLElement, compute: (
     }
     for (const el of root.querySelectorAll<HTMLElement>('[data-html]')) {
       const value = view[el.dataset.html ?? ''];
-      if (typeof value === 'string') el.innerHTML = value;
+      if (typeof value !== 'string') continue;
+      // Schedule rows nobody can see yet wait in data-pending; AmortizationTable writes them when the view opens.
+      if (el.matches('[data-rows]') && el.closest('details:not([open]), [hidden]')) {
+        el.dataset.pending = value;
+        continue;
+      }
+      el.innerHTML = value;
     }
     for (const el of root.querySelectorAll<HTMLElement>('[data-show]')) {
       el.hidden = !view[el.dataset.show ?? ''];

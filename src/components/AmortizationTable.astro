@@ -2,6 +2,9 @@
 /**
  * Collapsible schedule with a switch between views (e.g. by year / by month).
  * Calculator scripts update each view's <tbody data-rows="{id}">.
+ * Only the first view's rows are in the page at load. The others (a 30-year mortgage has 360 monthly rows) come as
+ * an inert <template> and are added the first time that view is shown, unless a calculator has already written
+ * newer rows (or left them in data-pending) after an input change.
  */
 interface View {
   id: string;
@@ -42,8 +45,13 @@ const { summary, views } = Astro.props;
               ))}
             </tr>
           </thead>
-          <tbody data-rows={view.id} data-html={view.htmlKey} set:html={view.rowsHtml} />
+          {i === 0 ? (
+            <tbody data-rows={view.id} data-html={view.htmlKey} set:html={view.rowsHtml} />
+          ) : (
+            <tbody data-rows={view.id} data-html={view.htmlKey} />
+          )}
         </table>
+        {i > 0 && <template data-rows-template={view.id} set:html={view.rowsHtml} />}
       </div>
     ))
   }
@@ -52,12 +60,34 @@ const { summary, views } = Astro.props;
 <script>
   for (const schedule of document.querySelectorAll<HTMLDetailsElement>('[data-schedule]')) {
     const buttons = schedule.querySelectorAll<HTMLButtonElement>('[data-view]');
+
+    // Fill a view's rows when it is first seen: newer rows a calculator parked in data-pending win over the
+    // rows built with the page. Rows a calculator already wrote are left alone.
+    const fill = () => {
+      if (!schedule.open) return;
+      for (const panel of schedule.querySelectorAll<HTMLElement>('[data-panel]')) {
+        if (panel.hidden) continue;
+        const body = panel.querySelector<HTMLElement>('tbody[data-rows]');
+        const template = panel.querySelector<HTMLTemplateElement>('template[data-rows-template]');
+        if (!body) continue;
+        if (body.dataset.pending) {
+          body.innerHTML = body.dataset.pending;
+          delete body.dataset.pending;
+        } else if (template && !body.firstElementChild) {
+          body.append(template.content.cloneNode(true));
+        }
+        template?.remove();
+      }
+    };
+
+    schedule.addEventListener('toggle', fill);
     for (const button of buttons) {
       button.addEventListener('click', () => {
         for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
         for (const panel of schedule.querySelectorAll<HTMLElement>('[data-panel]')) {
           panel.hidden = panel.dataset.panel !== button.dataset.view;
         }
+        fill();
         schedule.dispatchEvent(new CustomEvent('schedule-view', { detail: button.dataset.view }));
       });
     }

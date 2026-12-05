@@ -2672,6 +2672,44 @@ a:hover .card-arrow .icon {
   line-height: 1.7;
 }
 
+/* The guide sits below the calculator, so the browser skips laying it out until it scrolls near. On a phone this
+   halves the first layout (measured 5 Dec 2026: 1,878 → 699 objects on the take-home page). 'auto' keeps each
+   section's real height once it has been drawn; the 600px is only a first guess. */
+.guide-section,
+.faq,
+.related {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* That containment stops child margins collapsing through these boxes, so the edge margins move onto the boxes
+   themselves and the spacing stays exactly as before: a heading's 48px above, a paragraph's 16px below. */
+.guide-section {
+  margin-block: var(--space-6) var(--space-2);
+}
+
+.guide-body > .guide-section:first-child {
+  margin-top: 0;
+}
+
+.related {
+  margin-bottom: var(--space-2);
+}
+
+/* The worked example is padded, so its margins never collapsed and stay as they are. */
+.guide-section:not([data-section^='example'], [data-section^='worked-example']) > :first-child,
+.faq > :first-child,
+.related > :first-child {
+  margin-top: 0;
+}
+
+.guide-section:not([data-section^='example'], [data-section^='worked-example']) > :last-child,
+.guide-section:not([data-section^='example'], [data-section^='worked-example']) > :last-child > :last-child,
+.faq > :last-child,
+.related > :last-child {
+  margin-bottom: 0;
+}
+
 .guide-section > p,
 .guide-section > ul,
 .guide-section > ol,
