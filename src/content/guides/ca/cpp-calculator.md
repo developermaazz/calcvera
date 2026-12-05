@@ -2,7 +2,7 @@
 h1: Canadian CPP Calculator
 description: "Free CPP calculator: see your Canada Pension Plan retirement pension at every start age from 60 to 70, the break-even age and your total payments."
 intro: Enter your estimated CPP pension at 65 to see your monthly pension if you start at any age from 60 to 70, the age when waiting pays off, and how much you could receive in total.
-updated: 2026-10-20
+updated: 2026-12-05
 faqs:
   - q: How much is CPP if I start at 60?
     a: Your pension is 0.6% lower for each month before 65, so starting at 60 gives 36% less than at 65. If your pension at 65 would be $858.34 a month, starting at 60 gives $549.34 a month.
@@ -12,6 +12,8 @@ faqs:
     a: The maximum monthly retirement pension for someone starting at 65 in January 2026 is $1,507.65. The average for new recipients at 65 was $858.34 a month in July 2026. Most people get less than the maximum.
   - q: What is the CPP break-even age?
     a: It's the age when the total you've received from a later start catches up with an earlier start. Compared with starting at 65, starting at 70 catches up at about 81 years 11 months, and starting at 60 falls behind at about 73 years 11 months.
+  - q: When does starting CPP at 70 pay more than starting at 60?
+    a: At about 78 years 2 months, whatever your pension. Before that, starting at 60 has paid more in total; after it, starting at 70 has. With $858.34 a month at 65, by age 79 starting at 70 has paid $131,635.02 and starting at 60 $125,248.97.
   - q: How do I find my CPP estimate?
     a: Your Statement of Contributions in My Service Canada Account shows an estimate of your pension at 65, based on your contributions so far.
   - q: Is CPP taxable?
@@ -55,6 +57,25 @@ Say your estimated pension at 65 is $858.34 a month, the average for new recipie
 - Starting at 70, you catch up with 65 at about **81 years 11 months**.
 
 If you live beyond the break-even age, the later start pays more in total. With the maximum pension of $1,507.65 at 65, starting at 70 gives $2,140.86 a month.
+
+## CPP break-even age for every start age
+
+The break-even age is the same whatever your pension, because it depends only on the monthly adjustments. Start early, and a start at 65 catches up about 13 years 11 months after you begin. Wait, and you catch up with 65 about 11 years 11 months after you begin.
+
+| Start age | Change | Break-even age |
+| --- | --- | --- |
+| 60 | −36% | 73 and 11 months |
+| 61 | −28.8% | 74 and 11 months |
+| 62 | −21.6% | 75 and 11 months |
+| 63 | −14.4% | 76 and 11 months |
+| 64 | −7.2% | 77 and 11 months |
+| 66 | +8.4% | 77 and 11 months |
+| 67 | +16.8% | 78 and 11 months |
+| 68 | +25.2% | 79 and 11 months |
+| 69 | +33.6% | 80 and 11 months |
+| 70 | +42% | 81 and 11 months |
+
+Why is the gap always the same? Each year you start early adds a year of payments, but cuts every payment by 7.2% of your pension at 65. After about 13.9 years of payments (1 ÷ 0.072), those cuts add up to the extra year. Each year you wait works the other way: you miss a year of payments, and every payment is 8.4% higher, which makes up the missed year after about 11.9 years (1 ÷ 0.084).
 
 ## How it's calculated
 
