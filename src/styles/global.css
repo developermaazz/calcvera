@@ -2757,7 +2757,6 @@ a:hover .card-arrow .icon {
   font-weight: 650;
 }
 
-.guide table,
 .prose table {
   width: 100%;
   border-collapse: separate;
@@ -2768,6 +2767,23 @@ a:hover .card-arrow .icon {
   border-radius: var(--radius-input);
   overflow: hidden;
   background: var(--surface);
+}
+
+/* Guide tables sit in a frame (added by src/middleware.ts) that holds the border and scrolls sideways when the
+   table is wider than the column, so the table stays a real table and its rows always reach the frame's edge. */
+.guide-table {
+  margin: var(--space-2) 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-input);
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.guide-table > table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-sm);
 }
 
 .guide th,
@@ -3241,12 +3257,15 @@ a:hover .card-arrow .icon {
 
 /* On small screens, tighter cells let most guide tables fit; wider ones scroll sideways instead of widening the page. */
 @media (max-width: 640px) {
-  .guide table,
   .prose table {
     display: block;
     max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .guide-table,
+  .prose table {
     /* Edge shadows show there's more to scroll; the surface-coloured covers move with the content and hide them at each end. */
     background:
       linear-gradient(to right, var(--surface) 30%, transparent) left / 32px 100% no-repeat local,
