@@ -2,7 +2,7 @@
 h1: UK Loan Calculator
 description: Free UK loan calculator. Work out monthly repayments, total interest and your payoff date for a personal loan, and see what overpaying saves.
 intro: Enter how much you want to borrow, the APR and the term to see your monthly repayment, the total interest and when you'll be debt-free.
-updated: 2026-10-15
+updated: 2026-12-05
 faqs:
   - q: How are monthly loan repayments calculated?
     a: "Lenders use the amortisation formula M = P × r ÷ (1 − (1 + r)^−n), where P is the amount borrowed, r is the monthly rate (APR ÷ 12) and n is the number of monthly repayments. Each repayment pays that month's interest first, and the rest reduces what you owe."
@@ -55,6 +55,23 @@ In the first month, £57.50 of your repayment is interest and £140.04 reduces t
 Now overpay £50 a month. Your monthly payment becomes £247.54, the loan is cleared in 47 months instead of 60, and total interest falls to £1,412.60. That saves £439.83, before any early repayment fee your lender charges.
 
 The rate matters as much as the term. If your credit history means you're offered 12.9% instead of 6.9%, the same loan costs £227.02 a month and £3,621.15 in interest, nearly twice as much.
+
+## Monthly repayments on common loan amounts
+
+At 6.9% APR, the rate in the example above, this is the monthly repayment on common amounts over 3 and 5 years, and the interest you'd pay over 5 years.
+
+| Loan | 3 years | 5 years | Interest, 5 years |
+| --- | --- | --- | --- |
+| £2,000 | £61.66 | £39.51 | £370.49 |
+| £3,000 | £92.49 | £59.26 | £555.73 |
+| £5,000 | £154.16 | £98.77 | £926.22 |
+| £7,500 | £231.24 | £148.16 | £1,389.32 |
+| £10,000 | £308.31 | £197.54 | £1,852.43 |
+| £15,000 | £462.47 | £296.31 | £2,778.65 |
+| £20,000 | £616.63 | £395.08 | £3,704.86 |
+| £25,000 | £770.78 | £493.85 | £4,631.08 |
+
+Add the interest to the amount borrowed for the total amount payable, the figure your credit agreement shows: £11,852.43 for £10,000 over 5 years. Repaying the same loan over 3 years costs £110.77 more a month but saves £753.13 of interest, so you repay £11,099.30 in total. Some lenders charge a different APR for different amounts (see tip 4 below), so enter the rate from your own quote for each amount you're considering.
 
 ## How it's calculated
 

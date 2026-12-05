@@ -2,7 +2,7 @@
 h1: US Loan Calculator
 description: Free US loan calculator. See your monthly payment, total interest and payoff date for any fixed-rate loan, and how extra payments save money.
 intro: Enter a loan amount, APR and term to see your monthly payment, the total interest you'll pay and the month you'll be debt-free.
-updated: 2026-12-03
+updated: 2026-12-05
 faqs:
   - q: How is a monthly loan payment calculated?
     a: "Lenders use the amortization formula M = P × r ÷ (1 − (1 + r)^−n), where P is the amount borrowed, r is the monthly rate (APR ÷ 12) and n is the number of monthly payments. Each payment covers that month's interest first, and the rest reduces the balance."
@@ -57,6 +57,23 @@ In the first month, $125.00 of your payment is interest and $275.76 goes toward 
 Now add an extra $100 a month. Your payment becomes $500.76, the loan is paid off in 47 months instead of 60, and total interest falls to $3,080.99. That's a saving of $964.55, and every extra dollar still goes toward money you owe anyway.
 
 One thing surprises many people: stretching the same loan to 6 years lowers the payment to $345.80, only $54.96 less a month, but adds $852.22 of interest. Lower payments can cost a lot more in the end.
+
+## Monthly payments on common loan amounts
+
+At 7.5% APR, the rate in the example above, here is the monthly payment on common loan amounts over 3, 5 and 7 years.
+
+| Loan amount | 3 years | 5 years | 7 years |
+| --- | --- | --- | --- |
+| $5,000 | $155.53 | $100.19 | $76.69 |
+| $10,000 | $311.06 | $200.38 | $153.38 |
+| $15,000 | $466.59 | $300.57 | $230.07 |
+| $20,000 | $622.12 | $400.76 | $306.77 |
+| $25,000 | $777.66 | $500.95 | $383.46 |
+| $30,000 | $933.19 | $601.14 | $460.15 |
+
+For larger loans, $40,000 costs $1,244.25, $801.52 or $613.53 a month over 3, 5 or 7 years, and $50,000 costs $1,555.31, $1,001.90 or $766.91.
+
+On a $30,000 loan, choosing 7 years instead of 5 cuts the payment by $140.99 a month but adds $2,584.15 of interest: $8,652.46 in total instead of $6,068.31. Your own rate depends on your credit and the lender, so enter it above for an exact figure.
 
 ## How it's calculated
 
