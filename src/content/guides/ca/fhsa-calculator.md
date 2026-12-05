@@ -2,7 +2,7 @@
 h1: Canadian FHSA Calculator
 description: Free Canadian FHSA calculator for 2026. Project your First Home Savings Account balance, contributions and tax refunds, with limit warnings.
 intro: Enter your planned contributions, timeline and province to project your First Home Savings Account balance and the tax refunds your contributions could earn.
-updated: 2026-10-16
+updated: 2026-12-05
 faqs:
   - q: How much can I contribute to an FHSA?
     a: Up to $8,000 of participation room in the year you open your first FHSA, and $8,000 a year after that, with a lifetime limit of $40,000. Up to $8,000 of unused room can be carried forward to a later year.
@@ -67,6 +67,28 @@ The same plan gives different refunds elsewhere:
 | Quebec, $80,000 | $2,889.40 |
 
 If you can only manage $4,000 a year, you'd reach the same $40,000 in 10 years, and the extra years of growth would take the balance to $52,827.15 at 5%. Saving for longer earns more growth, but the 15-year limit and your home-buying plans decide how long you can wait.
+
+## FHSA tax refunds by province
+
+This is how much tax an $8,000 contribution saves for 2026 in each province and territory, at two incomes.
+
+| Province or territory | $50,000 income | $80,000 income |
+| --- | --- | --- |
+| Alberta | $1,760.00 | $2,440.00 |
+| British Columbia | $1,568.00 | $2,256.00 |
+| Manitoba | $2,031.50 | $2,660.00 |
+| New Brunswick | $1,872.00 | $2,760.00 |
+| Newfoundland and Labrador | $2,124.68 | $2,800.00 |
+| Northwest Territories | $1,592.00 | $2,328.00 |
+| Nova Scotia | $2,316.00 | $2,973.60 |
+| Nunavut | $1,440.00 | $2,200.00 |
+| Ontario | $1,524.00 | $2,372.00 |
+| Prince Edward Island | $2,197.60 | $2,968.00 |
+| Quebec | $2,055.20 | $2,889.40 |
+| Saskatchewan | $1,960.00 | $2,640.00 |
+| Yukon | $1,632.00 | $2,360.00 |
+
+The refund is the tax on the top $8,000 of your income, so it follows your combined federal and provincial rate there. At $50,000, it ranges from $1,440.00 in Nunavut to $2,316.00 in Nova Scotia, and at $80,000 from $2,200.00 in Nunavut to $2,973.60 in Nova Scotia. Higher incomes save more: at $120,000, it's $2,522.52 in Nunavut and $3,425.11 in Quebec, the lowest and highest.
 
 ## How it's calculated
 
