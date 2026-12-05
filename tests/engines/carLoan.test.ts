@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createFormatters } from '../../src/lib/format';
-import { amount, guideTable } from '../helpers/guideTable';
+import { amount, guideTable, guideTableHeader } from '../helpers/guideTable';
 import { calculateCarLoan, carSalesTax, validateCarLoanInput, type CarLoanInput } from '../../src/engines/carLoan';
 
 /*
@@ -113,7 +113,9 @@ describe('guide figures (US used car loan guide)', () => {
 
   it('payment grids for $15,000, $20,000 and $30,000 match the engine', () => {
     for (const amountBorrowed of [15_000, 20_000, 30_000]) {
-      const rows = guideTable(guide, `### ${fmt.moneyWhole(amountBorrowed)} car loan`);
+      const heading = `### ${fmt.moneyWhole(amountBorrowed)} car loan`;
+      expect(guideTableHeader(guide, heading)).toEqual(['APR', '48 months', '60 months', '72 months']);
+      const rows = guideTable(guide, heading);
       expect(rows.map((r) => r[0])).toEqual(['5%', '7%', '9%']);
       for (const [aprCell = '', ...payments] of rows) {
         const apr = amount(aprCell);

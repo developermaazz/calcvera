@@ -1,10 +1,7 @@
 import { readFileSync } from 'node:fs';
 
-/**
- * Reads the first Markdown table after a heading in a guide, so a test can recompute every cell with the engine
- * (CLAUDE.md section 11: worked figures come from our own engine). Returns the body rows as cell strings.
- */
-export function guideTable(guide: string, heading: string): string[][] {
+/** Every row of the first Markdown table after a heading (or any full line) in a guide, as cell strings. */
+function readTable(guide: string, heading: string): string[][] {
   const text = readFileSync(new URL(`../../src/content/guides/${guide}.md`, import.meta.url), 'utf8');
   const lines = text.split(/\r?\n/);
   const start = lines.findIndex((line) => line.trim() === heading);
@@ -24,8 +21,21 @@ export function guideTable(guide: string, heading: string): string[][] {
     }
   }
   if (table.length < 3) throw new Error(`No table under ${heading} in ${guide}`);
+  return table;
+}
+
+/**
+ * Reads the first Markdown table after a heading in a guide, so a test can recompute every cell with the engine
+ * (CLAUDE.md section 11: worked figures come from our own engine). Returns the body rows as cell strings.
+ */
+export function guideTable(guide: string, heading: string): string[][] {
   // Drop the header row and the --- separator row.
-  return table.slice(2);
+  return readTable(guide, heading).slice(2);
+}
+
+/** The header row of the same table, for grids whose column headings carry an input (a payment, a term). */
+export function guideTableHeader(guide: string, heading: string): string[] {
+  return readTable(guide, heading)[0] ?? [];
 }
 
 /** "$1,244.25" or "£2,000" → 1244.25 / 2000. */

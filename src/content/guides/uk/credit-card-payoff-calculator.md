@@ -2,7 +2,7 @@
 h1: UK Credit Card Payoff Calculator
 description: "Free UK credit card payoff calculator: see when you'll clear your card, the interest you'll pay, and the monthly payment for a target date."
 intro: Enter your balance and interest rate to see how long a payment takes to clear your card, the interest it costs, or what you need to pay each month to be debt-free by a date.
-updated: 2026-11-25
+updated: 2026-12-05
 faqs:
   - q: How long will it take to pay off my credit card?
     a: At 24.9%, a £3,000 balance takes 27 months at £150 a month and 19 months at £200. Paying £70 takes 9 years and £4,501.25 of interest. Enter your own balance, rate and payment for your date.
@@ -61,6 +61,33 @@ The FCA test compares the money that went on interest with the money that reduce
 - **£107 a month:** £961.41 of interest and £964.59 off the balance, so no, just.
 
 That makes £107 the lowest whole-pound payment that keeps this card out of persistent debt. The lender's later options should usually clear the balance in 3 to 4 years: £119.12 a month does it in 36 months, with £1,288.35 of interest, and £99.30 in 48 months, with £1,766.60.
+
+## How long common balances take to clear
+
+At 24.9%, the rate in the example above, this is how many months each balance takes to clear at a fixed monthly payment, with no new spending.
+
+| Balance | Pay £100 | Pay £150 | Pay £200 | Pay £300 |
+| --- | --- | --- | --- | --- |
+| £1,000 | 12 | 8 | 6 | 4 |
+| £2,000 | 27 | 16 | 12 | 8 |
+| £3,000 | 48 | 27 | 19 | 12 |
+| £5,000 | Never | 58 | 36 | 21 |
+| £7,500 | Never | Never | 74 | 36 |
+| £10,000 | Never | Never | Never | 58 |
+
+"Never" means the payment doesn't cover the interest: £100 is less than the £103.75 added in the first month on £5,000, so the balance would only grow. Just above that point, a little more goes a long way. On £5,000, £150 a month takes 58 months and £3,593.61 of interest, while £200 takes 36 months and £2,122.71.
+
+### £3,000 at £100 a month, at different rates
+
+| Interest rate | Months | Total interest |
+| --- | --- | --- |
+| 19.9% | 42 | £1,184.13 |
+| 22.9% | 45 | £1,495.50 |
+| 24.9% | 48 | £1,743.66 |
+| 29.9% | 56 | £2,592.41 |
+| 34.9% | 72 | £4,184.53 |
+
+At £100 a month, each step up in the rate adds months as well as interest: at 34.9%, the card takes 6 years and costs more than three times the interest at 19.9%. If your rate is high, it's worth asking your card company about a lower one or comparing a cheaper loan.
 
 ## How it's calculated
 
