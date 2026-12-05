@@ -150,6 +150,8 @@ public/                     robots.txt, ads.txt, _headers, fonts/, brand/ (logo 
 
 ## 12. Calculator backlog (build in this order)
 
+**Hold (from 5 Dec 2026):** no new calculators before February 2027. Resume only if the mid-January Search Console export shows recovery: daily impressions back near the pre-12 Nov level (431–660 a day on 10–11 Nov), or clicks rising three weeks in a row. Then add one calculator every 2–3 weeks, each meeting section 16 in full. Fixes and content work on existing pages carry on as normal.
+
 **Launch set (Phase 1, US + UK):**
 
 | # | Country | Slug | Engine |
