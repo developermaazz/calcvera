@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { requireFigure } from '../../src/countries';
 import { au } from '../../src/countries/au';
 import { helpRepayment } from '../../src/engines/auTakeHome';
+import { createFormatters } from '../../src/lib/format';
+import { amount, guideTable } from '../helpers/guideTable';
 import { MAX_YEARS, calculateHelpDebt, validateHelpDebtInput, type HelpDebtInput } from '../../src/engines/helpDebt';
 
 /*
@@ -64,5 +66,44 @@ describe('HELP payoff', () => {
   it('validation', () => {
     expect(validateHelpDebtInput({ ...base, balance: 0, income: -1, indexationPercent: 20 }).map((e) => e.field)).toEqual(['balance', 'income', 'indexationPercent']);
     expect(validateHelpDebtInput(base)).toEqual([]);
+  });
+});
+
+describe('guide figures (AU HECS-HELP guide, repayments by income)', () => {
+  // Compared as the calculator displays them (view.ts: money, ÷ 26 a fortnight, rate rounded to 2 decimals).
+  const fmt = createFormatters('en-AU', 'AUD');
+  const guide = 'au/hecs-help-repayment-calculator';
+
+  it('repayment by income table matches the engine', () => {
+    const rows = guideTable(guide, '## HELP repayments by income');
+    expect(rows).toHaveLength(12);
+    for (const [incomeCell = '', yearly, fortnight] of rows) {
+      const r = run({ income: amount(incomeCell) });
+      expect([yearly, fortnight], incomeCell).toEqual([fmt.money(r.firstYearRepayment), fmt.money(r.firstYearRepayment / 26)]);
+    }
+  });
+
+  it('the text under the table: thresholds, $1,500 and $1,700 per $10,000, 10% from $186,051', () => {
+    const share = (income: number) => fmt.percent(Math.round(run({ income }).firstYearRate * 100) / 100);
+    expect([80_000, 100_000, 150_000, 200_000].map(share)).toEqual(['1.96%', '4.57%', '8.32%', '10%']);
+    expect(fmt.money(helpRepayment(69_528, h))).toBe('$0.00');
+    expect(helpRepayment(100_000, h) - helpRepayment(90_000, h)).toBeCloseTo(1_500, 6);
+    expect(helpRepayment(170_000, h) - helpRepayment(160_000, h)).toBeCloseTo(1_700, 6);
+    expect(helpRepayment(186_051, h)).toBeCloseTo(18_605.1, 6);
+    expect(helpRepayment(200_000, h)).toBeCloseTo(20_000, 6);
+  });
+
+  it('time to repay table, example and voluntary figures match the engine', () => {
+    const grow = (x: Partial<HelpDebtInput>) => run({ incomeGrowthPercent: 3, ...x });
+    const rows = guideTable(guide, '### How long a $25,000 debt takes to repay');
+    expect(rows).toHaveLength(6);
+    for (const [incomeCell = '', years, indexation] of rows) {
+      const r = grow({ income: amount(incomeCell) });
+      expect([years, indexation], incomeCell).toEqual([String(r.yearsToRepay), fmt.money(r.totalIndexation)]);
+    }
+    const example = grow({});
+    expect([example.yearsToRepay, fmt.money(example.totalCompulsory), fmt.money(example.totalIndexation)]).toEqual([11, '$29,506.41', '$4,506.41']);
+    const voluntary = grow({ voluntaryPerYear: 2_000 });
+    expect([voluntary.yearsToRepay, fmt.money(voluntary.totalIndexation)]).toEqual([6, '$2,207.70']);
   });
 });

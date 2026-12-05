@@ -2,7 +2,7 @@
 h1: Australian HECS-HELP Repayment Calculator
 description: "Free HECS-HELP repayment calculator for 2026–27: your compulsory repayment, how long your HELP debt takes to repay, and what indexation adds."
 intro: Enter your HELP balance and repayment income to see your compulsory repayment for 2026–27, how many years your debt could take to repay, how much indexation adds, and what voluntary repayments save.
-updated: 2026-10-20
+updated: 2026-12-05
 faqs:
   - q: How much HELP will I repay on $85,000?
     a: In 2026–27, repayment income of $85,000 means a compulsory repayment of $2,320.80, which is 15% of the $15,472 above the $69,528 threshold. That's about $89 a fortnight.
@@ -47,14 +47,39 @@ Say you owe $25,000 and your repayment income is $85,000, rising 3% a year, with
 - **First year's balance:** $25,000 plus $700 indexation, less $2,320.80, leaves $23,379.20.
 - **Repaid in:** about **11 years**, repaying $29,506.41, of which $4,506.41 is indexation.
 
-Income makes a big difference with the same $25,000 debt:
+## HELP repayments by income
 
-| Repayment income | Repayment this year | Repaid in | Total indexation |
-| --- | --- | --- | --- |
-| $70,000 | $70.80 | 47 years | $36,462.62 |
-| $85,000 | $2,320.80 | 11 years | $4,506.41 |
-| $100,000 | $4,570.80 | 6 years | $2,419.64 |
-| $130,000 | $9,076.11 | 3 years | $1,381.49 |
+This is the compulsory repayment for 2026–27 at common repayment incomes. It depends only on your income, not on how much you owe, until the repayment would clear your debt.
+
+| Repayment income | Yearly repayment | About a fortnight |
+| --- | --- | --- |
+| $60,000 | $0.00 | $0.00 |
+| $70,000 | $70.80 | $2.72 |
+| $75,000 | $820.80 | $31.57 |
+| $80,000 | $1,570.80 | $60.42 |
+| $90,000 | $3,070.80 | $118.11 |
+| $100,000 | $4,570.80 | $175.80 |
+| $110,000 | $6,070.80 | $233.49 |
+| $120,000 | $7,570.80 | $291.18 |
+| $130,000 | $9,076.11 | $349.08 |
+| $150,000 | $12,476.11 | $479.85 |
+| $175,000 | $16,726.11 | $643.31 |
+| $200,000 | $20,000.00 | $769.23 |
+
+Only income over $69,528 counts: each extra $10,000 adds $1,500 a year up to $129,717, then $1,700. As a share of your whole income, that's 1.96% at $80,000, 4.57% at $100,000 and 8.32% at $150,000. From $186,051, it's a flat 10% of your whole income, so $20,000 on $200,000. The fortnightly figure is the yearly amount divided by 26. Your employer may withhold a slightly different amount from each pay, and the difference is settled when you lodge your tax return.
+
+### How long a $25,000 debt takes to repay
+
+Income also decides how long the debt lasts and how much indexation it gathers. Here is the example above, $25,000 owed with 3% pay rises and 2.8% indexation each year, at different starting incomes.
+
+| Repayment income | Years to repay | Total indexation |
+| --- | --- | --- |
+| $70,000 | 47 | $36,462.62 |
+| $80,000 | 15 | $6,542.26 |
+| $85,000 | 11 | $4,506.41 |
+| $90,000 | 9 | $3,455.23 |
+| $100,000 | 6 | $2,419.64 |
+| $130,000 | 3 | $1,381.49 |
 
 Voluntary repayments of $2,000 a year on $85,000 income clear the debt in 6 years, with $2,207.70 of indexation instead of $4,506.41.
 
