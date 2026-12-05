@@ -2,7 +2,7 @@
 h1: UK Take-Home Pay Calculator
 description: Free UK take-home pay calculator for 2026/27. Your pay after Income Tax, National Insurance, student loan and pension, including Scotland.
 intro: Enter your salary to see your monthly take-home pay after Income Tax, National Insurance, student loan repayments and pension contributions, using 2026/27 rates.
-updated: 2026-12-03
+updated: 2026-12-05
 faqs:
   - q: How much is take-home pay on £35,000?
     a: In England, Wales or Northern Ireland, with no pension or student loan, you'd pay £4,486 Income Tax and £1,794.40 National Insurance in 2026/27, leaving £28,719.60 a year, or £2,393.30 a month.
@@ -36,6 +36,8 @@ checked:
   date: 2026-10-18
   result: "National Insurance at £35,000 and £60,000, Scottish tax at £35,000 and student loan repayments match exactly. Income tax there is £1.80 to £3.60 lower because payroll uses a £12,579 tax-free amount (tax code 1257L); ours is the yearly tax due on the £12,570 Personal Allowance."
 ---
+
+On a £35,000 salary in England, you take home £2,393.30 a month in 2026/27 with no pension or student loan, or £2,276.63 if you pay 5% into a pension. Enter your salary, pension and student loan plan above to see your Income Tax, National Insurance and take-home pay.
 
 ## How to use this calculator
 

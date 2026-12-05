@@ -2,7 +2,7 @@
 h1: US Mortgage Calculator
 description: "Free mortgage calculator: your monthly payment with property tax, homeowners insurance, PMI and HOA dues, total interest, and when PMI ends."
 intro: Enter the home price, your down payment and your rate to see your full monthly mortgage payment, with property tax, insurance and PMI, plus the total interest and the date PMI drops off.
-updated: 2026-11-03
+updated: 2026-12-05
 faqs:
   - q: How is a mortgage payment calculated?
     a: "Principal and interest use M = P × r ÷ (1 − (1 + r)^−n), where P is the loan amount, r the annual rate ÷ 12 and n the number of monthly payments. Property tax, homeowners insurance, PMI and any HOA dues are then added. Borrowing $360,000 at 7.25% over 30 years gives $2,455.83 a month of principal and interest."
@@ -34,6 +34,8 @@ checked:
   date: 2026-11-03
   result: "A $400,000 home with 10% down at 6.5% over 30 years gives $2,275.44 a month for principal and interest and $459,160.16 of total interest in both. Two more cases, one with extra payments, also match exactly. PMI rules follow the Consumer Financial Protection Bureau."
 ---
+
+On a $400,000 home with 10% down, a $360,000 mortgage at 7.25% over 30 years costs $2,455.83 a month in principal and interest, or $3,122.50 with property tax, insurance and PMI. PMI ends after 118 payments. Enter your own price, down payment and rate above to see your payment.
 
 ## How to use this calculator
 

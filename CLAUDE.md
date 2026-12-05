@@ -139,7 +139,7 @@ public/                     robots.txt, ads.txt, _headers, fonts/, brand/ (logo 
 ## 11. Guide content standards
 
 - **Length:** 800–1,300 words below the calculator.
-- **Structure, in order:** How to use this calculator → Worked example (real numbers from our own engine) → How it's calculated → 4–6 tips → FAQ (5–8 questions from Google "People also ask") → Related calculators → "Last updated [Month Year]" + sources.
+- **Structure, in order:** answer-first lead (40–60 words, figures from the worked example; top guides) → How to use this calculator → Worked example (real numbers from our own engine) → optional figure tables, each in its own H2 and tested cell by cell from the guide (`tests/helpers/guideTable.ts`) → How it's calculated → 4–6 tips → FAQ (5–8 questions from Google "People also ask") → Related calculators → "Last updated [Month Year]" + sources.
 - **Facts:** every rate, limit or law links to an official source. Mark unchecked facts `[VERIFY]` in drafts; none may remain at publish.
 - **No:** invented statistics, filler intros, "in today's world", keyword stuffing, promises of savings, personal financial advice.
 - **Spelling:** US pages use US spelling and $; UK pages use UK spelling and £; CA/AU/IN/PK use their own currency and local terms (e.g. "superannuation", "EMI", "zakat").

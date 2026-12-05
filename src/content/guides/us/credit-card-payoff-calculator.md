@@ -25,6 +25,8 @@ checked:
   result: "$5,000 at 21.99% APR paying $200 a month takes 34 months in both, and paying it off in 24 months needs $259.37 a month in both. On fixed payments, total interest there is up to 35 cents lower because it rounds each month's interest to the cent; we keep full precision."
 ---
 
+A $5,000 credit card balance at 21.99% APR takes 34 months to pay off at $200 a month, with $1,748.69 of interest. At $100 a month, it takes 137 months and costs $8,656.83. Enter your balance, APR and payment above to see your payoff date, or the payment for a target date.
+
 ## How to use this calculator
 
 The results update as you type.

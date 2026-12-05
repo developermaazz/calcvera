@@ -31,6 +31,8 @@ checked:
   result: "$10,000 at 6% APR over 36 months gives $304.22 a month and $951.90 of interest, and $20,000 at 7.5% over 60 months gives $400.76 a month and $4,045.54 of interest. Both match to the cent."
 ---
 
+A $20,000 loan at 7.5% APR over 5 years costs $400.76 a month and $4,045.54 in interest, so you repay $24,045.54 in total. Paying an extra $100 a month clears it in 47 months instead of 60. Enter your own amount, rate and term above to see your payment and payoff date.
+
 ## How to use this calculator
 
 The calculator updates as you type, so you can try different numbers and compare the results straight away.

@@ -51,3 +51,44 @@ describe('guides', () => {
     }
   });
 });
+
+describe('answer-first leads (top 10 guides)', () => {
+  // A 40-60 word paragraph above "How to use this calculator" that answers with the page's own worked example.
+  const LEADS = [
+    'us/loan-calculator',
+    'us/mortgage-calculator',
+    'us/credit-card-payoff-calculator',
+    'us/savings-goal-calculator',
+    'us/compound-interest-calculator',
+    'uk/take-home-pay-calculator',
+    'uk/loan-calculator',
+    'uk/mortgage-calculator',
+    'uk/stamp-duty-calculator',
+    'uk/pension-tax-relief-calculator',
+  ];
+  const numbers = (text: string) => new Set(text.match(/\d+(?:,\d{3})*(?:\.\d+)?/g) ?? []);
+
+  it('open with one 40-60 word paragraph whose figures all come from the worked example', () => {
+    for (const path of LEADS) {
+      const [code = '', slug = ''] = path.split('/');
+      const body = guide(code, slug).split(/^---\r?$/m).slice(2).join('---');
+      const lead = body.slice(0, body.search(/^## /m)).trim();
+      expect(lead, path).not.toBe('');
+      expect(lead.split(/\r?\n/), `${path}: one paragraph`).toHaveLength(1);
+      const words = lead.split(/\s+/).length;
+      expect(words, path).toBeGreaterThanOrEqual(40);
+      expect(words, path).toBeLessThanOrEqual(60);
+
+      const start = body.search(/^## (Example|Worked example)/m);
+      expect(start, `${path}: worked example`).toBeGreaterThan(0);
+      const after = body.slice(start);
+      const next = after.slice(3).search(/^## /m);
+      const example = next < 0 ? after : after.slice(0, next + 3);
+      const inExample = numbers(example);
+      // The tax year ("2026/27") is the only figure allowed that isn't in the example.
+      for (const n of numbers(lead.replaceAll(COUNTRIES[code as keyof typeof COUNTRIES]!.taxYear, ''))) {
+        expect(inExample.has(n), `${path}: ${n} is not in the worked example`).toBe(true);
+      }
+    }
+  });
+});

@@ -2,7 +2,7 @@
 h1: UK Mortgage Calculator
 description: "Free UK mortgage calculator: your monthly payment during your deal and after it ends, repayment or interest-only, with fees and total interest."
 intro: Enter the property price, your deposit and your deal to see your monthly mortgage payment, what it becomes when the deal ends, and the total interest over the term.
-updated: 2026-11-04
+updated: 2026-12-05
 faqs:
   - q: How much is a £250,000 mortgage per month?
     a: Over 25 years at 4.6%, a £250,000 repayment mortgage costs £1,403.81 a month. If that rate lasts 5 years and the rate then moves to 7.1%, the payment rises to £1,718.98. On interest-only at 4.6%, it's £958.33 a month, but you'd still owe the £250,000 at the end. Your own figure depends on your rate, term and fees.
@@ -32,6 +32,8 @@ checked:
   date: 2026-11-04
   result: "£255,000 over 25 years at 4.6% for 5 years, then 7.1%, gives £1,431.89 a month during the deal and £1,753.36 a month after it, in both. Two more deals also match exactly."
 ---
+
+Borrowing £255,000 over 25 years on a 5-year fix at 4.6% costs £1,431.89 a month. If you then move to your lender's 7.1% rate, it rises to £1,753.36 for the remaining 20 years. Enter your price, deposit and rates above to see your payments during and after the deal.
 
 ## How to use this calculator
 

@@ -29,6 +29,8 @@ checked:
   result: "£5,000 at 9.9% APR over 24 months gives £230.49 a month and £531.85 of interest in both, matching to the penny."
 ---
 
+A £10,000 loan at 6.9% APR over 5 years costs £197.54 a month, with £1,852.43 of interest, so you repay £11,852.43 in total. Overpaying £50 a month clears it in 47 months and saves £439.83, before any early repayment fee. Enter your own amount, rate and term above to see your monthly repayment.
+
 ## How to use this calculator
 
 The calculator updates as you type, so you can try different numbers and compare the results straight away.
