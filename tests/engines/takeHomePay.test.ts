@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { amount, guideTable } from '../helpers/guideTable';
 import { requireFigure } from '../../src/countries';
 import { uk } from '../../src/countries/uk';
 import { calculateTakeHomePay, validateTakeHomePayInput, type TakeHomePayInput, type TakeHomePayParams } from '../../src/engines/takeHomePay';
@@ -138,5 +140,52 @@ describe('guide figures (src/content/guides/uk/take-home-pay-calculator.md, stud
       expect(r.studentLoan, JSON.stringify(plan)).toBeCloseTo(repaid, 2);
       expect(r.takeHome / 12, JSON.stringify(plan)).toBeCloseTo(monthly, 2);
     }
+  });
+});
+
+describe('guide figures (UK take-home guide, tax on a £1,000 bonus)', () => {
+  const BONUS = 1_000;
+  /** What a bonus adds to tax and NI, and what's left, from the engine run with and without it. */
+  const bonusEffect = (salary: number) => {
+    const before = run({ grossSalary: salary });
+    const after = run({ grossSalary: salary + BONUS });
+    return {
+      tax: after.incomeTax - before.incomeTax,
+      ni: after.nationalInsurance - before.nationalInsurance,
+      keep: after.takeHome - before.takeHome,
+    };
+  };
+  const guide = (path: string) => readFileSync(new URL(`../../src/content/guides/${path}.md`, import.meta.url), 'utf8');
+
+  it('every cell of the bonus table matches the engine', () => {
+    const rows = guideTable('uk/take-home-pay-calculator', '## Tax on a bonus');
+    expect(rows.map((r) => r[0])).toEqual(['£35,000', '£60,000', '£110,000', '£130,000']);
+    for (const [salary, tax, ni, keep] of rows) {
+      const e = bonusEffect(amount(salary!));
+      expect(amount(tax!), `${salary} tax`).toBeCloseTo(e.tax, 2);
+      expect(amount(ni!), `${salary} NI`).toBeCloseTo(e.ni, 2);
+      expect(amount(keep!), `${salary} keep`).toBeCloseTo(e.keep, 2);
+      expect(e.tax + e.ni + e.keep, `${salary} adds up`).toBeCloseTo(BONUS, 2);
+    }
+  });
+
+  it('the table uses salaries where a one-month bonus costs the same NI as the yearly figure', () => {
+    // NI is worked out per pay period (GOV.UK: 8% from £1,048 to £4,189 a month, 2% above). For these rows the
+    // month's pay with the bonus stays under the monthly upper limit, or the salary is already over it, so the
+    // payslip shows the same NI as the yearly calculation. Annual limit / 12 is within £1 of the monthly figure.
+    const monthlyUel = requireFigure(ni.upperEarningsLimit, 'uel') / 12;
+    for (const [salary] of guideTable('uk/take-home-pay-calculator', '## Tax on a bonus')) {
+      const monthly = amount(salary!) / 12;
+      expect(monthly + BONUS < monthlyUel - 1 || monthly > monthlyUel + 1, salary).toBe(true);
+    }
+  });
+
+  it('the FAQ and the pension guide quote the same figures', () => {
+    const at35 = bonusEffect(35_000);
+    const at110 = bonusEffect(110_000);
+    const at60 = bonusEffect(60_000);
+    const faq = guide('uk/take-home-pay-calculator').match(/q: How much tax will I pay on a bonus\?\r?\n\s+a: (.+)/)?.[1] ?? '';
+    for (const figure of [at35.keep, at35.tax, at35.ni, at110.keep]) expect(faq).toContain(`£${figure.toFixed(0)}`);
+    expect(guide('uk/pension-tax-relief-calculator')).toContain(`leaves you £${at60.keep.toFixed(0)} after tax`);
   });
 });

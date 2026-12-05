@@ -90,7 +90,7 @@ Figures are calculated at full precision and rounded for display.
 ## Tips to get the most from pension tax relief
 
 1. **Claim your higher-rate relief.** If you pay 40% or 45% tax and your pension uses relief at source, the extra isn't added automatically. Claim it through Self Assessment or by contacting HMRC.
-2. **Ask about salary sacrifice.** If your employer offers it, the National Insurance saving makes each pound you pay in cheaper. Some employers also add their own NI savings to your pension.
+2. **Ask about salary sacrifice, including for a bonus.** If your employer offers it, the National Insurance saving makes each pound you pay in cheaper. Some employers also add their own NI savings to your pension, and some let you sacrifice a bonus too. On a £60,000 salary, a £1,000 bonus taken as pay leaves you £580 after tax and National Insurance ([see tax on a bonus](/uk/take-home-pay-calculator/#tax-on-a-bonus)). Sacrificed, the whole £1,000 goes into your pension.
 3. **Use the £100,000 to £125,140 band.** Contributions here get an effective 60% relief and can win back your Personal Allowance.
 4. **Make the most of your employer's contribution.** If your employer matches extra contributions, paying in up to the match is often the best value available.
 5. **Watch the annual allowance.** High earners and anyone who has taken money flexibly should check both their allowance and any unused allowance from the last 3 tax years before making large contributions.

@@ -14,6 +14,8 @@ faqs:
     a: You repay 9% of your income over your plan's threshold. For 2026/27, the thresholds are £26,900 for Plan 1, £29,385 for Plan 2, £33,795 for Plan 4 and £25,000 for Plan 5. Postgraduate Loans are 6% of income over £21,000, on top of any other plan.
   - q: Is salary sacrifice better than other pension methods?
     a: Salary sacrifice also saves National Insurance, because the contribution comes off your pay before NI is worked out. At £35,000 with a 5% pension, it leaves you £140 a year better off than net pay or relief at source. GOV.UK says that from April 2029 only the first £2,000 a year of employee pension contributions made this way will be free of National Insurance. Income Tax relief isn't changing.
+  - q: How much tax will I pay on a bonus?
+    a: A bonus is taxed like the rest of your pay, at the rate of the band it falls in. On a £35,000 salary outside Scotland you keep £720 of a £1,000 bonus, after £200 Income Tax and £80 National Insurance. On £110,000 you keep only £380, because the bonus also reduces your Personal Allowance.
   - q: Why is my payslip different from this calculator?
     a: Payroll works out tax and National Insurance each pay period, and your tax code may not be the standard one, for example if you have taxable benefits or untaxed income. Check your tax code on your payslip or in your HMRC account.
 sources:
@@ -25,6 +27,10 @@ sources:
     url: https://www.gov.uk/national-insurance-rates-letters
   - name: GOV.UK, Rates and thresholds for employers 2026 to 2027
     url: https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027
+  - name: GOV.UK, National Insurance, How much you pay
+    url: https://www.gov.uk/national-insurance/how-much-you-pay
+  - name: GOV.UK, Emergency tax codes
+    url: https://www.gov.uk/tax-codes/emergency-tax-codes
   - name: GOV.UK, Repaying your student loan, What you pay
     url: https://www.gov.uk/repaying-your-student-loan/what-you-pay
   - name: GOV.UK, Tax on your private pension contributions
@@ -85,6 +91,29 @@ Here's £35,000 in England with no pension, for each plan. "Monthly pay" is take
 | Plan 2 + Postgraduate | £1,345.35 | £2,281.19 |
 
 Plan 4 starts at £33,795, so it takes £108.45 a year at this salary. Plan 5's threshold is the lowest, at £25,000, so it takes the most here.
+
+## Tax on a bonus
+
+There's no separate tax rate for a bonus. It's added to your pay and taxed at the rate of the band it falls in, so the share you keep depends on your salary. To see your own figure, add the bonus to your yearly salary above and compare the take-home pay with and without it.
+
+Here's what happens to a £1,000 bonus on top of four salaries in England, Wales or Northern Ireland, with no pension or student loan:
+
+| Salary | Income Tax | National Insurance | You keep |
+| --- | --- | --- | --- |
+| £35,000 | £200.00 | £80.00 | £720.00 |
+| £60,000 | £400.00 | £20.00 | £580.00 |
+| £110,000 | £600.00 | £20.00 | £380.00 |
+| £130,000 | £450.00 | £20.00 | £530.00 |
+
+At £110,000 you keep less than at £130,000. Between £100,000 and £125,140, every £2 of extra income takes £1 off your Personal Allowance, so the bonus is taxed at an effective 60%. Paying some of it into your pension can win the allowance back, and our [UK pension tax relief calculator](/uk/pension-tax-relief-calculator/) shows what that costs you.
+
+### In the month you're paid
+
+Payroll works per pay period, so your payslip in the bonus month won't match the yearly figures:
+
+- **Income Tax:** with a normal tax code, tax is worked out on your total pay so far in the tax year, so the bonus is taxed in the right band. On an emergency code (ending in W1, M1 or X), only that month's pay counts. Payroll also may not take off the extra tax from a reduced Personal Allowance straight away, and HMRC can collect it later by changing your tax code.
+- **National Insurance:** worked out on each pay period on its own. Pay above the monthly upper limit is charged at 2% rather than 8%, so a large bonus paid in one month can cost less National Insurance than the yearly figures suggest.
+- **Student loan:** also worked out on each pay period, so a bonus can mean a repayment that month even if your yearly pay is under your plan's threshold. If it is, you can ask for a refund after the tax year ends. Our [UK student loan repayment calculator](/uk/student-loan-repayment-calculator/) shows the thresholds.
 
 ## How it's calculated
 

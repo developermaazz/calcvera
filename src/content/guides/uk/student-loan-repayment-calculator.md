@@ -6,6 +6,8 @@ updated: 2026-12-05
 faqs:
   - q: How much will I repay on my student loan each month?
     a: You repay 9% of your income over your plan's threshold. For 2026/27, the thresholds are £26,900 for Plan 1, £29,385 for Plan 2, £33,795 for Plan 4 and £25,000 for Plan 5. Postgraduate Loans are 6% of income over £21,000. On a £35,000 salary, Plan 2 repayments are £42.11 a month.
+  - q: Will a bonus increase my student loan repayment?
+    a: It can. Repayments are worked out on each pay period, so in the month you're paid a bonus you repay 9% (6% for a Postgraduate Loan) of that month's pay above your plan's monthly threshold. If your income for the whole tax year, 6 April to 5 April, ends up below the yearly threshold, you can ask for a refund after the tax year ends. The Student Loans Company pays it once it has confirmed your income with HMRC.
   - q: When is my student loan written off?
     a: Plan 1 loans taken out from September 2006 are written off 25 years after the April you were first due to repay. Plan 2 and Postgraduate Loans are written off after 30 years, Plan 4 loans from August 2007 after 30 years, and Plan 5 loans after 40 years.
   - q: What interest rate is charged on my student loan?
@@ -19,6 +21,8 @@ faqs:
 sources:
   - name: GOV.UK, Repaying your student loan, What you pay
     url: https://www.gov.uk/repaying-your-student-loan/what-you-pay
+  - name: GOV.UK, Repaying your student loan, Getting a refund
+    url: https://www.gov.uk/repaying-your-student-loan/getting-a-refund
   - name: GOV.UK, When your student loan gets written off or cancelled
     url: https://www.gov.uk/repaying-your-student-loan/when-your-student-loan-gets-written-off-or-cancelled
   - name: GOV.UK, Rates and thresholds for employers 2026 to 2027
@@ -98,6 +102,8 @@ Someone starting on £45,000 repays the most in the table: £113,341, and still 
 2. **Interest** is added each month at your plan's yearly rate ÷ 12. Plan 2's rate rises in a straight line from 4.1% at £29,385 to 6% at £52,885.
 3. Each year, your salary rises by the pay rise you entered.
 4. Repayments continue until the balance reaches zero or the write-off date: 25 years for Plan 1, 30 years for Plans 2 and 4 and Postgraduate, and 40 years for Plan 5, counted from the April you were first due to repay.
+
+Payroll takes repayments from each month's pay on its own, so a bonus can mean a repayment that month even when your yearly salary is under the threshold. If your income for the whole tax year stays under the threshold, you can ask for it back once the year ends: see [tax on a bonus](/uk/take-home-pay-calculator/#tax-on-a-bonus) in our take-home pay guide.
 
 The calculator keeps today's thresholds and interest rates for every future year, but both change over time. Interest rates are usually updated each September. Older Plan 1 and Plan 4 loans, taken out before September 2006 and August 2007, are written off at 65 instead, which isn't modelled here.
 
