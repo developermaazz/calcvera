@@ -1,6 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { calculateCarAffordability, validateCarAffordabilityInput, type CarAffordabilityInput } from '../../src/engines/carAffordability';
 import { maxPrincipalForPayment, monthlyPayment } from '../../src/engines/loan';
+import { createFormatters } from '../../src/lib/format';
+import { amount, guideTable, guideTableHeader } from '../helpers/guideTable';
 
 /*
  * OUTSIDE CHECK (calculator.net auto loan calculator, run forward from our answer, 18 Oct 2026), all exact:
@@ -90,5 +93,64 @@ describe('calculateCarAffordability', () => {
       salesTaxPercent: 30,
     }).map((e) => e.field);
     expect(fields).toEqual(['monthlyBudget', 'downPayment', 'aprPercent', 'termMonths', 'salesTaxPercent']);
+  });
+});
+
+describe('guide figures (US car affordability guide)', () => {
+  // Compared as the calculator displays them. Differences quoted in the text are between figures as displayed,
+  // so a reader can check the subtraction.
+  const fmt = createFormatters('en-US', 'USD');
+  const guide = 'us/car-affordability-calculator';
+  const text = readFileSync(new URL(`../../src/content/guides/${guide}.md`, import.meta.url), 'utf8');
+  const run = (change: Partial<CarAffordabilityInput> = {}) => calculateCarAffordability({ ...base, ...change });
+  const price = (monthlyBudget: number, termMonths: number) => Math.round(run({ monthlyBudget, termMonths }).maxPrice);
+  const interest = (monthlyBudget: number, termMonths: number) => Math.round(run({ monthlyBudget, termMonths }).totalInterest * 100) / 100;
+
+  it('worked example table', () => {
+    const r = run();
+    expect(guideTable(guide, '## Example: $500 a month over 60 months')).toEqual([
+      ['Loan amount', fmt.money(r.loanAmount)],
+      ['Car price you can afford', fmt.moneyWhole(r.maxPrice)],
+      ['Sales tax', fmt.money(r.salesTax)],
+      ['Total interest', fmt.money(r.totalInterest)],
+    ]);
+  });
+
+  it('example variations and FAQ figures in the text', () => {
+    const nine = Math.round(run({ aprPercent: 9 }).maxPrice);
+    expect(text).toContain(`rises to ${fmt.moneyWhole(price(500, 72))}, but interest climbs to ${fmt.money(interest(500, 72))}`);
+    expect(text).toContain(`falls to ${fmt.moneyWhole(nine)}`);
+    expect(text).toContain(`costs about ${fmt.moneyWhole(Math.round((price(500, 60) - nine) / 100) * 100)} of car`);
+    expect(text).toContain(`by about ${fmt.moneyWhole(price(500, 72) - price(500, 60))} but adds ${fmt.moneyWhole(interest(500, 72) - interest(500, 60))} in interest`);
+    expect(text).toContain(`from ${fmt.moneyWhole(price(500, 60))} to ${fmt.moneyWhole(run({ taxAfterTradeIn: false }).maxPrice)}`);
+  });
+
+  it('price grid by budget and term matches the engine', () => {
+    const heading = '## Car prices by monthly budget and loan term';
+    expect(guideTableHeader(guide, heading)).toEqual(['Monthly budget', '48 months', '60 months', '72 months']);
+    const rows = guideTable(guide, heading);
+    expect(rows.map((r) => amount(r[0] ?? ''))).toEqual([300, 400, 500, 600, 700]);
+    for (const [budget = '', ...cells] of rows) {
+      expect(cells, budget).toEqual([48, 60, 72].map((m) => fmt.moneyWhole(price(amount(budget), m))));
+    }
+    expect(text).toContain(`adds about ${fmt.moneyWhole(price(500, 60) - price(400, 60))} of car over 60 months`);
+    expect(text).toContain(`from ${fmt.moneyWhole(price(400, 60))} to ${fmt.moneyWhole(price(500, 60))}`);
+    expect(text).toContain(`adds ${fmt.moneyWhole(price(400, 72) - price(400, 48))} of car and ${fmt.money(interest(400, 72) - interest(400, 48))} of interest`);
+  });
+
+  it('loan disclosure table (Regulation Z § 1026.18) matches the example', () => {
+    const r = run();
+    const rows = guideTable(guide, '## The example on a loan disclosure');
+    expect(rows.map((row) => /^\*\*(.+?):\*\*/.exec(row[0] ?? '')?.[1])).toEqual(['Amount financed', 'Finance charge', 'Annual percentage rate', 'Total of payments', 'Total sale price']);
+    expect(rows.map((row) => row[1])).toEqual([
+      fmt.money(r.loanAmount),
+      fmt.money(r.totalInterest),
+      `${base.aprPercent}%`,
+      fmt.money(base.monthlyBudget * base.termMonths),
+      fmt.money(r.totalCost),
+    ]);
+    // Total sale price = cash price + amounts financed outside the finance charge (tax, fees) + finance charge,
+    // which is the calculator's total cost.
+    expect(r.maxPrice + r.salesTax + base.fees + r.totalInterest).toBeCloseTo(r.totalCost, 6);
   });
 });

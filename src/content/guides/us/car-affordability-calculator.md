@@ -19,7 +19,9 @@ faqs:
 sources:
   - name: Consumer Financial Protection Bureau, Regulation Z (Truth in Lending)
     url: https://www.consumerfinance.gov/rules-policy/regulations/1026/
-  - name: Regulation Z § 1026.18, amount financed, APR and total of payments disclosures
+  - name: Regulation Z § 1026.17(b), timing of disclosures (before the loan is finalized)
+    url: https://www.consumerfinance.gov/rules-policy/regulations/1026/17/
+  - name: Regulation Z § 1026.18, amount financed, finance charge, APR, total of payments and total sale price disclosures
     url: https://www.consumerfinance.gov/rules-policy/regulations/1026/18/
 checked:
   against: "calculator.net's auto loan calculator"
@@ -59,6 +61,34 @@ Now see what happens if you change the loan instead of the car:
 - **9% APR instead of 7%:** the price you can afford falls to $27,912, because more of each payment goes to interest.
 
 A two-point difference in your rate costs about $1,100 of car. It's worth getting preapproved and comparing lenders before you visit a dealer.
+
+## Car prices by monthly budget and loan term
+
+This table shows the most you could pay for a car at each budget and term. Everything else is as in the example: 7% APR, $3,000 down, $3,000 of trade-in equity, 6% sales tax charged after the trade-in, and $800 in fees.
+
+| Monthly budget | 48 months | 60 months | 72 months |
+| --- | --- | --- | --- |
+| $300 | $17,008 | $19,482 | $21,789 |
+| $400 | $20,947 | $24,246 | $27,322 |
+| $500 | $24,887 | $29,010 | $32,856 |
+| $600 | $28,827 | $33,775 | $38,389 |
+| $700 | $32,766 | $38,539 | $43,923 |
+
+Each extra $100 a month adds about $4,764 of car over 60 months: going from $400 to $500 lifts the price from $24,246 to $29,010. A longer term raises the price too, but you pay for it in interest. At $400 a month, 72 months instead of 48 adds $6,375 of car and $2,842.30 of interest.
+
+## The example on a loan disclosure
+
+Before you sign, the lender must give you a Truth in Lending disclosure, with figures named by [Regulation Z § 1026.18](https://www.consumerfinance.gov/rules-policy/regulations/1026/18/). If interest is the only finance charge and the fees are rolled into the loan, the example would show:
+
+| On the disclosure | Example |
+| --- | --- |
+| **Amount financed:** the credit provided to you or on your behalf | $25,251.00 |
+| **Finance charge:** what the credit costs you, in dollars | $4,749.00 |
+| **Annual percentage rate:** the cost of the credit as a yearly rate | 7% |
+| **Total of payments:** what you'll have paid after every scheduled payment | $30,000.00 |
+| **Total sale price:** with dealer financing, the cash price, other amounts financed and the finance charge, including your down payment | $36,000.00 |
+
+In the example, the total sale price equals the calculator's total cost. Compare the amount financed with the loan amount here. If it's higher, find out why before you sign: a higher price, extra fees or an add-on product can all push it up. The lender must give you a written itemization of the amount financed, or tell you that you can ask for one.
 
 ## How it's calculated
 
