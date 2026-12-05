@@ -117,6 +117,7 @@
   --line: #e4e6ea; /* hairlines */
   --line-strong: #cdd2d9; /* input borders: 1.5:1 decorative; inputs also carry a label */
   --grid-line: rgb(15 42 74 / 0.06);
+  --snow: rgb(87 106 128 / 0.34); /* seasonal flakes in the page-head grid (decorative) */
 
   --ink: #0e1b2c; /* on paper 16.15 */
   --ink-muted: #5b6676; /* on paper 5.42, on white 5.83 */
@@ -168,6 +169,7 @@
     --line: #1f3452;
     --line-strong: #2d4566;
     --grid-line: rgb(169 188 211 / 0.07);
+    --snow: rgb(232 238 245 / 0.42); /* seasonal flakes in the page-head grid (decorative) */
 
     --ink: #e8eef5; /* on bg 15.56 */
     --ink-muted: #9aa9bc; /* on bg 7.59, on surface 6.85 */
@@ -218,6 +220,7 @@
   --line: #1f3452;
   --line-strong: #2d4566;
   --grid-line: rgb(169 188 211 / 0.07);
+  --snow: rgb(232 238 245 / 0.42); /* seasonal flakes in the page-head grid (decorative) */
 
   --ink: #e8eef5;
   --ink-muted: #9aa9bc;

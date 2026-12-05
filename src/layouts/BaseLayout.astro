@@ -79,6 +79,9 @@ const builtMonth = `${now.getFullYear()}-${now.getMonth()}`;
         var theme = localStorage.getItem('cv-theme');
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
       } catch (e) {}
+      // Seasonal touches (global.css), 1 Dec to 6 Jan by the visitor's date, set before first paint.
+      var now = new Date();
+      if (now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6)) document.documentElement.dataset.season = 'winter';
     </script>
     <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
     {/* Fraunces draws the header wordmark and the H1 on every page, so fetch it with Inter instead of waiting for

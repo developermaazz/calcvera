@@ -243,6 +243,96 @@ sup {
   background: var(--glow);
 }
 
+/* ---- Seasonal touches, 1 December to 6 January ------------------------------------------------------
+   <html data-season> comes from the head script in BaseLayout (the visitor's own date, before first paint).
+   - Snow: extra layers on the grid motif's own background, so it stays in page heads, under the same fade
+     mask, and never reaches the calculator. US, UK, Canada and pages with no country only: not Australia
+     (summer), India or Pakistan. Falls once for 20 s, then rests; with reduced motion it doesn't move.
+   - Greeting: CSS text on an empty element, so nothing is in the HTML outside the season.
+   - Logo spark: everywhere except India and Pakistan (25 December is Quaid-e-Azam Day in Pakistan). */
+.season-greeting,
+.logo-spark {
+  display: none;
+}
+
+.logo-spark {
+  fill: var(--amber-500);
+}
+
+:root[data-season]:not([lang='en-IN'], [lang='en-PK']) .logo-spark {
+  display: inline;
+}
+
+:root[data-season]:not([lang='en-IN'], [lang='en-PK']) .season-greeting {
+  display: block;
+}
+
+.season-greeting::before {
+  content: 'Season\2019s greetings from ' attr(data-name) '. May your sums add up.';
+}
+
+:root[lang='en-US'] .season-greeting::before {
+  content: 'Happy holidays from ' attr(data-name) '. May your sums add up.';
+}
+
+.season-greeting-head {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+/* Three groups of scattered flakes (one gradient each), tiled at different sizes so no rows line up:
+   A, 6 medium flakes per 220 × 260 tile; B, 4 small ones per 170 × 190; C, 3 large ones per 310 × 280. */
+:root[data-season]:is([lang='en'], [lang='en-US'], [lang='en-GB'], [lang='en-CA']) .grid-motif::before {
+  --flake-s: var(--snow) 0 1px, transparent 1.6px;
+  --flake-m: var(--snow) 0 1.5px, transparent 2.2px;
+  --flake-l: var(--snow) 0 2px, transparent 2.8px;
+  background-image:
+    radial-gradient(circle at 8% 12%, var(--flake-m)), radial-gradient(circle at 46% 31%, var(--flake-m)),
+    radial-gradient(circle at 81% 7%, var(--flake-m)), radial-gradient(circle at 27% 63%, var(--flake-m)),
+    radial-gradient(circle at 68% 74%, var(--flake-m)), radial-gradient(circle at 91% 46%, var(--flake-m)),
+    radial-gradient(circle at 15% 40%, var(--flake-s)), radial-gradient(circle at 57% 14%, var(--flake-s)),
+    radial-gradient(circle at 79% 83%, var(--flake-s)), radial-gradient(circle at 36% 89%, var(--flake-s)),
+    radial-gradient(circle at 21% 24%, var(--flake-l)), radial-gradient(circle at 72% 56%, var(--flake-l)),
+    radial-gradient(circle at 44% 91%, var(--flake-l)),
+    linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    220px 260px, 220px 260px, 220px 260px, 220px 260px, 220px 260px, 220px 260px,
+    170px 190px, 170px 190px, 170px 190px, 170px 190px,
+    310px 280px, 310px 280px, 310px 280px,
+    28px 28px, 28px 28px;
+  background-position:
+    0 0, 0 0, 0 0, 0 0, 0 0, 0 0,
+    37px 0, 37px 0, 37px 0, 37px 0,
+    91px 0, 91px 0, 91px 0,
+    center top, center top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-season]:is([lang='en'], [lang='en-US'], [lang='en-GB'], [lang='en-CA']) .grid-motif::before {
+    animation: snowfall 20s cubic-bezier(0.2, 0.6, 0.35, 1) both;
+  }
+}
+
+/* Each group falls a whole number of tiles (large flakes fastest, small slowest) and drifts a little
+   sideways, ending exactly where the static flakes sit. */
+@keyframes snowfall {
+  from {
+    background-position:
+      -24px -520px, -24px -520px, -24px -520px, -24px -520px, -24px -520px, -24px -520px,
+      29px -190px, 29px -190px, 29px -190px, 29px -190px,
+      71px -560px, 71px -560px, 71px -560px,
+      center top, center top;
+  }
+  to {
+    background-position:
+      0 0, 0 0, 0 0, 0 0, 0 0, 0 0,
+      37px 0, 37px 0, 37px 0, 37px 0,
+      91px 0, 91px 0, 91px 0,
+      center top, center top;
+  }
+}
+
 /* Header band used by hubs, calculator and content pages. */
 .page-head {
   padding: var(--space-4) 0 var(--space-4);
@@ -711,7 +801,8 @@ dialog::backdrop {
   --logo-accent: var(--jade-400);
 }
 
-.footer-mission {
+.footer-mission,
+.site-footer .season-greeting {
   margin: var(--space-2) 0;
   max-width: 30ch;
   color: #c4d1e0;
@@ -3199,6 +3290,10 @@ a:hover .card-arrow .icon {
    ====================================================================================================== */
 
 @media print {
+  .season-greeting,
+  .logo-spark {
+    display: none !important;
+  }
   :root,
   [data-theme] {
     --bg: #fff;
