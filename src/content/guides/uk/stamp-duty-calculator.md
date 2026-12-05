@@ -25,6 +25,10 @@ sources:
     url: https://www.gov.uk/guidance/stamp-duty-land-tax-buying-an-additional-residential-property
   - name: GOV.UK, Rates of Stamp Duty Land Tax for non-UK residents
     url: https://www.gov.uk/guidance/rates-of-stamp-duty-land-tax-for-non-uk-residents
+checked:
+  against: "the GOV.UK worked examples"
+  date: 2026-10-18
+  result: "A £295,000 home gives £4,750, and a first-time buyer at £500,000 pays £10,000, as on GOV.UK. Other cases are worked by hand from the GOV.UK bands and surcharges."
 ---
 
 ## How to use this calculator

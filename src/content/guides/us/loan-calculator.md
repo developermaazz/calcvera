@@ -25,6 +25,10 @@ sources:
     url: https://www.consumerfinance.gov/rules-policy/regulations/1026/17/
   - name: Regulation Z § 1026.18(e), annual percentage rate disclosure
     url: https://www.consumerfinance.gov/rules-policy/regulations/1026/18/
+checked:
+  against: "calculator.net's loan calculator"
+  date: 2026-10-18
+  result: "$10,000 at 6% APR over 36 months gives $304.22 a month and $951.90 of interest, and $20,000 at 7.5% over 60 months gives $400.76 a month and $4,045.54 of interest. Both match to the cent."
 ---
 
 ## How to use this calculator

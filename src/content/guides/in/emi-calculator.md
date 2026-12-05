@@ -2,7 +2,7 @@
 h1: Indian EMI Calculator
 description: "Free EMI calculator for home, car and personal loans: your monthly EMI, total interest and the year-by-year repayment schedule."
 intro: Enter the loan amount, interest rate and tenure to see your monthly EMI, the total interest you'll pay and how much of each year's payments goes to principal and interest.
-updated: 2026-10-21
+updated: 2026-12-05
 faqs:
   - q: How is EMI calculated?
     a: "EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where P is the loan amount, r is the monthly interest rate (yearly rate ÷ 12 ÷ 100) and n is the number of monthly instalments. Each month, interest is charged on the balance still owed, and the rest of the EMI repays the loan."
@@ -16,6 +16,13 @@ faqs:
     a: Because interest is charged on the outstanding balance, which is highest at the start. As you repay the loan, the interest part of each EMI falls and the principal part grows. The year-by-year schedule shows this.
   - q: Does this include processing fees?
     a: No. Processing fees, insurance, prepayment charges and changes in a floating rate aren't included. Ask your lender for the annual percentage rate (APR) to compare the full cost of loans.
+sources:
+  - name: Reserve Bank of India, External benchmark based lending (circular of 4 September 2019)
+    url: https://rbidocs.rbi.org.in/rdocs/notification/PDFs/NOTI53B238D8EB8CD847E7AE8031090F4DCE00.PDF
+checked:
+  against: "calculator.net's amortization calculator"
+  date: 2026-10-21
+  result: "₹25,00,000 at 8.5% for 20 years gives an EMI of ₹21,695.58 and ₹27,06,939.40 of interest in both. Two more loans also match exactly."
 ---
 
 ## How to use this calculator

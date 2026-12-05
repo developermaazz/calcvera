@@ -21,6 +21,10 @@ sources:
     url: https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html
   - name: CRA, T4127 Payroll Deductions Formulas, 122nd edition (January 2026)
     url: https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+checked:
+  against: "TaxTips.ca's 2026 Canadian income tax calculator"
+  date: 2026-10-20
+  result: "Federal tax, provincial tax and CPP and EI contributions match to the dollar for $80,000 in Ontario, $60,000 in British Columbia, $120,000 in Alberta and $45,000 in Nova Scotia."
 ---
 
 ## How to use this calculator

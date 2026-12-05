@@ -2,7 +2,7 @@
 h1: Indian SIP Calculator
 description: "Free SIP calculator: see what a monthly SIP in mutual funds could grow to, how much you invest and the estimated returns, with step-up."
 intro: Enter your monthly SIP amount, expected return and time period to see what your investment could grow to, how much you'll invest and your estimated returns, with an optional yearly step-up.
-updated: 2026-10-21
+updated: 2026-12-05
 faqs:
   - q: How is SIP return calculated?
     a: "SIP calculators usually assume a fixed monthly investment at the start of each month, growing at the expected yearly return ÷ 12 each month. The value is P × ((1 + i)^n − 1) ÷ i × (1 + i), where P is the monthly amount, i the monthly rate and n the number of months. Real mutual fund returns vary."
@@ -16,6 +16,13 @@ faqs:
     a: Yes. ₹5,000 a month for 20 years at 12% could grow to ₹49,95,739.60, almost the same as ₹10,000 a month for 15 years, because the money has longer to compound.
   - q: Is tax deducted from SIP returns?
     a: The calculator doesn't include tax. Gains on mutual fund units are taxed as capital gains when you redeem them, at rates that depend on the type of fund and how long you held the units.
+sources:
+  - name: Securities and Exchange Board of India, FAQs for Mutual Fund Investors (expense ratio, exit load)
+    url: https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727242783639.pdf
+checked:
+  against: "calculator.net's investment calculator"
+  date: 2026-10-21
+  result: "₹10,000 a month at 12% for 10 years grows to ₹23,23,390.76, and for 15 years to ₹50,45,760.00, the same in both."
 ---
 
 ## How to use this calculator

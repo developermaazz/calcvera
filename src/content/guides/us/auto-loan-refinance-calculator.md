@@ -2,7 +2,7 @@
 h1: US Auto Loan Refinance Calculator
 description: Free auto loan refinance calculator for US drivers. See your new car payment, total savings after fees, and the month refinancing breaks even.
 intro: Enter your current car loan and a refinance offer to see your new monthly payment, whether you'd save money overall after fees, and when the fees pay for themselves.
-updated: 2026-10-18
+updated: 2026-12-05
 faqs:
   - q: Is it worth refinancing my car loan?
     a: It's usually worth it when the new rate is clearly lower, the fees are small, and you don't stretch the loan much longer. In our example, dropping from 9.9% to 6.4% on $18,000 with 48 months left saves $1,121.91 after $300 of fees.
@@ -16,6 +16,15 @@ faqs:
     a: It's the first month when the interest you've avoided by refinancing adds up to the fees. If you might sell or pay off the car before then, refinancing may not be worth it.
   - q: When is a good time to refinance?
     a: Often when your credit score has improved since you took out the loan, or when you're paying a high rate from a dealer. Refinancing early in the loan saves more, because more of each payment is still interest.
+sources:
+  - name: Consumer Financial Protection Bureau, Regulation Z (Truth in Lending)
+    url: https://www.consumerfinance.gov/rules-policy/regulations/1026/
+  - name: Regulation Z § 1026.18(k), prepayment disclosures
+    url: https://www.consumerfinance.gov/rules-policy/regulations/1026/18/
+checked:
+  against: "calculator.net's loan calculator"
+  date: 2026-10-18
+  result: "$18,000 at 9.9% with 48 months left costs $455.66 a month and $3,871.80 of interest; refinanced to 6.4% over 48 months it costs $426.04 a month and $2,449.89 of interest. All match exactly, as does a case with the fees added to the loan."
 ---
 
 ## How to use this calculator

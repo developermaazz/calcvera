@@ -2,7 +2,7 @@
 h1: US Car Affordability Calculator
 description: Free US car affordability calculator. Find the most car you can afford from a monthly payment, with trade-in, sales tax and fees included.
 intro: Start with the monthly payment you're comfortable with, and see the highest car price it covers once your down payment, trade-in, sales tax and fees are included.
-updated: 2026-10-16
+updated: 2026-12-05
 faqs:
   - q: How much car can I afford?
     a: Start from the monthly payment that fits your budget, not the car price. Enter that payment with your loan rate and term, and the calculator works backwards to the highest price it covers after your down payment, trade-in, sales tax and fees.
@@ -16,6 +16,15 @@ faqs:
     a: That's negative equity, and it reduces the price you can afford because the leftover balance has to be paid off as part of the new deal. Enter what you owe and the calculator subtracts the shortfall.
   - q: Does the monthly budget include insurance and fuel?
     a: No. The budget here is the loan payment only. Set it after allowing for insurance, fuel, maintenance and registration, which you'll pay on top.
+sources:
+  - name: Consumer Financial Protection Bureau, Regulation Z (Truth in Lending)
+    url: https://www.consumerfinance.gov/rules-policy/regulations/1026/
+  - name: Regulation Z § 1026.18, amount financed, APR and total of payments disclosures
+    url: https://www.consumerfinance.gov/rules-policy/regulations/1026/18/
+checked:
+  against: "calculator.net's auto loan calculator"
+  date: 2026-10-18
+  result: "We entered our maximum car price of $29,010.37 there and got a payment of exactly $500.00 a month, the budget we started from. The 72-month and 0% APR cases also come out at exactly $500.00."
 ---
 
 ## How to use this calculator

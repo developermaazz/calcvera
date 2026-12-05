@@ -21,6 +21,10 @@ faqs:
 sources:
   - name: FCA Handbook, CONC 6.7 (minimum payments, allocation and persistent debt)
     url: https://handbook.fca.org.uk/handbook/conc6/conc6s7
+checked:
+  against: "calculator.net's credit card calculator"
+  date: 2026-10-18
+  result: "£3,000 at 24.9% APR paying £150 a month takes 27 months in both. Total interest there is a few pence lower (up to 35p) because it rounds each month's interest to the penny; we keep full precision."
 ---
 
 ## How to use this calculator

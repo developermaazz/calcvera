@@ -19,6 +19,10 @@ faqs:
 sources:
   - name: Moneysmart (ASIC), Interest-only home loans
     url: https://moneysmart.gov.au/home-loans/interest-only-home-loans
+checked:
+  against: "calculator.net's mortgage and amortization calculators"
+  date: 2026-10-20
+  result: "$600,000 at 5.8% over 30 years gives $3,520.52 a month in both. With $500 a month extra on an $800,000 loan at 5.5%, both show 285 repayments and $202,940.58 of interest saved."
 ---
 
 ## How to use this calculator

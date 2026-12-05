@@ -25,6 +25,10 @@ sources:
     url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/personal-super-contributions
   - name: ATO, When you can withdraw your super
     url: https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/super-withdrawal-options
+checked:
+  against: "calculator.net's investment calculator"
+  date: 2026-10-20
+  result: "$50,000 plus $680 a month at 7% for 30 years grows to $1,175,840.52 in both, with salary growth and fees set to zero. Two more cases also match exactly."
 ---
 
 ## How to use this calculator

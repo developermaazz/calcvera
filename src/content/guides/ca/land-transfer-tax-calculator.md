@@ -33,6 +33,10 @@ sources:
     url: https://montreal.ca/en/articles/how-property-transfer-duties-are-calculated-9279
   - name: Province of Manitoba, Land transfer tax
     url: https://www.gov.mb.ca/finance/other/landtransfertax.html
+checked:
+  against: "official worked examples from Ontario, British Columbia, Quebec and Montréal"
+  date: 2026-10-20
+  result: "Results match each example exactly, for example $4,475 on a $400,000 home in Ontario, $9,349 on $700,000 in Montréal and $3,361 on $350,000 elsewhere in Quebec."
 ---
 
 ## How to use this calculator

@@ -23,6 +23,10 @@ sources:
     url: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/contributions-affect-your-rrsp-prpp-deduction-limit.html
   - name: CRA, Canadian income tax rates for individuals
     url: https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html
+checked:
+  against: "calculator.net's investment calculator"
+  date: 2026-10-20
+  result: "$5,000 a year at 6% for 25 years grows to $290,781.91, and $3,517.50 a year (the same $5,000 after 29.65% tax) grows to $204,565.08, the same in both."
 ---
 
 ## How to use this calculator

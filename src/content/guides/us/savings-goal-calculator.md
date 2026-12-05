@@ -23,6 +23,10 @@ sources:
     url: https://www.fdic.gov/resources/deposit-insurance
   - name: IRS, Topic no. 403, Interest received
     url: https://www.irs.gov/taxtopics/tc403
+checked:
+  against: "calculator.net's investment calculator"
+  date: 2026-10-20
+  result: "Reaching $25,000 in 3 years from $5,000 at 4.5% needs $502.26 a month in both, and $10,000 in 2 years from nothing at 5% needs $397.48 a month. A third case reaches the goal in month 83 in both; that calculator makes a smaller last deposit, so our final balance is slightly above the goal."
 ---
 
 ## How to use this calculator

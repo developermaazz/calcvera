@@ -21,6 +21,10 @@ sources:
     url: https://www.ato.gov.au/tax-rates-and-codes/study-and-training-support-loans-rates-and-repayment-thresholds
   - name: ATO, Study and training loan indexation rates
     url: https://www.ato.gov.au/tax-rates-and-codes/study-and-training-support-loans-indexation-rates
+checked:
+  against: "the ATO's worked examples for 2026-27"
+  date: 2026-10-20
+  result: "Compulsory repayments match all three ATO examples: $2,527.80 at $86,380, $10,276.99 at $137,064 and $25,478 at $254,780. Indexation uses the ATO's 2.8% rate from 1 June 2026."
 ---
 
 ## How to use this calculator

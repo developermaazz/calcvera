@@ -31,6 +31,10 @@ sources:
     url: https://www.gov.uk/stamp-duty-land-tax/residential-property-rates
   - name: GOV.UK, Tax when you sell your home
     url: https://www.gov.uk/tax-sell-home
+checked:
+  against: "calculator.net's amortization calculator"
+  date: 2026-10-20
+  result: "A £255,000 mortgage at 4.5% over 25 years gives £1,417.37 a month in both, with the same balance left after 5 years (£224,037.65) and 10 years (£185,279.12)."
 ---
 
 ## How to use this calculator

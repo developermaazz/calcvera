@@ -23,6 +23,9 @@ sources:
     url: https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf
   - name: Budget 2025-26 speech, Annexure to Part-B (tax on slabs under the new regime)
     url: https://www.indiabudget.gov.in/budget2025-26/doc/budget_speech.pdf
+checked:
+  against: "the tax-on-slabs table in the Union Budget 2025-26 speech"
+  result: "Tax under the new regime matches the official table exactly at nine incomes from ₹8 lakh to ₹50 lakh, for example ₹1,20,000 at ₹16 lakh. The Finance Bill 2026 memorandum confirms the same rates for 2026-27."
 ---
 
 ## How to use this calculator

@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 /**
  * lastmod for the sitemap: each calculator page uses its guide's "updated" date; a country hub and the
- * homepage use the newest guide date they list. Other pages get no lastmod.
+ * homepage use the newest guide date they list; plain pages use their `updated` prop (pageDates below).
  */
 function guideDates() {
   const dates = new Map();
@@ -20,6 +20,18 @@ function guideDates() {
   return dates;
 }
 const GUIDE_DATES = guideDates();
+
+/** Plain pages (PageLayout) take their lastmod from the page's `updated="YYYY-MM-DD"` prop. */
+function pageDates() {
+  const dates = new Map();
+  const root = new URL('./src/pages/', import.meta.url);
+  for (const file of readdirSync(root).filter((f) => f.endsWith('.astro'))) {
+    const updated = /\bupdated="(\d{4}-\d{2}-\d{2})"/.exec(readFileSync(new URL(file, root), 'utf8'))?.[1];
+    if (updated) dates.set(`/${file.replace(/\.astro$/, '')}/`, updated);
+  }
+  return dates;
+}
+const PAGE_DATES = pageDates();
 /** @param {string} prefix */
 const newest = (prefix) => [...GUIDE_DATES].filter(([path]) => path.startsWith(prefix)).map(([, d]) => d).sort().at(-1);
 
@@ -35,7 +47,8 @@ export default defineConfig({
       serialize(item) {
         const path = new URL(item.url).pathname;
         const isHub = /^\/[a-z]{2}\/$/.test(path);
-        const lastmod = GUIDE_DATES.get(path) ?? (isHub ? newest(path) : path === '/' ? newest('/') : undefined);
+        const lastmod =
+          GUIDE_DATES.get(path) ?? PAGE_DATES.get(path) ?? (isHub ? newest(path) : path === '/' ? newest('/') : undefined);
         return lastmod ? { ...item, lastmod } : item;
       },
     }),

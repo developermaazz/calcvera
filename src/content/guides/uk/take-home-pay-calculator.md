@@ -31,6 +31,10 @@ sources:
     url: https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief
   - name: GOV.UK, Changes to salary sacrifice for pensions from April 2029
     url: https://www.gov.uk/government/publications/changes-to-salary-sacrifice-for-pensions-from-april-2029/changes-to-salary-sacrifice-for-pensions-from-april-2029
+checked:
+  against: "listentotaxman.com"
+  date: 2026-10-18
+  result: "National Insurance at £35,000 and £60,000, Scottish tax at £35,000 and student loan repayments match exactly. Income tax there is £1.80 to £3.60 lower because payroll uses a £12,579 tax-free amount (tax code 1257L); ours is the yearly tax due on the £12,570 Personal Allowance."
 ---
 
 ## How to use this calculator

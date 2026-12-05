@@ -21,6 +21,10 @@ sources:
     url: https://handbook.fca.org.uk/handbook/mcob12/mcob12s3
   - name: FCA Handbook, MCOB 5.6 Content of illustrations
     url: https://handbook.fca.org.uk/handbook/mcob5/mcob5s6
+checked:
+  against: "calculator.net's amortization calculator with extra payments"
+  date: 2026-10-20
+  result: "£200,000 at 4.5% over 25 years with £200 a month extra takes 227 payments and saves £36,280.39 of interest in both. Two more cases, one with a lump sum and one with both kinds of overpayment, also match exactly."
 ---
 
 ## How to use this calculator

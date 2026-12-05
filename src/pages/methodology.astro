@@ -5,6 +5,7 @@ import PageLayout from '../layouts/PageLayout.astro';
 
 <PageLayout
   timeline
+  updated="2026-12-05"
   title="How We Build Our Calculators"
   description={`The methods, tests and sources behind every ${SITE.name} calculator, and how we keep tax figures up to date.`}
 >
@@ -30,8 +31,10 @@ import PageLayout from '../layouts/PageLayout.astro';
   <h2>3. Tested against known answers</h2>
   <p>
     Each calculator's maths is covered by automated tests with known correct answers, including edge cases such as a 0%
-    interest rate, a one-month term, extra payments and very large values. We also compare at least three results with
-    a trusted independent calculator before publishing, and the tests run again before every update goes live.
+    interest rate, a one-month term, extra payments and very large values. Before publishing, we also compare results
+    with a trusted independent calculator or an official worked example, and the tests run again before every update
+    goes live. Each calculator page names that check, and what matched, under "How we checked this" at the foot of its
+    guide.
   </p>
 
   <h2>4. Official sources for every tax figure</h2>

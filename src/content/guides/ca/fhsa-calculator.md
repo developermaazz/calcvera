@@ -27,6 +27,10 @@ sources:
     url: https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html
   - name: Revenu Québec, Income tax rates
     url: https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/
+checked:
+  against: "calculator.net's investment calculator and TaxTips.ca"
+  date: 2026-10-18
+  result: "$8,000 a year at 5% for 5 years grows to $46,415.30 in both. Our refund rate matches TaxTips.ca's 2026 combined marginal rates: 29.65% at $80,000 in Ontario and 36.12% at $80,000 in Quebec."
 ---
 
 ## How to use this calculator

@@ -41,4 +41,13 @@ describe('guides', () => {
       expect(field(text, 'description').length, `${country.code}/${calc.slug}`).toBeLessThanOrEqual(155);
     }
   });
+
+  it('name the outside check behind the "Tested" badge and list at least one source', () => {
+    for (const { calc, country } of pages) {
+      const id = `${country.code}/${calc.slug}`;
+      const frontmatter = guide(country.code, calc.slug).split(/^---\r?$/m)[1] ?? '';
+      expect(/^checked:\r?\n {2}against: .+\r?\n(?: {2}date: \d{4}-\d{2}-\d{2}\r?\n)? {2}result: .+$/m.test(frontmatter), id).toBe(true);
+      expect(/^sources:\r?\n {2}- name: .+\r?\n {4}url: https:\/\/\S+/m.test(frontmatter), id).toBe(true);
+    }
+  });
 });

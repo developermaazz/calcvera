@@ -19,6 +19,10 @@ faqs:
 sources:
   - name: Consumer Financial Protection Bureau, Regulation Z § 1026.7(b)(12), minimum payment disclosures
     url: https://www.consumerfinance.gov/rules-policy/regulations/1026/7/
+checked:
+  against: "calculator.net's credit card calculator"
+  date: 2026-10-18
+  result: "$5,000 at 21.99% APR paying $200 a month takes 34 months in both, and paying it off in 24 months needs $259.37 a month in both. On fixed payments, total interest there is up to 35 cents lower because it rounds each month's interest to the cent; we keep full precision."
 ---
 
 ## How to use this calculator

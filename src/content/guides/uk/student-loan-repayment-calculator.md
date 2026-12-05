@@ -23,6 +23,10 @@ sources:
     url: https://www.gov.uk/repaying-your-student-loan/when-your-student-loan-gets-written-off-or-cancelled
   - name: GOV.UK, Rates and thresholds for employers 2026 to 2027
     url: https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027
+checked:
+  against: "listentotaxman.com"
+  date: 2026-10-18
+  result: "Yearly repayments at £35,000 match exactly: £505.35 on Plan 2 and £840 on a Postgraduate Loan. No outside calculator takes the full projection inputs, so the year-by-year projection is checked against our own independent script."
 ---
 
 ## How to use this calculator

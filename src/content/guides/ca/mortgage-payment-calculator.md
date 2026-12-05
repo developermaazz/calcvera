@@ -25,6 +25,10 @@ sources:
     url: https://www.canada.ca/en/department-finance/news/2024/12/boldest-mortgage-reforms-in-decades-come-into-force-today.html
   - name: CMHC, Premium information for homeowner and small rental loans
     url: https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/premium-information-for-homeowner-and-small-rental-loans
+checked:
+  against: "calculator.net's Canadian mortgage calculator, which compounds semi-annually"
+  date: 2026-10-20
+  result: "A $500,000 home with 20% down at 5% over 25 years gives $2,326.42 a month and $297,925.98 of interest in both. Two more cases also match exactly. Minimum down payments and CMHC premiums were checked by hand against the FCAC and CMHC tables."
 ---
 
 ## How to use this calculator

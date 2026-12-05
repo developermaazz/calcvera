@@ -21,6 +21,10 @@ sources:
     url: https://www.canada.ca/en/services/benefits/publicpensions/cpp/when-start.html
   - name: Canada.ca, CPP retirement pension, how much you could receive
     url: https://www.canada.ca/en/services/benefits/publicpensions/cpp/cpp-benefit/amount.html
+checked:
+  against: "the rules on canada.ca"
+  date: 2026-10-20
+  result: "Payments fall 0.6% for each month you start before 65, to a maximum cut of 36% at 60, and rise 0.7% for each month after 65, up to 42% more at 70. Both limits are tested."
 ---
 
 ## How to use this calculator

@@ -23,6 +23,10 @@ sources:
     url: https://www.irs.gov/pub/irs-drop/n-25-67.pdf
   - name: IRS, Retirement topics, catch-up contributions
     url: https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-catch-up-contributions
+checked:
+  against: "calculator.net's 401(k) calculator"
+  date: 2026-10-18
+  result: "Your contributions and your employer's match agree to the dollar. The balance at 65 is within 0.3% ($754,043 here and $755,973 there) because the two calculators time contributions within the month slightly differently."
 ---
 
 ## How to use this calculator

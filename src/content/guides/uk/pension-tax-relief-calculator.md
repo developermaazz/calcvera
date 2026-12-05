@@ -33,6 +33,10 @@ sources:
     url: https://www.gov.uk/government/publications/rates-and-allowances-pension-schemes/pension-schemes-rates
   - name: GOV.UK, Work out your reduced (tapered) annual allowance
     url: https://www.gov.uk/guidance/pension-schemes-work-out-your-tapered-annual-allowance
+checked:
+  against: "the GOV.UK pension tax relief examples and listentotaxman.com"
+  date: 2026-10-20
+  result: "Earning £60,270 and paying £12,000 into a relief at source pension gives £2,400 added by the provider and £2,000 more to claim, as in the GOV.UK example; the Scottish rates on the same page also match. A £40,000 salary with 5% salary sacrifice saves £400 of tax and £160 of National Insurance, the same as listentotaxman.com."
 ---
 
 ## How to use this calculator

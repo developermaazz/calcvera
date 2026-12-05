@@ -29,6 +29,10 @@ sources:
     url: https://www.fca.org.uk/consumers/buy-now-pay-later
   - name: MoneyHelper, Bill prioritiser (priority debts)
     url: https://www.moneyhelper.org.uk/en/money-troubles/cost-of-living/bill-prioritiser
+checked:
+  against: "calculator.net's debt payoff calculator"
+  date: 2026-10-19
+  result: "£800 at 29.9%, £3,200 at 24.9% and £6,500 at 9.9%, with £150 extra a month, are cleared in months 5, 18 and 26, with £12,219.18 paid in total, in both. That calculator pays the highest rate first (avalanche), so we checked our avalanche option; the snowball option uses the same month-by-month engine."
 ---
 
 ## How to use this calculator

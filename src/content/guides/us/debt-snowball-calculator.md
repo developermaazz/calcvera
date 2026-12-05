@@ -23,6 +23,10 @@ sources:
     url: https://www.consumerfinance.gov/about-us/blog/how-reduce-your-debt/
   - name: Consumer Financial Protection Bureau, Regulation Z § 1026.7(b)(12), minimum payment disclosures
     url: https://www.consumerfinance.gov/rules-policy/regulations/1026/7/
+checked:
+  against: "calculator.net's debt payoff calculator"
+  date: 2026-10-19
+  result: "With two sets of sample debts, the month each debt is cleared and the total paid match exactly: for example, $1,200, $4,500 and $8,000 of debt with $200 extra a month is paid off in 27 months, with $16,185.24 paid in total. That calculator pays the highest rate first (avalanche), so we checked our avalanche option; the snowball option uses the same month-by-month engine. Total interest differs by up to 5 cents because it rounds each month's interest."
 ---
 
 ## How to use this calculator

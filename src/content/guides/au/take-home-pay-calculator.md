@@ -29,6 +29,10 @@ sources:
     url: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/super-guarantee
   - name: ATO, Contributions caps
     url: https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/contributions-caps
+checked:
+  against: "the ATO's 2026-27 worked examples and tax rates"
+  date: 2026-10-20
+  result: "HELP repayments match the ATO's three examples, the Medicare levy surcharge matches the ATO example ($1,170 at $117,000), and tax at $90,000 is $17,520, as the ATO formula gives."
 ---
 
 ## How to use this calculator

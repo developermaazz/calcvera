@@ -206,8 +206,7 @@ for (const shell of document.querySelectorAll<HTMLElement>('[data-calc-shell]'))
 
   let formVisible = false;
   let resultsVisible = true;
-  const banner = document.querySelector<HTMLElement>('[data-country-banner]');
-  const showBar = () => bar.classList.toggle('is-visible', formVisible && !resultsVisible && (!banner || banner.hidden !== false));
+  const showBar = () => bar.classList.toggle('is-visible', formVisible && !resultsVisible);
   new IntersectionObserver(
     ([e]) => {
       formVisible = !!e?.isIntersecting;

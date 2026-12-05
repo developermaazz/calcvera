@@ -31,6 +31,10 @@ sources:
     url: https://www.gov.uk/government/publications/rates-and-allowances-inheritance-tax-thresholds-and-interest-rates
   - name: HMRC Inheritance Tax Manual, IHTM45010 (charity baseline amount)
     url: https://www.gov.uk/hmrc-internal-manuals/inheritance-tax-manual/ihtm45010
+checked:
+  against: "GOV.UK and HMRC's Inheritance Tax Manual (IHTM45010)"
+  date: 2026-10-16
+  result: "A £500,000 estate with the £325,000 threshold gives £70,000 of tax, as on GOV.UK. HMRC's charity example gives £135,000 at the reduced 36% rate, and ours matches."
 ---
 
 ## How to use this calculator

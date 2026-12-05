@@ -157,11 +157,11 @@ const builtMonth = `${now.getFullYear()}-${now.getMonth()}`;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header country={country?.code} alternates={alternates} />
+    {country && <CountryBanner current={country.code} alternates={alternates} />}
     <main id="main" class="site-main">
       <slot />
     </main>
     <Footer />
-    {country && <CountryBanner current={country.code} alternates={alternates} />}
     <script>
       import '../scripts/site';
     </script>

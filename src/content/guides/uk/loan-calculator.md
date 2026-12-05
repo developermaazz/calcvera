@@ -23,6 +23,10 @@ sources:
     url: https://www.handbook.fca.org.uk/handbook/CONC/3/5.html
   - name: FCA Handbook Glossary, representative APR (the 51% test)
     url: https://www.handbook.fca.org.uk/handbook/glossary/G3354.html
+checked:
+  against: "calculator.net's loan calculator"
+  date: 2026-10-18
+  result: "£5,000 at 9.9% APR over 24 months gives £230.49 a month and £531.85 of interest in both, matching to the penny."
 ---
 
 ## How to use this calculator

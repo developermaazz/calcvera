@@ -35,6 +35,10 @@ sources:
     url: https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/tax-offsets/low-income-tax-offset
   - name: ATO, Medicare levy reduction for low-income earners
     url: https://www.ato.gov.au/individuals-and-families/medicare-and-private-health-insurance/medicare-levy/medicare-levy-reduction/medicare-levy-reduction-for-low-income-earners
+checked:
+  against: "calculator.net's finance calculator and the ATO tax rates"
+  date: 2026-10-18
+  result: "A $50,000 lease with a $23,440 residual over 36 months at 8% gives $988.56 a month in both, and tax at $90,000 is $17,520, as the ATO's 2026-27 formula gives."
 ---
 
 ## How to use this calculator

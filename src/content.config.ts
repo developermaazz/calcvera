@@ -21,6 +21,19 @@ const guides = defineCollection({
       .min(5)
       .max(8),
     sources: z.array(z.object({ name: z.string(), url: z.url() })).default([]),
+    /**
+     * The outside check behind the "Tested" badge, copied from the engine's test file comments: what we compared
+     * against, when, and what matched. Shown as "How we checked this" at the foot of the guide.
+     */
+    checked: z
+      .object({
+        /** Reads after "We checked this calculator against", e.g. "calculator.net's loan calculator". */
+        against: z.string(),
+        date: z.coerce.date().optional(),
+        /** One to three sentences with the real figures that matched, and any known difference. */
+        result: z.string(),
+      })
+      .optional(),
   }),
 });
 

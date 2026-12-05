@@ -132,7 +132,7 @@ public/                     robots.txt, ads.txt, _headers, fonts/, brand/ (logo 
 - **hreflang:** link equivalent pages across countries (`en-us`, `en-gb`, `en-ca`, `en-au`, `en-in`, `en-pk`) plus `x-default`: the US version; or the page itself if it exists in one country only; or the homepage. Country hubs use the homepage.
 - **JSON-LD:** WebApplication (applicationCategory FinanceApplication, offers price 0) + FAQPage + BreadcrumbList.
 - **Internal links:** 3–5 related calculators from the registry, plus a breadcrumb to the country hub.
-- **Sitemap:** generated automatically; every new page is included, with `lastmod` from the guide's `updated` date (hubs and the homepage take their newest guide date). Bump `updated` whenever a guide or its figures change.
+- **Sitemap:** generated automatically; every new page is included, with `lastmod` from the guide's `updated` date (hubs and the homepage take their newest guide date; plain pages take the `updated="YYYY-MM-DD"` prop on PageLayout). Bump `updated` whenever a guide or its figures change.
 - **Author:** calculator pages show "By M. Maaz Ali" (links to /about/) and carry `author` in the WebApplication JSON-LD.
 - **Never auto-redirect by location.** CountryBanner only suggests.
 
@@ -218,6 +218,7 @@ A calculator is done only when all of these are true:
 - [ ] No `[VERIFY]` left in config or guide
 - [ ] Registered in `registry.ts` with related slugs
 - [ ] Guide follows section 11
+- [ ] Guide has `checked` (the outside check from the test file) and at least one official `sources` entry (enforced by `tests/seo.test.ts`)
 - [ ] Title, meta, canonical, hreflang and JSON-LD present
 - [ ] `npm test`, `npm run check` and `npm run build` pass
 - [ ] Checked on a phone-width screen

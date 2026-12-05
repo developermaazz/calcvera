@@ -19,6 +19,10 @@ faqs:
 sources:
   - name: Consumer Financial Protection Bureau, Regulation Z § 1026.18(k), prepayment disclosures
     url: https://www.consumerfinance.gov/rules-policy/regulations/1026/18/
+checked:
+  against: "calculator.net's credit card calculator, with a fixed payment"
+  date: 2026-10-18
+  result: "$12,000 at 11.5% paying $350 a month takes 42 months in both, and 31 months with $100 extra a month. Total interest is within 42 cents, because that calculator rounds each month's interest to the cent."
 ---
 
 ## How to use this calculator

@@ -19,6 +19,10 @@ faqs:
 sources:
   - name: Federal Trade Commission, Used Car Rule
     url: https://www.ftc.gov/legal-library/browse/rules/used-car-rule
+checked:
+  against: "calculator.net's auto loan calculator"
+  date: 2026-10-18
+  result: "A $22,000 car with $2,000 down, a $4,000 trade-in that still owes $1,500, 6% sales tax, $600 of fees and 9.5% APR over 60 months gives $19,180 financed, $402.82 a month and $4,988.94 of interest in both. Two more cases (a 72-month term and a larger amount owed on the trade-in) also match exactly."
 ---
 
 ## How to use this calculator

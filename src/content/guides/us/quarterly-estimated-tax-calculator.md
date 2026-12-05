@@ -29,6 +29,10 @@ sources:
     url: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
   - name: Social Security Administration, Contribution and Benefit Base
     url: https://www.ssa.gov/oact/cola/cbb.html
+checked:
+  against: "IRS Schedule SE (lines 4a to 13) and the 2026 tax tables in Rev. Proc. 2025-32"
+  date: 2026-10-18
+  result: "Self-employment tax follows Schedule SE line by line, including the 92.35% step and the deductible half. We tried calculator.net's tax calculator, but it skips the 92.35% step, so it isn't a valid check."
 ---
 
 ## How to use this calculator

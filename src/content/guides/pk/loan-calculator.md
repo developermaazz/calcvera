@@ -2,7 +2,7 @@
 h1: Pakistani Loan Calculator
 description: "Free loan calculator for Pakistan: your monthly instalment, total markup and payoff date for a personal, car or home loan, with extra payments."
 intro: Enter the loan amount, markup rate and term to see your monthly instalment, the total markup you'll pay and when the loan will be paid off, and how much extra payments save.
-updated: 2026-10-21
+updated: 2026-12-05
 faqs:
   - q: How is a loan instalment calculated?
     a: "Instalment = P × r ÷ (1 − (1 + r)^−n), where P is the loan amount, r the monthly rate (yearly markup rate ÷ 12 ÷ 100) and n the number of months. Each month, markup is charged on the balance still owed and the rest of the instalment repays the loan."
@@ -16,6 +16,13 @@ faqs:
     a: Yes, but you pay more markup in total. Compare the total cost as well as the monthly instalment before choosing a term.
   - q: Does this include processing fees or insurance?
     a: No. Processing fees, insurance, taxes and other charges aren't included. Ask your bank for the full cost of the loan.
+sources:
+  - name: State Bank of Pakistan, Prudential Regulations for Consumer Financing
+    url: https://www.sbp.org.pk/publications/prudential/PRs-Consumer.pdf
+checked:
+  against: "calculator.net's amortization calculator"
+  date: 2026-10-21
+  result: "Rs 1,000,000 at 16% a year for 3 years gives an instalment of Rs 35,157.03 a month and Rs 265,653.19 of total markup in both."
 ---
 
 ## How to use this calculator

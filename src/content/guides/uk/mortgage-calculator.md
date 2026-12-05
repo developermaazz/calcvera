@@ -27,6 +27,10 @@ sources:
     url: https://www.bankofengland.co.uk/statistics/effective-interest-rates/2026/september-2026
   - name: FCA Handbook, MCOB 12.3 Early repayment charges
     url: https://handbook.fca.org.uk/handbook/mcob12/mcob12s3
+checked:
+  against: "calculator.net's amortization calculator"
+  date: 2026-11-04
+  result: "£255,000 over 25 years at 4.6% for 5 years, then 7.1%, gives £1,431.89 a month during the deal and £1,753.36 a month after it, in both. Two more deals also match exactly."
 ---
 
 ## How to use this calculator

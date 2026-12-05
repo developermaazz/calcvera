@@ -21,6 +21,9 @@ sources:
     url: https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/
   - name: Fannie Mae Selling Guide, B3-6-02 Debt-to-Income Ratios
     url: https://selling-guide.fanniemae.com/sel/b3-6-02/debt-income-ratios
+checked:
+  against: "the Consumer Financial Protection Bureau's worked example"
+  result: "$2,000 of monthly debt payments on $6,000 of gross monthly income gives a debt-to-income ratio of 33%, as in the CFPB's example."
 ---
 
 ## How to use this calculator

@@ -21,6 +21,10 @@ sources:
     url: https://www.legislation.gov.uk/ukpga/1974/39/section/99
   - name: Consumer Credit Act 1974, section 100 (liability of debtor on termination)
     url: https://www.legislation.gov.uk/ukpga/1974/39/section/100
+checked:
+  against: "calculator.net's finance and loan calculators"
+  date: 2026-10-18
+  result: "A PCP on £22,000 with a £9,000 final payment at 9.9% APR over 48 months gives £403.34 a month, and the same deal as hire purchase gives £556.92 a month, both exact. Lenders' own quotes can differ by a few pence a month."
 ---
 
 ## How to use this calculator

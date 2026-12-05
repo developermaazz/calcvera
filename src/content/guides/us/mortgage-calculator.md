@@ -29,6 +29,10 @@ sources:
     url: https://www.consumerfinance.gov/ask-cfpb/what-is-an-escrow-or-impound-account-en-140/
   - name: Freddie Mac, Primary Mortgage Market Survey
     url: https://www.freddiemac.com/pmms
+checked:
+  against: "calculator.net's mortgage calculator"
+  date: 2026-11-03
+  result: "A $400,000 home with 10% down at 6.5% over 30 years gives $2,275.44 a month for principal and interest and $459,160.16 of total interest in both. Two more cases, one with extra payments, also match exactly. PMI rules follow the Consumer Financial Protection Bureau."
 ---
 
 ## How to use this calculator
