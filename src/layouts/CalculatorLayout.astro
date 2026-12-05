@@ -97,7 +97,15 @@ const jsonLd = [
 ];
 ---
 
-<BaseLayout title={title} description={guide.description} country={country} alternates={alternates} jsonLd={jsonLd}>
+<BaseLayout
+  title={title}
+  description={guide.description}
+  country={country}
+  alternates={alternates}
+  jsonLd={jsonLd}
+  ogImage={`/og/${country.code}/${calc.slug}.png`}
+  ogImageAlt={`${guide.h1}, free from ${SITE.name}`}
+>
   <div class="calc-head grid-motif">
     <div class="page-wide">
       <Breadcrumbs items={breadcrumbs} />

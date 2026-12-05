@@ -35,7 +35,7 @@ Read this file first in every session. It is the single source of truth for this
 | Hosting | GitHub repo → Cloudflare (Workers static assets) |
 | Analytics | Google Analytics 4 + Google Search Console |
 | Package manager | npm, Node.js LTS |
-| Brand assets | Dev-only: sharp + png-to-ico (`scripts/brand/build-icons.mjs`); Python fontTools for outlined logo text (`scripts/brand/make-brand-svgs.py`) |
+| Brand assets | Dev-only: sharp + png-to-ico (`scripts/brand/build-icons.mjs`); Python fontTools for outlined logo text and share-image titles (`scripts/brand/make-brand-svgs.py`) |
 
 New dependencies need a one-line reason and the owner's approval. Prefer zero runtime dependencies.
 
@@ -83,7 +83,8 @@ scripts/check-verify.mjs    VERIFY marker report
 scripts/brand/              make-brand-svgs.py + build-icons.mjs (logo, favicons, share image)
 docs/redesign-brief.md      the owner's UI/brand brief and decision log: read before any UI work
 public/                     robots.txt, ads.txt, _headers, fonts/, brand/ (logo files), icon.svg, favicon.ico,
-                            apple-touch-icon.png, icon-*.png, manifest.webmanifest, og-default.png
+                            apple-touch-icon.png, icon-*.png, manifest.webmanifest, og-default.png,
+                            og/<country>/<slug>.png (calculator share images)
 ```
 
 ## 6. Architecture rules
@@ -135,6 +136,7 @@ public/                     robots.txt, ads.txt, _headers, fonts/, brand/ (logo 
 - **Internal links:** 3–5 related calculators from the registry, plus a breadcrumb to the country hub.
 - **Sitemap:** generated automatically; every new page is included, with `lastmod` from the guide's `updated` date (hubs and the homepage take their newest guide date; plain pages take the `updated="YYYY-MM-DD"` prop on PageLayout). Bump `updated` whenever a guide or its figures change.
 - **Author:** calculator pages show "By M. Maaz Ali" (links to /about/) and carry `author` in the WebApplication JSON-LD.
+- **Share image:** each calculator page uses `/og/<country>/<slug>.png` (1200×630, drawn from the guide's H1). After adding a calculator or changing an H1, run `python scripts/brand/make-brand-svgs.py` then `node scripts/brand/build-icons.mjs`; `tests/ogImages.test.ts` fails until you do.
 - **Never auto-redirect by location.** CountryBanner only suggests.
 
 ## 11. Guide content standards
